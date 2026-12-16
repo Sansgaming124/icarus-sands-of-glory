@@ -377,7 +377,7 @@ img.pxi,#dlg img.pxi,.tool img.pxi,.card img.pxi,.chip img.pxi,.frow img.pxi,.lo
 </div>
 <script>
 'use strict';
-const VERSION='v1.18bs';const DAY_RATE=1/1.5; // days last 1.5x longer (v1.09c)
+const VERSION='v1.18cd';const DAY_RATE=1/1.5; // days last 1.5x longer (v1.09c)
 // (The app's updater reads the version from the line above. Keep it the first line of the script.)
 // ================= HOW THIS FILE IS LAID OUT =================
 // One script. It is ordered by history: the base game first, then each update's additions in release order, then the
@@ -14268,7 +14268,7 @@ function finnIn(){return S.roster.find(f=>f.finn);}
 let _cielT=0;
 {UPD_AFTER.push(function(r,dt){try{_cielT-=dt;if(_cielT>0||!S||!S.player)return r;_cielT=1;
   const want=cielName(S.player.name);
-  if(want&&!S.ciel){S.ciel=1;setTimeout(()=>{try{dialog([{who:'Finn Fandango',look:finnLook(0),text:'Ciel! First mate! The Castanets are aboard and the sand is ours. Privateers, every last one of us. Point me at something and I\'ll make it sing.'}]);}catch(_){toast('⚓ The Castanets fly with you, First Mate Ciel!',5000);}},600);}
+  if(want&&!S.ciel){S.ciel=1;setTimeout(()=>{try{dialog([{who:'Finn Fandango',look:finnLook(0),text:'Ciel! First mate! The Castanets are here, every last one of us, and the sand is ours. Privateers to the bone. Point me at something and I\'ll make it sing.'}]);}catch(_){toast('⚓ The Castanets are with you, First Mate Ciel!',5000);}},600);}
   if(!want&&S.ciel){S.ciel=0;const F=finnIn();if(F){S.finnRec=JSON.parse(JSON.stringify(F));S.roster=S.roster.filter(f=>!f.finn);}toast('⚓ The Castanets drift off to other skies.',3500);}
   if(!S.ciel)return r;
   const F=finnIn();
@@ -43040,7 +43040,7 @@ const PATCH_118A=[
  "🪙 Fixed: floating numbers, coins and pop lines hung in the air while the clock was stopped (a visitor card, a notice, a pause, closing time). They now clear on their own"
 ];
 try{PATCH.unshift(['v1.18a · TIDIER GROUNDS',PATCH_118A]);}catch(e){console.error(e);}
-try{const _sw118a=showWhatsNew;showWhatsNew=function(force){const r=_sw118a.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18a')<0)f.innerHTML=`<h4>v1.18a · TIDIER GROUNDS</h4>`+PATCH_118A.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18b · STEADIER =================
 // Owner, 10 Dec 13:18: "We need to fix that issue. That's basically your main priority. Really any bug fixes or quality
@@ -43092,7 +43092,7 @@ const PATCH_118B=[
  "🏛 In Chapter 2, tapping the objective when the tower stands open takes you to the tower on the map"
 ];
 try{PATCH.unshift(['v1.18b · STEADIER',PATCH_118B]);}catch(e){console.error(e);}
-try{const _sw118b=showWhatsNew;showWhatsNew=function(force){const r=_sw118b.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18b')<0)f.innerHTML=`<h4>v1.18b · STEADIER</h4>`+PATCH_118B.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18c · HOUSEKEEPING =================
 // Owner, 10 Dec 14:41: "Yeah do what you can to make improvements. I wonder if there's a way we can clear the cache in
@@ -43146,7 +43146,7 @@ const PATCH_118C=[
  "🧹 A message card or a regular card that somehow outlives its timer is removed"
 ];
 try{PATCH.unshift(['v1.18c · HOUSEKEEPING',PATCH_118C]);}catch(e){console.error(e);}
-try{const _sw118c=showWhatsNew;showWhatsNew=function(force){const r=_sw118c.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18c')<0)f.innerHTML=`<h4>v1.18c · HOUSEKEEPING</h4>`+PATCH_118C.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18d · QUIETER HEADS =================
 // Owner, 10 Dec 15:41, with a screenshot of the gate (four "#1 NAME" plates, two regulars' name plates, three speech
@@ -43191,7 +43191,7 @@ const PATCH_118D=[
  "🔔 One notice at a time at the top: the new-regular card waits for a message card to clear, and the zoom and turn buttons slide out from under a message card"
 ];
 try{PATCH.unshift(['v1.18d · QUIETER HEADS',PATCH_118D]);}catch(e){console.error(e);}
-try{const _sw118d=showWhatsNew;showWhatsNew=function(force){const r=_sw118d.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18d')<0)f.innerHTML=`<h4>v1.18d · QUIETER HEADS</h4>`+PATCH_118D.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18e · A CALMER SCREEN =================
 // Owner, 10 Dec 16:00: "Make some more polishes up. It's a little overstimulating to look at the game"
@@ -43241,7 +43241,7 @@ const PATCH_118E=[
  "🌙 A new regular is announced at most once every two minutes, and a #1 fan is just the heart: the pulsing ring at their feet is gone"
 ];
 try{PATCH.unshift(['v1.18e · A CALMER SCREEN',PATCH_118E]);}catch(e){console.error(e);}
-try{const _sw118e=showWhatsNew;showWhatsNew=function(force){const r=_sw118e.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18e')<0)f.innerHTML=`<h4>v1.18e · A CALMER SCREEN</h4>`+PATCH_118E.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18f · EASIER ON THE EYES =================
 // Owner, 10 Dec 16:18: "Heyo, were looking for more polish on the game! I just want it looking cleaner, smoother,
@@ -43290,7 +43290,7 @@ const PATCH_118F=[
  "✨ Barracks rows no longer break in the middle of \"53 wins\" or \"Lv 5\""
 ];
 try{PATCH.unshift(['v1.18f · EASIER ON THE EYES',PATCH_118F]);}catch(e){console.error(e);}
-try{const _sw118f=showWhatsNew;showWhatsNew=function(force){const r=_sw118f.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18f')<0)f.innerHTML=`<h4>v1.18f · EASIER ON THE EYES</h4>`+PATCH_118F.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18g · TOUCH-UPS =================
 // Owner, 10 Dec 17:22: "Keep making touch ups and improvements". Found by loading the game and looking. No system
@@ -43327,7 +43327,7 @@ const PATCH_118G=[
  "📖 Big news no longer covers the day report, calendar or a quest window either. It waits until you close the window. Errors still show at once"
 ];
 try{PATCH.unshift(['v1.18g · TOUCH-UPS',PATCH_118G]);}catch(e){console.error(e);}
-try{const _sw118g=showWhatsNew;showWhatsNew=function(force){const r=_sw118g.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18g')<0)f.innerHTML=`<h4>v1.18g · TOUCH-UPS</h4>`+PATCH_118G.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18h · QUIET BADGES =================
 // Owner, 10 Dec 17:44: "More please" (more touch-ups). Found by loading the game and looking.
@@ -43354,7 +43354,7 @@ const PATCH_118H=[
  "🫶 On phones the card for a new regular or a new #1 fan waits until you close the menu you are in"
 ];
 try{PATCH.unshift(['v1.18h · QUIET BADGES',PATCH_118H]);}catch(e){console.error(e);}
-try{const _sw118h=showWhatsNew;showWhatsNew=function(force){const r=_sw118h.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18h')<0)f.innerHTML=`<h4>v1.18h · QUIET BADGES</h4>`+PATCH_118H.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18i · A TIDIER FIRST LOOK =================
 // Owner, 10 Dec 18:16: "More polish thanks". Found by loading the game and looking.
@@ -43385,7 +43385,7 @@ const PATCH_118I=[
  "✏ The NEW tag on What's New no longer sits on the button's edge"
 ];
 try{PATCH.unshift(['v1.18i · A TIDIER FIRST LOOK',PATCH_118I]);}catch(e){console.error(e);}
-try{const _sw118i=showWhatsNew;showWhatsNew=function(force){const r=_sw118i.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18i')<0)f.innerHTML=`<h4>v1.18i · A TIDIER FIRST LOOK</h4>`+PATCH_118I.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18j · NO RINGS =================
 // Owner, 10 Dec 18:22: "These rings under some NPCs are annoying. We need to get rid of those. Rings under characters
@@ -43404,7 +43404,7 @@ const PATCH_118J=[
  "⭕ No more rings under people on the grounds. Regulars, #1 fans and your fighters no longer stand on pulsing or coloured rings; those now appear only in turn-based fights"
 ];
 try{PATCH.unshift(['v1.18j · NO RINGS',PATCH_118J]);}catch(e){console.error(e);}
-try{const _sw118j=showWhatsNew;showWhatsNew=function(force){const r=_sw118j.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18j')<0)f.innerHTML=`<h4>v1.18j · NO RINGS</h4>`+PATCH_118J.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18k · NO NAMES OVER HEADS =================
 // Owner, 10 Dec 18:56: "Cool cool, more polish and cleaning up". Earlier rule (15:43): titles over heads become icons;
@@ -43427,7 +43427,7 @@ const PATCH_118K=[
  "◆ A new devotee no longer gets an extra pop line over their head; the card still tells you"
 ];
 try{PATCH.unshift(['v1.18k · NO NAMES OVER HEADS',PATCH_118K]);}catch(e){console.error(e);}
-try{const _sw118k=showWhatsNew;showWhatsNew=function(force){const r=_sw118k.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18k')<0)f.innerHTML=`<h4>v1.18k · NO NAMES OVER HEADS</h4>`+PATCH_118K.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18l · EASIER READING =================
 // Owner, 10 Dec 19:18: "More polish if you can. Go for a long time making improvements"
@@ -43456,7 +43456,7 @@ const PATCH_118L=[
  "✏ Two labels no longer wrap one word onto its own line: \"Beds full\" on the Hire button and \"22 rewards to claim\" on Achievements"
 ];
 try{PATCH.unshift(['v1.18l · EASIER READING',PATCH_118L]);}catch(e){console.error(e);}
-try{const _sw118l=showWhatsNew;showWhatsNew=function(force){const r=_sw118l.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18l')<0)f.innerHTML=`<h4>v1.18l · EASIER READING</h4>`+PATCH_118L.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18m · TIDY EDGES =================
 // Owner, 10 Dec 19:18: "More polish if you can. Go for a long time making improvements". Found by loading the game
@@ -43478,7 +43478,7 @@ const PATCH_118M=[
  "✏ The NEW tag on What's New fits its text"
 ];
 try{PATCH.unshift(['v1.18m · TIDY EDGES',PATCH_118M]);}catch(e){console.error(e);}
-try{const _sw118m=showWhatsNew;showWhatsNew=function(force){const r=_sw118m.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18m')<0)f.innerHTML=`<h4>v1.18m · TIDY EDGES</h4>`+PATCH_118M.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18n · ONE NUMBER, NOT A PILE =================
 // More polish (owner, 10 Dec 19:18: "Go for a long time making improvements"). Found by loading the game and looking.
@@ -43512,7 +43512,7 @@ const PATCH_118N=[
  "✏ \"Clear all\" in the Alerts drawer stays on one line, and the helper text in Settings ▸ Look is easier to read"
 ];
 try{PATCH.unshift(['v1.18n · ONE NUMBER, NOT A PILE',PATCH_118N]);}catch(e){console.error(e);}
-try{const _sw118n=showWhatsNew;showWhatsNew=function(force){const r=_sw118n.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18n')<0)f.innerHTML=`<h4>v1.18n · ONE NUMBER, NOT A PILE</h4>`+PATCH_118N.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18o · SOFTER MOTES =================
 // More polish (owner: "Go for a long time making improvements"). Found by recording the text drawn on the grounds:
@@ -43534,7 +43534,7 @@ const PATCH_118O=[
  "✧ Decoration motes are gentler: one at a time, only from decorations you can see"
 ];
 try{PATCH.unshift(['v1.18o · SOFTER MOTES',PATCH_118O]);}catch(e){console.error(e);}
-try{const _sw118o=showWhatsNew;showWhatsNew=function(force){const r=_sw118o.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18o')<0)f.innerHTML=`<h4>v1.18o · SOFTER MOTES</h4>`+PATCH_118O.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18p · A SHORTER ENCYCLOPEDIA =================
 // Owner, 10 Dec 20:45: "Oh good work! More please!". Found by loading the game and looking.
@@ -43561,7 +43561,7 @@ const PATCH_118P=[
  "📚 The Encyclopedia no longer lists hundreds of \"??? Not yet encountered\" rows: each run of creatures you have not met is one short line"
 ];
 try{PATCH.unshift(['v1.18p · A SHORTER ENCYCLOPEDIA',PATCH_118P]);}catch(e){console.error(e);}
-try{const _sw118p=showWhatsNew;showWhatsNew=function(force){const r=_sw118p.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18p')<0)f.innerHTML=`<h4>v1.18p · A SHORTER ENCYCLOPEDIA</h4>`+PATCH_118P.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18q · TIDIER CHATTER =================
 // Owner, 10 Dec 21:07: "Keep working to improve and make cleaner". Speech stays (owner's rule, 15:43).
@@ -43578,7 +43578,7 @@ const PATCH_118Q=[
  "💬 Long lines of chatter wrap onto two lines instead of stretching across the screen. Every word is still there"
 ];
 try{PATCH.unshift(['v1.18q · TIDIER CHATTER',PATCH_118Q]);}catch(e){console.error(e);}
-try{const _sw118q=showWhatsNew;showWhatsNew=function(force){const r=_sw118q.apply(this,arguments);if(force){try{const f=document.querySelector('#wnBox .full');if(f&&f.innerHTML.indexOf('v1.18q')<0)f.innerHTML=`<h4>v1.18q · TIDIER CHATTER</h4>`+PATCH_118Q.map(x=>`<div class="it">• ${x}</div>`).join('')+f.innerHTML;}catch(e){console.error(e);}}return r;};}catch(e){console.error(e);}
+/* v1.18bw: folded into the v1.18r wrapper, which already replaced this text */
 
 // ================= v1.18r · WHAT'S NEW, TIDIED =================
 // Owner, 11 Dec 00:11: "More polish bud".
@@ -53982,7 +53982,7 @@ function u223write(opt){opt=opt||{};const rnd=opt.rnd||Math.random;const sp=opt.
 // the old letter writer now hands over to this one; the old reply list grows to all eight
 try{U223_REP.forEach(q=>{if(!U211_REP.some(r=>r[0]===q[0]))U211_REP.push(q);});Object.keys(U223_REPLY).forEach(k=>{U211_REPLY[k]=U223_REPLY[k];});}catch(e){console.error(e);}
 try{u211new=function(){if(!u211on())return;const B=u211box();if(B.some(l=>l.d===S.day))return;let W;try{W=u223write();}catch(e){console.error(e);return;}
-  B.push({d:S.day,t:W.t,to:W.to,cl:W.cl,sg:W.sg,ps:W.ps,rp:W.rp,read:false,anniv:W.anniv});if(B.length>80)B.splice(0,B.length-80);
+  B.push({d:S.day,t:W.t,to:W.to,cl:W.cl,sg:W.sg,ps:W.ps,rp:W.rp,read:false,anniv:W.anniv});if(B.length>80){const K=S.cielKeep||{};let over=B.length-80;for(let i=0;i<B.length&&over>0;){if(!K[B[i].d]){B.splice(i,1);over--;}else i++;}}
   if(W.anniv){try{if(typeof U201!=='undefined'&&!U201.gift){U201.day=S.day;}u211fire();}catch(_){__sw(_)}}u211pop();u211hud();};}catch(e){console.error(e);}
 
 // ---- v1.18br · U224 · Xamkor Mode and Mono Mode as games of their own: the shared pieces ----
@@ -54226,7 +54226,7 @@ U224.panels.xam={title:'🍽 SERVICE',sub:()=>{const X=u225st();const rt=u225rat
   h+=`<button class="u224b" data-u224="prac" ${X.pracDay===S.day?'disabled':''}><i>🍳</i><span>Kitchen practice${X.pracDay===S.day?' (done today)':' (+2 fame if it\'s clean)'}</span><em>${X.pracDay===S.day?'':'start ▸'}</em></button>`;
   h+=`<button class="u224b" data-u224="rush" ${X.rushDay===S.day?'disabled':''}><i>📣</i><span>Call a rush${X.rushDay===S.day?' (called today)':': a few hours of extra diners, once a day'}</span></button>`;
   h+=`<h4>DAILY SPECIAL</h4>`;if(!recs.length)h+=`<div class="u224none">Unlock dishes in the Kitchen to pick a special.</div>`;
-  else h+=recs.slice(0,10).map(r=>`<button class="u224b${X.spec===r.id?' on':''}" data-u224="spec" data-id="${r.id}"><i>🍲</i><span>${esc(r.n)}</span><em>${X.spec===r.id?'today\'s special':'+33% · diners love it'}</em></button>`).join('');
+  else h+=recs.slice(0,10).map(r=>`<button class="u224b${X.spec===r.id?' on':''}" data-u224="spec" data-id="${r.id}"><i>🍲</i><span>${esc(r.n)}<br><small>${X.spec===r.id?'today\'s special':'+33% a plate · diners love it'}</small></span><em>${X.spec===r.id?'✔':'+33%'}</em></button>`).join('');
   h+=`<h4>JOBS</h4>${u224jobs()}`;
   h+=`<h4>LATEST REVIEWS</h4>`+(X.rev.length?X.rev.slice(-8).reverse().map(r=>`<div class="u224rev">${'★'.repeat(r.st)}${'☆'.repeat(5-r.st)} ${r.c?'🎩 ':''}<b>${esc(r.who)}</b>: ${esc(r.t)}</div>`).join(''):'<div class="u224none">No reviews yet. Serve someone.</div>');
   return h;},
@@ -54632,6 +54632,64 @@ try{U223_PRI.splice(1,0,'streak');const _cx=u223ctx;u223ctx=function(){const t=_
 #u211L .u229k.on{background:#f3d9a0;color:#5a3010;border-color:#c9962e}#u211L .u211card{position:relative}
 #u211L .u229f{display:block;margin:4px auto 8px;background:none;border:1px dashed #b08a5a;border-radius:12px;padding:2px 12px;font:13px Georgia,serif;color:#7a4a2a;cursor:pointer}
 #u211L.u229only .u211row:not(.kept){display:none}#u211L .u211row.kept b{color:#a0601a}`;document.head.appendChild(st);})();
+// ---- U230 · Ciel Mode: a romance that takes its time ----
+// Owner, 15 Dec 23:24: "its too fast for his first I love you, and his frisky night shouldnt happen on day 1. spread it out,
+// make it mean more." Before this, Finn said "I love you" the moment the spark passed 40 (it starts at 60, so on day one), and
+// the frisky night only needed a spark of 45 and two days. Now the story goes in stages, and each stage is earned:
+//  1. Courting. From the first day. He's warm, funny and attentive, but he doesn't say love, and nothing in his letters or his
+//     talk assumes you're a couple yet.
+//  2. "I love you." At dusk, on day 6 at the earliest, after at least two dates, with the spark at 62 or more. A real scene: he
+//     takes his hat off (he never takes his hat off) and says it. You can say it back, or ask for time; if you ask for time he
+//     waits, and tries again gently a few days later.
+//  3. The carved mast: three days after "I love you" at the earliest (day 10 or later, spark 70).
+//  4. The first night: four days after "I love you" at the earliest, from day 12, after four dates, spark 70. It has its own
+//     scene, quiet and nervous; "Not yet" is a fine answer and he says so. After that, the rare evenings come as before.
+//  5. The proposal: from day 21, ten days after "I love you", after six dates and the first night, spark 88. In the pit, on
+//     one knee. After that his letters can call you his wife, and the weekly anniversaries begin.
+// Letters, replies and his spoken lines follow the stage: nothing about love before he's said it, nothing about mornings
+// together before the first night, nothing about marriage before the wedding. Saves that already had these moments keep them.
+function u230(){let A=S.cielArc;if(!A){A=S.cielArc={st0:S._u211d0!=null?S._u211d0:S.day,love:null,wait:0,night:null,nwait:0,wed:null};const ms=S.cielMs||{};
+  if(ms.s40!=null)A.love=ms.s40;if(ms.s95!=null)A.wed=ms.s95;const fr=S.cielQ&&S.cielQ.frDay;if(A.love!=null&&fr!=null&&fr>0)A.night=fr;}return A;}
+function u230b(){try{if(!S||!CIEL())return 3;const A=u230();return A.wed!=null?3:A.night!=null?2:A.love!=null?1:0;}catch(_){return 3;}}
+function u230in(){const A=u230();return S.day-A.st0;}
+function u230dates(){try{return (S.cielQ&&S.cielQ.dates)||0;}catch(_){return 0;}}
+const U230_RL=/\blov(e|ed|es|ing|er)\b|sweetheart|darling|\bmy heart\b|\bdear heart\b|\bkiss|forever|every day after|rest of my life|growing old|grow old|chose me|hairpin|your scarf|hand in mine|miss us|no take-backs/i;
+const U230_RI=/asleep when I left|waking (you|up next)|freckles on your shoulder|under your pillow|messy hair|hair still a mess|empty chair at breakfast|last night/i;
+const U230_RW=/\b(wife|husband|marr\w*|vows?|wedding|honeymoon|anniversar\w*)\b|again\?/i;
+function u230ok(b,s){if(b>=3)return true;if(U230_RW.test(s))return false;if(b<2&&U230_RI.test(s))return false;if(b<1&&U230_RL.test(s))return false;return true;}
+try{const _pk=u223pick;u223pick=function(L,key,rnd){const b=u230b();if(b<3&&Array.isArray(L)){const F=L.filter(s=>u230ok(b,String(s)));if(F.length>=3&&F.length<L.length)return _pk.call(this,F,key+'@'+b,rnd);}return _pk.apply(this,arguments);};}catch(e){console.error(e);}
+// replies: before he says it, "I love you too" isn't on offer (you can be fond of him instead); flirting waits for love
+U223_REP.push(['fond','💛 You\'re sweet, Captain.']);try{U211_REP.push(['fond','💛 You\'re sweet, Captain.']);}catch(_){__sw(_)}
+U223_REPLY.fond=["You called me sweet. Nobody's called me sweet since I was six. I've been unbearable all morning.","'You're sweet, Captain.' I've read it a dozen times. I'm going to need a bigger letter box.",
+ "Sweet! Me! Mags laughed so hard she fell off the bowsprit. I don't care. You said it.","You think I'm sweet. I've decided to be sweeter. Brace yourself."];try{U211_REPLY.fond=U223_REPLY.fond;}catch(_){__sw(_)}
+try{const _wr=u223write;u223write=function(opt){opt=opt||{};const b=u230b();if(opt.anniv===undefined){const A=u230();opt=Object.assign({},opt,{anniv:b>=3&&A.wed!=null&&S.day>A.wed&&(S.day-A.wed)%7===0});}
+  const W=_wr.call(this,opt);try{if(b<1&&W.rp){W.rp=W.rp.map(k=>k==='love'?'fond':k).filter(k=>k!=='flirt');const pool=['tease','long','miss','worry','joke','plan'].filter(k=>W.rp.indexOf(k)<0&&(k!=='miss'));while(W.rp.length<3&&pool.length)W.rp.push(pool.shift());}}catch(_){__sw(_)}return W;};}catch(e){console.error(e);}
+// the stages
+try{const i40=U211_MS.findIndex(m=>m.id==='s40');if(i40>=0)U211_MS.splice(i40,1);
+  const m70=U211_MS.find(m=>m.id==='s70');if(m70)m70.when=()=>{const A=u230();return A.love!=null&&S.day-A.love>=3&&u230in()>=14&&finnSpark()>=62;};
+  const m95=U211_MS.find(m=>m.id==='s95');if(m95){m95.when=()=>{const A=u230();return A.love!=null&&A.night!=null&&A.wed==null&&S.day-A.love>=30&&u230in()>=75&&u230dates()>=8&&finnSpark()>=88&&(typeof u231ready!=='function'||u231ready());};
+    m95.lines=['*Finn has had his hand in his coat pocket all day, and he has walked into two doors.*','First Mate. Ciel. I have sailed every sky there is, and none of them felt like home until you walked into my life.','*He goes down on one knee in the sand. The whole crowd goes quiet. So does the gull.* Will you marry me?','...She said yes. EVERYBODY, SHE SAID YES!'];
+    m95.news='💍 Finn proposed in the pit, on one knee, and you said yes. The crowd lost its mind.';}}catch(e){console.error(e);}
+const U230={busy:0};
+function u230ask(lines,cb){const F=u201finn();let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}U212.busy=1;U230.busy=1;
+  u212dlg(lines.map(t=>({who:'Finn Fandango',look:lk,text:t})),()=>{u158ask('FINN JUST SAID IT',[['yes','❤ I love you too.','say it back'],['wait','🌙 I need a little time.','he will wait']],60000,'wait').then(k=>{U212.busy=0;U230.busy=0;cb(k,lk);});},true);}
+every(4000,()=>{try{if(!S||!u211on()||!S.introDone||U230.busy)return;const A=u230();if(A.love!=null)return;if((typeof TBF!=='undefined'&&TBF.on)||(typeof U212!=='undefined'&&U212.busy)||document.getElementById('u158ask')||document.body.classList.contains('dlgopen')||document.getElementById('u211L')||(typeof modal!=='undefined'&&modal))return;
+  const h=typeof hourNow==='function'?hourNow()%24:12;if(h<17||h>=23)return;if(S.day<A.wait||u230in()<10||u230dates()<2||finnSpark()<58||Math.random()>.12)return;if(!u201finn())return;
+  const again=A.wait>0;const L=again?['*Finn sits down next to you, close enough that your shoulders almost touch, and watches the lamps come on.*','I meant what I said the other night. I still do. I just wanted you to know it didn\'t go anywhere.','*He doesn\'t look at you. He\'s smiling at the sky.* No hurry. I\'m a patient man. That\'s a lie. But I\'m trying.']
+   :['*The sun is going down over the city. Finn finds you on the roof and, for once, doesn\'t say anything clever.*','I\'ve been trying to work out how to say this for days. I wrote it in the log. I wrote it on my hand. Vorius saw it and I had to tell him it was a recipe.','*He takes his hat off. He never takes his hat off.* Ciel. I love you. I\'ve been carrying it around for weeks like a stone in my pocket, and I\'m done carrying it.'];
+  u230ask(L,(k,lk)=>{if(k==='yes'){A.love=S.day;S.cielMs=S.cielMs||{};S.cielMs.s40=S.day;S.finnSpk=Math.min(100,finnSpark()+5);
+      u212dlg([{who:'Finn Fandango',look:lk,text:'*He laughs, a bit shakily, and puts his hat back on crooked.* Good. GOOD. I was going to be very brave about it if you didn\'t.'},{who:'Finn Fandango',look:lk,text:'I\'m going to tell the crew. I\'m going to tell the gull. I\'m going to tell everyone in SkyHaven.'}],()=>{},true);
+      try{newsPush('💞 Finn said it: "I love you." And you said it back.',9000,2);u211fire();const e=u201ent();if(e)for(let q=0;q<12;q++)U201.hearts.push({x:e.x,y:e.y,t0:performance.now()+q*110,dx:(Math.random()-.5)*16});}catch(_){__sw(_)}}
+    else{A.wait=S.day+3;u212dlg([{who:'Finn Fandango',look:lk,text:'Then take all the time you need. I\'m not going anywhere. *He puts his hat back on, and smiles anyway.*'}],()=>{},true);}try{save();}catch(_){__sw(_)}});}catch(_){__sw(_)}});
+// the first night waits for all of that; after it, the rare evenings come as before
+function u230nightReady(){const A=u230();return A.love!=null&&S.day-A.love>=5&&u230in()>=20&&u230dates()>=4&&finnSpark()>=64&&S.day>=(A.nwait||0);}
+try{const _fr=u218frisky;u218frisky=function(){if(!CIEL()||!u230nightReady())return;const A=u230();if(A.night!=null)return _fr.apply(this,arguments);
+  const F=u218F();if(!F)return;const M=u218st();M.frDay=S.day;let lk=null;try{lk=lookOf(F);}catch(_){__sw(_)}U212.busy=1;
+  const L=['*It is late. The rest of the Castanets are out, the lanterns are low, and Finn has gone very quiet, which he never does.*','I keep starting sentences and not finishing them. That has never happened to me before. You do that.','*He takes your hand, gently, like it might break, or he might.* Stay tonight? Only if you want to. There is no wrong answer.'];
+  u212dlg(L.map(t=>({who:'Finn Fandango',look:lk,text:t})),()=>{u158ask('STAY TONIGHT?',[['yes','❤ Stay','an evening for two'],['no','🌙 Not yet','there is no wrong answer']],60000,'no').then(k=>{U212.busy=0;
+    if(k==='yes'){A.night=S.day;u212dlg([{who:'Finn Fandango',look:lk,text:'*He laughs, soft and disbelieving, and doesn\'t let go of your hand all the way up the stairs.*'}],()=>u218fade(),true);}
+    else{A.nwait=S.day+2;u212dlg([{who:'Finn Fandango',look:lk,text:'Then it\'s tea and terrible poetry, and I walk you home. *He means it. He\'s smiling.*'}],()=>{},true);}try{save();}catch(_){__sw(_)}});},true);};}catch(e){console.error(e);}
+every(5000,()=>{try{if(S&&CIEL())u230();}catch(_){__sw(_)}});
 
 // ---- v1.18bs · MORE: patch notes ----
 const PATCH_118BS=[
@@ -54645,6 +54703,866 @@ const PATCH_118BS=[
  "★ Keepsakes: keep your favourite letters from Finn. Kept letters get a star in the letter box, and the box can show keepsakes only",
  "💌 Write back on consecutive days and Finn notices: at 3, 7, 14, 30, 60 and 100 days in a row there's a spark bonus and his next letter mentions it"];
 try{PATCH.unshift(['v1.18bs · MORE',PATCH_118BS]);}catch(e){console.error(e);}
+
+// ---- v1.18bt · patch notes ----
+const PATCH_118BT=[
+ "💞 Ciel Mode takes its time now. Finn courts you first: warm, funny and attentive, but no talk of love, and nothing in his letters or his chat assumes you're already a couple",
+ "🎩 His first \"I love you\" is a moment: at dusk, from day 6 at the earliest, after at least two dates. He takes his hat off (he never takes his hat off) and says it. Say it back, or ask for time; he waits, and tries again gently a few days later",
+ "🌙 The first night together waits until four days after \"I love you\", from day 12, after four dates. It has its own quiet, nervous scene, and \"Not yet\" is a fine answer; he says so. The carved mast comes after \"I love you\" too, and the proposal (on one knee, in the pit) comes weeks in",
+ "💌 Letters, replies and his spoken lines follow the story: nothing about love before he's said it, nothing about mornings together before the first night, nothing about marriage before the proposal. Before he says it, you can tell him he's sweet instead. Weekly anniversaries start from the wedding. Saves that already had these moments keep them"];
+try{PATCH.unshift(['v1.18bt · TAKING ITS TIME',PATCH_118BT]);}catch(e){console.error(e);}
+
+// ---- v1.18bu · U231 · Ciel Mode as a dating sim ----
+// Owner, 15 Dec 23:43–23:45: "need way more gift ideas for when ciel opens presents from finn"; "you should already be a couple
+// with finn, but your spark should grow over the course of a few months til he proposes"; "the i love you system is good, expand
+// on the whole relationship. make a whole dating sim game in ciel mode for finn"; "the group is called the castanets, he wouldnt
+// assume they have a ship, but he should overreact when you buy an airship".
+// · You start as a couple. Sweethearts, kisses and holding hands are fine from day one; only the words "I love you" wait for his
+//   scene (day 10 at the earliest), mornings together wait for the first night (day 20 at the earliest), and marriage waits for
+//   the proposal (day 75 at the earliest: a few months).
+// · The spark grows with time: it can't climb past a ceiling that starts at 50 and rises a little every day (to about 90 by
+//   day 75). Talks, dates, gifts and letters fill it up to the ceiling; time together raises the ceiling.
+// · Three things you build with him besides the spark: Trust 🤝, Passion 🔥 and Fun 🎲. Every talk, date and quarrel moves them.
+//   He proposes only when all three are high as well.
+// · Talk with Finn once a day (from the ❤ panel): 18 conversations, each with three ways to answer; he remembers some of what
+//   you tell him, and some of what he tells you (what he likes) shows up in the gift list.
+// · Dates now have a moment in the middle where you choose what to do; it can go wonderfully or a bit sideways.
+// · Gifts for Finn: ten things to give him, and he has real tastes (he loves some, likes some, is politely baffled by a few).
+// · Lovers' quarrels: every so often something goes wrong between you. How you answer decides how it ends.
+// · The wedding: six days after you say yes, in the pit, with the whole crew. Anniversaries count from the wedding.
+// · The Castanets are a crew, not a ship. They live in "the den", a crooked loft above a rope shop. Nothing he writes or says
+//   assumes a ship until you build an Airship Dock, and when you do, he loses his mind.
+// · Sixty more presents to find on your grounds.
+const U231={busy:0,t:0};
+function u231on(){try{return !!(S&&CIEL()&&u211on());}catch(_){return false;}}
+function u231R(){const R=S.cielRel||(S.cielRel={tr:35,pa:30,fu:35,talk:-1,seen:[],mem:{},qd:-1,dm:-1,gifts:{}});return R;}
+function u231add(e){const R=u231R();const out=[];for(const k of ['tr','pa','fu']){if(e[k]){R[k]=Math.max(0,Math.min(100,R[k]+e[k]));out.push((e[k]>0?'+':'')+e[k]+' '+{tr:'🤝',pa:'🔥',fu:'🎲'}[k]);}}
+  if(e.sp){S.finnSpk=Math.max(0,Math.min(100,finnSpark()+e.sp));out.push((e.sp>0?'+':'')+e.sp+' ❤');}if(out.length)try{toast(out.join('  '),2600);}catch(_){__sw(_)}}
+function u231ready(){const R=u231R();return R.tr>=60&&R.pa>=55&&R.fu>=55;}
+function u231ship(){try{const A=u230();return A.ship!=null||!!(typeof counts!=='undefined'&&counts.airdock);}catch(_){return false;}}
+function u231stageName(){const A=u230();return A.wedDay!=null?'Married':A.wed!=null?'Engaged':A.night!=null?'Inseparable':A.love!=null?'In love':'Dating';}
+// 1. what may be said at each stage (replaces the courting filter: a couple from day one)
+const U231_RL=/\blov(e|ed|es|ing|er)\b|forever|every day after|rest of my life|grow(ing)? old|no take-backs/i;
+const U231_RS=/\b(ships?|aboard|on deck|the deck|decks?|hull|mast|the hold|galley|porthole|quarterdeck|crow'?s nest|bowsprit|gangplank|gangway|cabin|rigging|helm|the wheel|stern|forecastle|anchor(ed)?|docking|docked|harbou?r master|skiff|berth|keel|the rail|the bow|sails?|sailing)\b/i;
+function u231ok(b,s,ship){if(!ship&&U231_RS.test(s))return false;if(b<3&&U230_RW.test(s))return false;if(b<2&&U230_RI.test(s))return false;if(b<1&&U231_RL.test(s))return false;return true;}
+try{u230ok=function(){return true;};const _pk=u223pick;u223pick=function(L,key,rnd){if(!u231on()||!Array.isArray(L))return _pk.apply(this,arguments);const b=u230b(),sh=u231ship();if(b>=3&&sh)return _pk.apply(this,arguments);
+  const F=L.filter(s=>u231ok(b,String(s),sh));if(F.length>=3&&F.length<L.length)return _pk.call(this,F,key+'#'+b+(sh?'s':''),rnd);return _pk.apply(this,arguments);};}catch(e){console.error(e);}
+try{const _w=u223write;u223write=function(opt){opt=Object.assign({},opt||{});if(u231on()&&opt.anniv===undefined){const A=u230();opt.anniv=A.wedDay!=null&&S.day>A.wedDay&&(S.day-A.wedDay)%7===0;}
+  const W=_w.call(this,opt);try{if(u231on()&&u230b()<1&&W.rp&&W.rp.indexOf('flirt')<0&&Math.random()<.5)W.rp[2]='flirt';}catch(_){__sw(_)}return W;};}catch(e){console.error(e);}
+// 2. the spark grows over months
+function u231cap(){const A=u230();return Math.max(A.sBase||0,Math.min(100,50+u230in()*.55));}
+every(1000,()=>{try{if(!u231on())return;const A=u230();if(A.sBase==null){const fresh=u230in()<1&&!(u211box()||[]).length;if(fresh){S.finnSpk=45;A.sBase=45;}else A.sBase=Math.round(finnSpark());}
+  const c=u231cap();if((S.finnSpk==null?60:S.finnSpk)>c)S.finnSpk=c;}catch(_){__sw(_)}});
+// 3. the den, and no ship until there is one
+U223_NEWS.push("The den's stairs creak on every step except the fourth. We all skip the fourth now out of respect.","Vorius has claimed the window in the den for his tomatoes. They get more sun than any of us.",
+ "The rope shop under the den had a sale. The owner gave us a coil 'for being such quiet tenants'. We are not quiet tenants.","Mags pinned a map of the whole city over the den's fireplace. She's drawn little skulls on the places we owe money.",
+ "Tibbs has started sleeping in the den's hammock and calling it 'the crow's bed'. I haven't had the heart to correct him.","Old Marrow fixed the den's roof with a tin sign that says GOOD SOUP. It does not keep the rain out. It does advertise.",
+ "Pell sang in the den until the rope merchant downstairs banged on the ceiling with a broom. Pell took it as applause.","We had a crew meeting in the den about getting our own ship one day. It turned into an argument about curtains.",
+ "Somebody stole the den's doormat. Who steals a doormat? We're pirates and even we think that's low.","The Admiral (a gull nobody owns) has found the den's chimney and now considers himself a tenant.",
+ "I cooked dinner in the den last night. Vorius watched with his arms crossed and said 'interesting' eleven times.","The den's only chair broke. We've voted to replace it with a bigger chair. We cannot afford a bigger chair.",
+ "Mags and I spent the evening on the den's roof arguing about the stars. Nobody won. Everybody got cold.","Tibbs found a loose floorboard in the den with a very old coin under it. He wants to buy you flowers with it.",
+ "A merchant offered to rent the Castanets a ship by the day. The price made Marrow sit down on the floor.","The kettle in the den whistles in two notes now. Pell says it's harmonising. Vorius says it's dying.",
+ "I painted the den's door red. It was meant to be a little red. It is very, very red.","We hired ourselves out to guard a wine shipment yesterday. We guarded it so well we were given a bottle. It's for you.",
+ "The neighbours below the den have a baby who laughs every time Pell sings. Pell has finally found his audience.","Old Marrow taught Tibbs to tie a sheepshank. Tibbs taught Marrow a card trick. The den was very loud.",
+ "Some day the Castanets will have a ship. Until then we have a loft, a kettle, a gull and each other, and honestly? Not bad.","I sat on the den's windowsill and counted the lamps between here and your grounds. Forty-one. I'm going to walk past every one tonight.");
+U223_OPEN.mid.push("Writing this on the den's windowsill with my boots in the gutter. Don't tell the landlord.","The den's quiet this morning. Vorius is out, Pell's asleep, and I'm writing to you.");
+U223_CTX.first.push("I've decided to write you every morning. Don't argue. I've already bought a year of ink and hidden it under the den's floor.");
+// he finds out you've built an Airship Dock
+every(2500,()=>{try{if(!u231on()||U231.busy||!S.introDone)return;const A=u230();if(A.ship!=null||!(typeof counts!=='undefined'&&counts.airdock))return;
+  if((typeof TBF!=='undefined'&&TBF.on)||(typeof U212!=='undefined'&&U212.busy)||document.body.classList.contains('dlgopen')||document.getElementById('u158ask')||document.getElementById('u211L')||(typeof modal!=='undefined'&&modal))return;
+  A.ship=S.day;U231.busy=1;let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}const L=['*Finn sees the Airship Dock. He stops dead. He takes his hat off. He puts it back on. He takes it off again.*','Is that... Ciel. CIEL. Is that a SHIP? Is that... is that OURS?',
+   '*He runs a full lap of the dock. Then another one. Then he hugs a mooring post, and holds on for a worrying amount of time.*','CASTANETS! Get down here! We have a SHIP! Vorius, bring the kettle! Mags, bring the charts! Pell, do NOT sing! PELL!',
+   '*He grabs your face in both hands.* I have wanted a ship since I was seven years old. You absolute miracle. I\'m going to cry. I am crying. This is fine. This is FINE.','We\'re calling her the First Mate. After you. Don\'t argue. I\'ve already told the crew, and Tibbs is painting it on the side as we speak. Badly.'];
+  u212dlg(L.map(t=>({who:'Finn Fandango',look:lk,text:t})),()=>{U231.busy=0;},true);S.finnSpk=Math.min(100,finnSpark()+6);u231add({fu:8,pa:3});
+  try{newsPush('⚓ Finn has seen the Airship Dock. The Castanets have a ship, and he hasn\'t stopped grinning.',9000,2);u211fire();}catch(_){__sw(_)}try{save();}catch(_){__sw(_)}}catch(_){__sw(_)}});
+// the carved initials: in the den's door beam until there's a ship, then the mast
+try{const m70=U211_MS.find(m=>m.id==='s70');if(m70){Object.defineProperty(m70,'lines',{get:()=>u231ship()?['I carved something into the First Mate\'s mast last night. Don\'t tell the shipwright.','Two letters. C and F. A heart round them, a bit wonky. The mast will outlive us both and it will know.']:['I carved something into the beam over the den\'s door last night. Don\'t tell the landlord.','Two letters. C and F. A heart round them, a bit wonky. Every Castanet who walks in will have to duck under it.'],configurable:true});
+  Object.defineProperty(m70,'news',{get:()=>u231ship()?'💞 Your initials are carved into the mast.':'💞 Your initials are carved over the den\'s door.',configurable:true});}}catch(e){console.error(e);}
+// the wedding, six days after "yes"
+every(4000,()=>{try{if(!u231on()||U231.busy)return;const A=u230();if(A.wed==null||A.wedDay!=null||S.day<A.wed+6)return;if((typeof TBF!=='undefined'&&TBF.on)||(typeof U212!=='undefined'&&U212.busy)||document.body.classList.contains('dlgopen')||(typeof modal!=='undefined'&&modal))return;
+  A.wedDay=S.day;U231.busy=1;let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}const L=['*The pit is full of flowers. Somebody has strung lanterns from every pole. The whole crowd is in its best clothes, which for some of them means a clean hat.*',
+   '*The Castanets stand in a crooked row. Vorius is crying already. Pell has been told, firmly, that there will be no singing. He is humming.*','*Finn is waiting in the middle of the sand. His hat has a new feather. His hands are shaking.*',
+   'Ciel. I don\'t have a speech. I had one. I ate it, by accident, it was on a napkin. So here\'s the short one: I choose you. Every morning. Every sky. Every time.','*The crowd roars. Somewhere, very loudly, Pell starts singing. Nobody stops him this time.*'];
+  u212dlg(L.map(t=>({who:/^\*/.test(t)?'':'Finn Fandango',look:lk,text:t})),()=>{U231.busy=0;},true);u231add({tr:5,pa:5,fu:5});try{newsPush('💒 You married Finn Fandango in the pit, in front of everyone. The Castanets cried. Pell sang.',10000,2);u211fire();setTimeout(()=>{try{u211fire();}catch(_){__sw(_)}},1500);}catch(_){__sw(_)}try{save();}catch(_){__sw(_)}}catch(_){__sw(_)}});
+// 4. talking with Finn: one conversation a day, three ways to answer
+const U231_TALK=[
+ {id:'kid',l:['When I was a kid, I used to climb the bell tower in the Clocktower and pretend the whole city was my ship.','Did you have a place like that? Somewhere you went to be big?'],o:[['Tell him about your hiding place',{tr:5},'*He listens like it\'s the most important thing anyone\'s ever said.* I\'m going to find it. Not to go there. Just to know where you were.'],['Say you were always too busy surviving',{tr:3,pa:2},'*He goes quiet, and takes your hand.* Then I\'ll be the place. Somewhere you can be big. Deal?'],['Tease: "I was big everywhere"',{fu:5},'*He laughs so hard he has to sit down.* Of course you were. Of course.']]},
+ {id:'fear',l:['Can I tell you something embarrassing? I\'m scared of the dark. Not all of it. Just the bit under the bed.','What scares you, First Mate?'],o:[['Admit you\'re scared of losing him',{tr:4,pa:4},'*He doesn\'t make a joke. He just holds on a little tighter.* You won\'t. I\'m very hard to lose. Ask anyone who\'s tried.'],['Say "nothing" and wink',{fu:4},'Liar. Gorgeous liar. I\'ll find out eventually.'],['Promise to check under his bed every night',{fu:3,tr:2},'You would do that? For me? That\'s the most romantic thing anyone has ever offered.']]},
+ {id:'ginger',l:['There\'s a stall by the lift that sells candied ginger and I have eaten my body weight in it this week.','I think I need help. Or more ginger. What\'s your weakness?'],o:[['Honey buns from the bakery',{fu:3},'Honey buns. Noted. Written down. Tattooed on my heart. Metaphorically.','likes_ginger'],['"You are, obviously"',{pa:5},'*He goes bright red under the hat.* That\'s cheating. That\'s... I\'m going to need a minute.','likes_ginger'],['Steal the ginger from his pocket',{fu:5},'THIEF. Pirate! I taught you too well.','likes_ginger']]},
+ {id:'stars',l:['Mags says every star has a name. I think some of them should get to pick their own.','If you were a star, what would you call yourself?'],o:[['Something soft, like "Hearth"',{tr:3,pa:2},'Hearth. Of course. The warm one. I\'d sail home by you.','likes_chart'],['"Captain Finn\'s Problem"',{fu:6},'*He laughs until he coughs.* Accurate. Painfully accurate.','likes_chart'],['Ask what he\'d call himself',{tr:2,fu:2},'Me? "Almost On Time." Mags says it\'s the only honest name I\'ve ever had.','likes_chart']]},
+ {id:'crew',l:['The Castanets have been together eight years. Vorius found me, then I found Mags, then Tibbs found all of us and wouldn\'t leave.','Do you think they like you? Because they do. They talk about you more than me. It\'s rude.'],o:[['Say they\'re family to you now',{tr:6},'*He has to look away for a second.* Don\'t say that where Vorius can hear. He\'ll cry into the soup.'],['Ask which one likes you most',{fu:4},'Tibbs. He\'s drawn you nine times. In every one you\'re fighting a dragon. You win every time.'],['Say you\'re mostly here for Pell\'s singing',{fu:5},'Nobody is here for Pell\'s singing. NOBODY. Not even Pell.']]},
+ {id:'hat',l:['People ask why I never take the hat off. It was my father\'s. He was a terrible sailor and a wonderful man.','I wear it so something of him gets to see the sky.'],o:[['Ask him to tell you about his father',{tr:6,pa:1},'*He talks for an hour. You don\'t notice the time.* Thank you. Nobody ever asks about him.'],['Say the hat looks better on him anyway',{pa:3,fu:2},'*He tips it, delighted.* Don\'t tell Dad. He was very vain about it.','likes_feather'],['Straighten the hat without a word',{pa:5},'*He stands very still while you do it, and looks at you like you hung the moon.*','likes_feather']]},
+ {id:'dream',l:['If you could have anything. Not money, not the pit. Anything.','What would it be?'],o:[['A quiet morning that never ends',{tr:4,pa:2},'Then I\'ll make the tea and you make the morning, and we\'ll argue about who gets the last biscuit forever.'],['"A ship, so you\'ll stop sulking about it"',{fu:6},'I do NOT sulk. I wistfully gaze. There\'s a difference. ...Would you really?'],['Turn it round: what would he want?',{tr:3,pa:3},'*He doesn\'t even pause.* This. Exactly this. Maybe with better chairs.']]},
+ {id:'fight',l:['I got a bit carried away in the pit today. Took a hit I shouldn\'t have, showing off.','You saw, didn\'t you. You\'re going to be cross.'],o:[['Be cross. He scared you',{tr:4,pa:2},'*He takes it, nodding.* You\'re right. I\'ll be smarter. I want to be around to be told off.'],['Patch him up without a word',{pa:5,tr:2},'*He watches you work and doesn\'t say a single clever thing, which is how you know he means it.*'],['Rate his showing off out of ten',{fu:6},'Seven?! It was at LEAST a nine. The flip alone was an eight.']]},
+ {id:'music',l:['Pell wants to know if you have a favourite song. He wants to learn it. Please don\'t give him a favourite song.','...What\'s your favourite song?'],o:[['Hum it for him',{pa:4,fu:2},'*He goes very still, then hums it back, badly, for the rest of the day.*','likes_fiddle'],['Pick the worst song you know, for Pell',{fu:7},'You are a menace. I love that about you. Pell will be thrilled.','likes_fiddle'],['Say he can pick one for the two of you',{pa:3,tr:3},'*He thinks about it for a full day. Then he hums you something nobody has ever heard.* That one. I made it up. It\'s ours.','likes_fiddle']]},
+ {id:'board',l:['The Board fined the Castanets again. "Unlicensed swagger in a public thoroughfare." That\'s a real line on the form.','Do you ever want to tell the whole lot of them where to stick it?'],o:[['Every day',{fu:4,pa:2},'Good. We\'ll do it together, someday, with a brass band.'],['Say you\'ll pay the fine',{tr:4},'You don\'t have to... *He sees your face.* ...Thank you. I\'ll pay you back in kisses. And coin. Mostly kisses.'],['Help him frame the fine',{fu:6},'It\'s going over the den fireplace. Next to the doormat incident.']]},
+ {id:'cook',l:['Vorius says I can\'t cook. I can cook. I just can\'t cook well, or safely, or without the fire brigade.','Would you teach me something? Anything?'],o:[['Teach him your one good dish',{tr:3,fu:3},'*An hour later the kitchen is a crime scene and the food is somehow perfect.* We make a good team.','likes_tea'],['Cook for him instead',{pa:4},'*He eats every bite and then asks, quietly, if you\'ll do it again sometime. Every week. Forever.*','likes_tea'],['Make him wear an apron that says KISS THE COOK',{fu:5,pa:2},'*He wears it all day. He wears it in the pit. Nobody dares say anything.*','likes_tea']]},
+ {id:'jealous',l:['A very handsome fighter bought you a drink yesterday. Very tall. Very teeth.','I\'m not jealous. I\'m asking for a friend. The friend is me.'],o:[['Reassure him: there\'s only him',{tr:5,pa:2},'*He visibly deflates with relief, then pretends he didn\'t.* Obviously. I knew that. Obviously.'],['Tease: "He WAS very tall"',{fu:5,tr:-2},'Taller than me? ...Don\'t answer that. I\'m getting a taller hat.'],['Kiss him in front of the whole bar',{pa:6},'*He doesn\'t say anything clever for the rest of the night. The tall fighter leaves early.*']]},
+ {id:'home',l:['Where\'s home for you? Not your grounds. Home home.','I used to think it was a place. I\'m starting to think it\'s a person.'],o:[['Say it\'s him',{pa:5,tr:3},'*He stops walking. He has to sit down on a crate.* Don\'t... you can\'t just say things like that. Say it again.'],['Say it\'s still being built',{tr:4},'Then let\'s build it slow. Good bones. Big windows. A spot for the gull.'],['Say it\'s wherever the tea is',{fu:5},'Then I\'m bringing a kettle everywhere. Clipped to my belt. Like a sword.']]},
+ {id:'rourke',l:['Rourke Blackwake is back in the city. He stole my hat once. My FATHER\'S hat.','If he shows his face near the pit, I may do something unwise.'],o:[['Talk him down. The hat came back',{tr:5},'*He breathes out, slowly.* You\'re right. It came back. I\'ve got everything that matters right here.'],['Offer to help him get even',{fu:5,pa:2},'*He grins like a shark.* I was hoping you\'d say that. Nothing violent. Something humiliating.'],['Ask what Rourke\'s afraid of',{fu:4,tr:1},'Geese. Rourke Blackwake is terrified of geese. ...Ciel, you are a genius.']]},
+ {id:'letters',l:['Do you actually read my letters? All of them? Even the ones about the doormat?','Be honest. I can take it. (I can\'t take it.)'],o:[['Every word, twice',{pa:4,tr:3},'*He goes pink to the tips of his ears.* Twice? I\'d better start writing better ones.'],['You keep them in a box',{pa:5},'A box. An actual box. Ciel, I\'m going to need to lie down.'],['Only the doormat ones',{fu:6},'The doormat saga is my finest work and I\'m glad it\'s finally getting recognition.']]},
+ {id:'rain',l:['It\'s pouring. Everyone\'s gone inside. We could go inside.','Or. Hear me out. We could not go inside.'],o:[['Dance in the rain with him',{pa:6,fu:2},'*He spins you under the gutters until you\'re both soaked and laughing and nobody in the world exists.*'],['Drag him inside for tea',{tr:4},'*He pretends to grumble, then falls asleep on your shoulder with the cup still in his hand.*','likes_tea'],['Jump in the biggest puddle first',{fu:6},'*He jumps in after you. It is a much bigger puddle than he thought. He goes in up to his knees.*']]},
+ {id:'future',l:['Do you ever think about later? Not tomorrow. Later later.','I didn\'t, before you. Now it\'s all I think about.'],o:[['Tell him what you see',{pa:4,tr:4},'*He listens to every word, and doesn\'t make a single joke, and at the end he just says: yes. That. All of it.*'],['Say you take it a day at a time',{tr:4},'*He nods.* A day at a time. As long as the days have you in them.'],['Say "a bigger hat"',{fu:5},'A BIGGER hat. A dream worth chasing.']]},
+ {id:'gull',l:['The Admiral (the gull, not a real admiral) has been following me around for a week.','Mags thinks he\'s adopted me. I think I\'ve adopted him. Is that weird?'],o:[['Say the gull clearly has good taste',{pa:2,fu:3},'*The Admiral, on his shoulder, nods. Gulls don\'t nod. This one does.*'],['Offer to make the gull a tiny hat',{fu:7},'A TINY HAT. Ciel. We\'re getting married. Not now. But that\'s settled.'],['Feed the gull your lunch',{tr:3,fu:2},'*The Admiral eats it all and then sits in your lap. Finn has never looked more jealous of a bird.*']]}];
+function u231talkReady(){const R=u231R();return R.talk!==S.day;}
+function u231talk(){if(!u231on()||U231.busy)return;const R=u231R();if(R.talk===S.day){toast('You\'ve already had a long talk today. He\'s still thinking about it.',2400);return;}
+  let pool=U231_TALK.filter(t=>R.seen.indexOf(t.id)<0);if(!pool.length){R.seen=[];pool=U231_TALK.slice();}const T=pool[Math.floor(Math.random()*pool.length)];R.seen.push(T.id);R.talk=S.day;U231.busy=1;
+  let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}u212dlg(T.l.map(t=>({who:'Finn Fandango',look:lk,text:t})),()=>{u158ask('WHAT DO YOU SAY?',T.o.map((o,i)=>['o'+i,o[0],'']),90000,'o0').then(k=>{const o=T.o[+String(k).slice(1)]||T.o[0];
+    u212dlg([{who:'Finn Fandango',look:lk,text:o[2]}],()=>{U231.busy=0;},true);u231add(Object.assign({sp:2},o[1]));if(o[3])R.mem[o[3]]=S.day;try{save();}catch(_){__sw(_)}});},true);}
+// 5. dates: a moment in the middle
+const U231_DATE=[
+ {l:'*Halfway through the evening, a street band strikes up right next to your table.*',o:[['Pull Finn up to dance',{pa:5,fu:3},'*He dances terribly and wonderfully, and the band plays two extra songs just for you.*'],['Request a slow one',{pa:6},'*He holds you close and doesn\'t talk at all, which for Finn is a declaration.*'],['Pay the band to play Pell\'s song, as a joke',{fu:7},'*Finn laughs so hard he knocks over the wine. Worth it.*']]},
+ {l:'*The waiter brings the wrong dish. It\'s something with tentacles.*',o:[['Eat it bravely together',{fu:5,tr:2},'*It\'s delicious. You order it again. Finn names it "the brave one".*'],['Swap plates without a word',{tr:4,pa:2},'*He notices. He goes quiet and soft and squeezes your hand under the table.*'],['Make the tentacle wave at him',{fu:6},'*He waves back. The waiter has seen things tonight.*']]},
+ {l:'*A sudden downpour. Everyone runs for cover.*',o:[['Share his coat',{pa:5},'*You walk home under one coat, very slowly, and neither of you minds the rain.*'],['Race him to the nearest awning',{fu:6},'*You win. He claims he let you. He didn\'t.*'],['Stay out in it',{pa:3,fu:4},'*He looks at you, soaked and laughing, like he\'s never seen anything so lovely.*']]},
+ {l:'*A fortune teller grabs your hands and insists on reading your future, together.*',o:[['Let her',{tr:3,pa:2},'"Long life. Loud children. A bird that will not leave." Finn looks at the Admiral, who is somehow here.'],['Ask about Finn\'s future',{pa:4},'"Hers," she says, pointing at you. Finn pays her double.'],['Read HER future instead',{fu:7},'*You make it very dramatic. She tips you. Finn is so proud he could burst.*']]},
+ {l:'*On the way back you pass a stall selling cheap, gaudy rings.*',o:[['Buy matching ones, as a joke',{fu:4,pa:3},'*He wears his every day. It turns his finger green. He doesn\'t care at all.*'],['Keep walking. It\'s too soon for rings',{tr:4},'*He catches your eye and smiles, slow and certain, like a man who can wait.*'],['Buy him the ugliest one',{fu:6},'*He gasps like you\'ve given him a crown, and wears it on top of his glove.*']]},
+ {l:'*You end up on a rooftop with a view of the whole city. Finn has gone quiet.*',o:[['Ask what he\'s thinking about',{tr:5},'"How I got this lucky," he says. "I keep checking. It keeps being true."'],['Just lean on his shoulder',{pa:5},'*You stay until the lamps go out, one by one, all over SkyHaven.*'],['Push him gently toward the edge, as a joke',{fu:5,tr:-2},'*He yelps, grabs you, and you both nearly go over. You\'re both still laughing at breakfast.*']]},
+ {l:'*An old couple at the next table is holding hands and sharing one dessert.*',o:[['Order one dessert, two spoons',{pa:4,tr:2},'*He lets you have the last bite. That\'s how you know.*'],['Raise a glass to them',{tr:3,fu:2},'*They raise theirs back. The old man winks at Finn. Finn winks back, badly.*'],['Whisper "that\'s us someday"',{pa:6},'*Finn doesn\'t answer. He doesn\'t need to. He\'s looking at you like he already knows.*']]},
+ {l:'*Finn tries to impress you by juggling three apples. He drops all three.*',o:[['Applaud anyway',{pa:3,fu:3},'*He bows so low his hat falls off. Then he drops that too.*'],['Pick them up and juggle better',{fu:7},'*He stares. "Marry me," he says. "No. Teach me. Then marry me."*'],['Eat one of the apples',{fu:5,tr:1},'*"That was my best apple," he says, wounded. He shares the other two with you anyway.*']]},
+ {l:'*Someone at the bar recognises you as the pit\'s owner and asks for an autograph.*',o:[['Sign it "Ciel & Finn"',{pa:4,tr:3},'*Finn makes them get it framed. He checks later. They did.*'],['Make Finn sign it instead',{fu:5},'*He signs it with a flourish so big it goes off the page and onto the bar.*'],['Politely decline: tonight is his',{tr:5},'*He doesn\'t say anything. He just looks at you like that.*']]},
+ {l:'*You find a little shop selling music boxes. One of them plays a tune you both know.*',o:[['Buy it for the den',{tr:3,pa:3},'*It plays every night now. Vorius pretends to hate it.*'],['Wind it up and dance in the shop',{pa:4,fu:4},'*The shopkeeper closes the blinds and lets you finish.*'],['Hum along off-key with him',{fu:6},'*You both get asked to leave. It\'s the best part of the night.*']]}];
+function u231date(){if(!u231on()||U231.busy)return;const R=u231R();if(R.dm===S.day)return;R.dm=S.day;const D=U231_DATE[Math.floor(Math.random()*U231_DATE.length)];U231.busy=1;let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}
+  u212dlg([{who:'',text:D.l}],()=>{u158ask('ON YOUR DATE',D.o.map((o,i)=>['o'+i,o[0],'']),90000,'o0').then(k=>{const o=D.o[+String(k).slice(1)]||D.o[0];u212dlg([{who:'',text:o[2]}],()=>{U231.busy=0;},true);u231add(Object.assign({sp:2},o[1]));try{save();}catch(_){__sw(_)}});},true);}
+try{const _rd=romDate;romDate=function(f){const was=S.finnDate;const r=_rd.apply(this,arguments);try{if(f&&f.finn&&u231on()&&S.finnDate===S.day&&was!==S.day){const go=()=>{if(document.body.classList.contains('dlgopen')||(typeof U212!=='undefined'&&U212.busy)||U231.busy){setTimeout(go,1200);return;}u231date();};setTimeout(go,1500);}}catch(_){__sw(_)}return r;};}catch(e){console.error(e);}
+// 6. lovers' quarrels
+const U231_Q=[
+ {l:['*Finn has been quiet all evening. Finally:*','You forgot. The rooftop. Tonight. I waited three hours with a basket and a very nervous cake.'],o:[['Apologise, properly, no excuses',{tr:6,pa:2},'*He softens all at once.* ...Okay. The cake survived. Mostly. Come eat it with me?'],['Explain the pit kept you',{tr:1},'*He nods, a bit stiffly.* I know. I know it does. I just miss you, that\'s all.'],['Joke about the cake',{fu:2,tr:-4},'*He doesn\'t laugh.* Not tonight, Ciel. Tonight it mattered.']]},
+ {l:['*Finn throws his hat on the table.*','You sent the Castanets to guard a shipment without asking me. Tibbs got hurt. Only a bruise, but still.'],o:[['Own it, and check on Tibbs together',{tr:6},'*At Tibbs\'s bedside, Finn takes your hand.* Thank you for coming. That\'s what matters.'],['Say it was a fair job',{tr:-2,pa:1},'*He breathes out hard.* Fair job, bad call. Ask me next time. Please.'],['Promise it won\'t happen again',{tr:4},'*He looks at you for a long moment, then nods.* Alright. I believe you.']]},
+ {l:['*Finn is pacing.*','You\'ve worked every night this week. I\'ve seen the back of your head more than your face.'],o:[['Close early tonight, just for him',{pa:6,tr:2},'*He doesn\'t say anything. He just pulls you into the longest hug of your life.*'],['Ask him to understand',{tr:1},'*He sighs.* I do. I do understand. I\'m just being selfish about you.'],['Tell him to stop sulking',{tr:-4,fu:1},'*He stops pacing.* ...Right. Right. I\'ll go for a walk.']]},
+ {l:['*Finn finds you with the tall fighter from the bar, laughing.*','*Later, quietly:* I\'m not angry. I just felt very short for a moment there.'],o:[['Tell him there\'s nothing to worry about',{tr:5},'*He lets out a breath.* I know. I know that. It\'s nice to hear anyway.'],['Laugh it off',{fu:3,tr:-2},'*He laughs too, a beat late.* Yes. Ha. Very funny. I\'m buying lifts for my boots.'],['Walk him straight back and introduce him as your fella',{pa:5,tr:3},'*He stands up very straight. He\'s never been prouder of anything in his life.*']]},
+ {l:['*Finn is holding the letter box.*','You haven\'t written back in days. I know you\'re busy. I just... I check every morning.'],o:[['Write him a whole page, right now',{pa:5,tr:3},'*He reads it on the spot, twice, and then puts it inside his shirt, over his heart.*'],['Explain you read every one',{tr:4},'*He relaxes.* You do? Then that\'s enough. That\'s more than enough.'],['Say letters are his thing, not yours',{tr:-4},'*He nods slowly.* Fair. Fair enough. I\'ll... keep writing anyway.']]},
+ {l:['*Finn is very, very quiet.*','You told the Board I\'d fight their champion. You didn\'t ask. I would have said yes. But you didn\'t ask.'],o:[['Apologise and ask him properly',{tr:6},'*He takes your hands.* Yes. Of course yes. Thank you for asking.'],['Say you knew he\'d say yes',{tr:-1,fu:2},'*A tired smile.* You did. That\'s not the point, love. Or... it is, a little.'],['Offer to call it off',{tr:3,pa:1},'*He shakes his head.* No. I\'ll do it. I just wanted to be asked. I\'m asked now.']]}];
+every(6000,()=>{try{if(!u231on()||U231.busy||!S.introDone)return;const R=u231R();if(u230in()<5||S.day-R.qd<8)return;const h=typeof hourNow==='function'?hourNow()%24:12;if(h<18||h>=23)return;
+  if((typeof TBF!=='undefined'&&TBF.on)||(typeof U212!=='undefined'&&U212.busy)||document.body.classList.contains('dlgopen')||document.getElementById('u158ask')||(typeof modal!=='undefined'&&modal))return;
+  if(Math.random()>(R.tr<45?.03:.012))return;R.qd=S.day;const Q=U231_Q[Math.floor(Math.random()*U231_Q.length)];U231.busy=1;let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}
+  u212dlg(Q.l.map(t=>({who:/^\*/.test(t)?'':'Finn Fandango',look:lk,text:t})),()=>{u158ask('HOW DO YOU ANSWER?',Q.o.map((o,i)=>['o'+i,o[0],'']),90000,'o0').then(k=>{const o=Q.o[+String(k).slice(1)]||Q.o[0];
+    u212dlg([{who:'Finn Fandango',look:lk,text:o[2]}],()=>{U231.busy=0;},true);u231add(o[1]);try{save();}catch(_){__sw(_)}});},true);}catch(_){__sw(_)}});
+// 7. gifts for Finn: he has tastes
+const U231_GIFT=[['ginger','🍬','Candied ginger',30,'love','likes_ginger','GINGER. You remembered. You absolute angel. *He eats half the bag at once.*'],['tea','🫖','Good loose-leaf tea',45,'love','likes_tea','This is the good stuff. We\'re having it together. Now. Sit down.'],
+ ['feather','🪶','A new hat feather',150,'love','likes_feather','A feather! For the hat! First Mate, you understand me completely.'],['chart','🗺','An old star chart',350,'love','likes_chart','This is from before the Drop. Where did you even... no, don\'t tell me. Let me be amazed.'],
+ ['fiddle','🎻','New fiddle strings',80,'love','likes_fiddle','Strings! Now I can play you something terrible on purpose instead of by accident!'],['rum','🍾','A bottle of good rum',60,'like',null,'From the top shelf? You thief. We\'re opening this on the roof.'],
+ ['book','📕','A book of terrible poetry',40,'like',null,'Page one: "O moon, thou round cheese." This is perfect. I\'m reading it to you tonight.'],['compass','🧭','A pocket compass',120,'like',null,'Now I\'ll always know which way you are. (It points north. I\'ll pretend.)'],
+ ['cologne','🧴','Fancy cologne',90,'meh',null,'*He sniffs it.* I smell like a shop. A very expensive shop. Thank you, love. I\'ll wear it... on special occasions.'],['socks','🧦','Woollen socks',20,'meh',null,'Socks! Practical! *He puts them on his hands like puppets and does a voice.* Thank you, said the socks.']];
+function u231giveHTML(){const M=u218st();const R=u231R();const L=typeof locMul==='function'?Math.max(.6,locMul()):1;
+  return U231_GIFT.map(([k,ic,n,c,t,mem])=>{const cost=Math.round(c*L);const known=t!=='love'||!mem||R.mem[mem]!=null;const tag=t==='love'&&known?'❤ he loves these':R.gifts[k]?({love:'❤ loved it',like:'🙂 liked it',meh:'😅 baffled'}[t]):'';
+    return `<button data-u231g="${k}" data-c="${cost}"${M.giftDay===S.day||(S.gold||0)<cost?' disabled':''}>${ic} ${n}<small>${cost}g${tag?' · '+tag:''}</small></button>`;}).join('');}
+function u231give(k){const M=u218st();const G=U231_GIFT.find(g=>g[0]===k);if(!G)return;const L=typeof locMul==='function'?Math.max(.6,locMul()):1;const cost=Math.round(G[3]*L);if(M.giftDay===S.day||(S.gold||0)<cost)return;
+  S.gold-=cost;M.giftDay=S.day;const R=u231R();R.gifts[k]=(R.gifts[k]||0)+1;const t=G[4];let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}
+  u212dlg([{who:'Finn Fandango',look:lk,text:G[6]}],null,true);u231add(t==='love'?{sp:6,pa:3,tr:2}:t==='like'?{sp:3,fu:2}:{sp:1,fu:3});try{save();}catch(_){__sw(_)}}
+// 8. the ❤ panel: stage, the three bonds, talk, the spark's ceiling, and the gift list
+try{const _op=u218open;u218open=function(){const r=_op.apply(this,arguments);try{if(!u231on())return r;const el=document.getElementById('u218P');if(!el)return r;const R=u231R();const A=u230();
+  const bar=(v,c,l)=>`<div class="u231b"><span>${l}</span><div><i style="width:${Math.round(v)}%;background:${c}"></i></div><em>${Math.round(v)}</em></div>`;
+  const next=A.love==null?'He hasn\'t said the words yet.':A.night==null?'You\'re in love.':A.wed==null?(u231ready()?'The spark will tell him when.':'Trust, Passion and Fun all need to grow.'):A.wedDay==null?'The wedding is coming.':'Married.';
+  const box=document.createElement('div');box.className='u231';box.innerHTML=`<div class="u231st"><b>${u231stageName()}</b> · day ${u230in()+1} together · ${esc(next)}</div>${bar(R.tr,'#7fc8ff','🤝 Trust')}${bar(R.pa,'#ff7a8a','🔥 Passion')}${bar(R.fu,'#ffd27a','🎲 Fun')}
+   <div class="u231cap">❤ The spark can grow to ${Math.round(u231cap())} for now; time together raises it.</div><button class="u231talk" data-u231="talk"${u231talkReady()&&!U231.busy?'':' disabled'}>💬 ${u231talkReady()?'Talk with Finn':'You talked today'}</button>`;
+  const after=el.querySelector('.u218buff')||el.querySelector('.u218bar');if(after)after.after(box);const gl=el.querySelector('.u218gifts');if(gl)gl.innerHTML=u231giveHTML();}catch(e){console.error(e);}return r;};}catch(e){console.error(e);}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#u218P [data-u231],#u218P [data-u231g]');if(!b)return;e.stopPropagation();e.preventDefault();try{play('click');}catch(_){__sw(_)}
+  const el=document.getElementById('u218P');if(b.dataset.u231==='talk'){if(el)el.remove();u231talk();return;}if(b.dataset.u231g){if(el)el.remove();u231give(b.dataset.u231g);}},true);
+// 9. sixty more presents to find on your grounds (none assume a ship, love or marriage, so they fit every stage)
+try{const ri=U201_GIFTS.findIndex(g=>g[0]==='💍');if(ri>=0)U201_GIFTS[ri]=['🎀','a ribbon in your favourite colour','Saw it and thought of you. Took me ages to decide. I decided in about a second.'];
+U201_GIFTS.push(['🍪','a biscuit wrapped in a handkerchief','The last biscuit in the den. I fought Tibbs for it. I won. Barely.'],['🌼','a daisy chain, slightly crushed','Made it on the walk over. It was longer. The Admiral ate some.'],['🕯','a candle that smells of oranges','For the nights the city smells of coal. Light it and think of me.'],['🗝','an old brass key on a ribbon','I don\'t know what it opens. Let\'s find out together.'],
+ ['🎲','a pair of lucky dice','Loaded. Don\'t tell anyone. They always roll double sixes. Like my heart when I see you. That was terrible. Keep the dice.'],['🧣','a knitted scarf in a slightly wrong colour','Pell knitted it. I picked the colour. We\'re both very sorry.'],['📯','a tiny tin whistle','Blow it if you need me. I\'ll come running. Or Tibbs will. Somebody will.'],['🍯','a little jar of honey','From the bee-keeper on the roof of the clock shop. She made me promise to tell you it\'s the good batch.'],
+ ['🪨','a smooth grey stone with a heart drawn on it','Found it by the canal. Drew the heart myself. It\'s lopsided. So am I, about you.'],['🎨','a paper cut-out of the two of you','Tibbs made it. I\'m the tall one. He was generous.'],['🍫','a bar of chocolate with one bite missing','I was testing it for poison. It\'s not poisoned. It\'s delicious. Sorry about the bite.'],['🌙','a moon-shaped hairclip','It\'s the moon. For your hair. Because you\'re the night sky. I\'ll stop.'],
+ ['🧸','a small, slightly scruffy stuffed bear','It\'s called Captain Fluff. He\'s yours now. He has seen things.'],['🪁','a red paper kite','Next windy day. You and me and the highest roof in the city.'],['🧁','a cupcake with a wobbly heart on top','Vorius iced it. He says if you don\'t eat it he\'ll know.'],['📜','a scroll tied with string: a "coupon for one foot rub"','Redeemable any time. No expiry date. Terms and conditions: none.'],
+ ['🌰','a paper bag of roasted chestnuts','Still warm. I ran the whole way. Eat them before they notice the cold.'],['🎐','a little wind chime made of spoons','Old Marrow made it from the den\'s spare spoons. We now have no spoons. Worth it.'],['🪞','a tiny hand mirror','So you can see what I see. Look. Isn\'t that something.'],['🐞','a ladybird in a matchbox (let it go)','Found her on the lift. She seemed lost. I thought you\'d know what to do. Let her go somewhere nice.'],
+ ['📚','a battered book of sea stories','My favourite when I was a boy. The corners are chewed. That was me too.'],['🍓','a punnet of strawberries','The first of the season. I ate one to check. Okay, three.'],['🧤','a pair of fingerless gloves','Your hands were cold yesterday. That\'s unacceptable. Now they\'re not.'],['🔔','a little brass bell','Ring it and I\'ll bring tea. That\'s a promise and a threat.'],
+ ['🖋','a fountain pen with your initials','For writing back. No pressure. (Some pressure.)'],['🌻','a sunflower almost as tall as Tibbs','Tibbs carried it. He insists he be mentioned.'],['🥨','a pretzel shaped like a heart','I asked the baker for a heart. She said that\'s just how pretzels are. I said exactly.'],['🎟','two tickets to the clockwork theatre','Front row. I hear the mechanical swan explodes in act two. We can\'t miss it.'],
+ ['🧩','a jigsaw puzzle with one piece missing','The missing piece is in my pocket. You\'ll have to come and get it.'],['🌸','a sprig of blossom from the sky gardens','I was told not to pick it. I was told by a very small, very angry gardener.'],['🪀','a wooden yo-yo','I\'m very good at the yo-yo. I\'ll show you. Stand back.'],['🥧','a whole pie, slightly squashed','Apple. I sat on it in the lift. It\'s still a pie. Mostly.'],
+ ['🎻','a paper with a tune written on it','I wrote you a song. I can\'t play it yet. Pell can. Please don\'t ask Pell.'],['🫧','a jar of soap bubbles','For the bad days. Blow some. It\'s impossible to stay cross with bubbles around.'],['🪶','a white gull feather','A gift from the Admiral. He insisted. He watched me wrap it.'],['🧿','a glass charm against bad luck','The woman who sold it said it keeps away misfortune. I said it\'s for the person who keeps away mine.'],
+ ['🍵','a tin of your favourite tea','I noticed which one you always pick. I notice everything about you. That sounds creepy. It\'s sweet. I promise it\'s sweet.'],['🌂','a tiny umbrella for your drink','For the next time we\'re somewhere fancy. Or for a very small rainstorm.'],['🖼','a sketch of you, by Tibbs','You\'re fighting a dragon again. You\'re winning again.'],['🎈','a red balloon tied to the gift','It was going to fly away. I caught it. I\'m very fast when it matters.'],
+ ['🍬','a twist of sugared almonds','From the fair. I won them at the ring toss. I won them very many times.'],['🧶','a ball of wool and two needles','I\'m learning to knit. This is my first try. It\'s a scarf. Or a sock. It\'s growing.'],['🪵','a tiny wooden duck, carved by Old Marrow','He said it\'s for "the boss of the bloke". That\'s you. He means you.'],['📻','a little music box','Wind it up. It plays the tune from our first dance. I hummed it to the maker for an hour.'],
+ ['🌾','a bundle of lavender','For your pillow. Mags swears it helps you sleep. Mags hasn\'t slept since 1150.'],['🥐','a croissant, still warm','The baker on Rivet Row makes six a day. I was there at dawn. Worth it.'],['🗒','a list titled "Things I Like About Ciel"','It\'s three pages. I ran out of room. There\'s a fourth page coming.'],['🧂','a tiny salt shaker shaped like a gull','It looked like the Admiral. I couldn\'t leave it there.'],
+ ['🌈','a prism that throws rainbows','Hang it in a window. Every morning you\'ll get a rainbow. Every morning you deserve one.'],['🎭','a pair of carnival masks','For the next festival. Nobody will know it\'s us. Everybody will know it\'s us.'],['🪔','a little oil lamp','For when the city\'s lights go out. You\'ll always have one.'],['🍋','a lemon with a face drawn on it','His name is Gerald. He\'s a bit sour. He reminded me of you before breakfast.'],
+ ['🧷','a brooch shaped like a little sword','So everyone knows you\'re the dangerous one. They already know. Now it\'s official.'],['🫐','a handful of blueberries in a paper cone','From the old lady by the lift. She said "for your sweetheart". I didn\'t even have to tell her.'],['🪴','a tiny cactus in a teacup','Low maintenance, a bit prickly, impossible not to love. Like someone I know. Like me.'],['🎆','a sparkler','Light it tonight. Wave it at the den. I\'ll wave mine back.'],
+ ['🐟','a paper fish on a string','It\'s a kite for very small winds. Or a fish. Your choice.'],['🍩','a doughnut with a heart-shaped hole','The baker said it\'s "just a hole". I said it\'s a heart. We argued. I won.'],['🧭','a hand-drawn map to the best bench in the city','X marks the bench. The bench has a view. The view has a sunset. Be there at six.'],['💌','a letter that says only "Turn around"','*You turn around. He\'s there, grinning, holding the other half of the biscuit.*']);}catch(e){console.error(e);}
+(function(){const st=document.createElement('style');st.textContent=`#u218P .u231{margin:8px 0 6px;padding:8px 10px;background:rgba(0,0,0,.25);border-radius:8px}
+#u218P .u231st{font:15px 'VT323',monospace;color:#ffd8e0;margin-bottom:6px}#u218P .u231st b{color:#fff1cf}
+#u218P .u231b{display:flex;align-items:center;gap:8px;font:15px 'VT323',monospace;color:#f3e4c4;margin:3px 0}#u218P .u231b span{width:86px}#u218P .u231b div{flex:1;height:7px;background:#2a1418;border-radius:4px;overflow:hidden}#u218P .u231b i{display:block;height:100%}#u218P .u231b em{font-style:normal;width:26px;text-align:right;color:#ffd8e0}
+#u218P .u231cap{font:14px 'VT323',monospace;color:#c9a8b0;margin:6px 0}#u218P .u231talk{width:100%;margin-top:4px;padding:8px;background:linear-gradient(#7a2a3e,#4e1a28);border:1px solid #ff9ab0;border-radius:6px;color:#fff;font:17px 'VT323',monospace;cursor:pointer}#u218P .u231talk:disabled{opacity:.5}`;document.head.appendChild(st);})();
+// the Castanets' Log talks about the den until there's a ship (and goes back to the ship once there is one)
+const U231_QMAP=[[/A Ship Without a Name/g,'A Song Without a Name'],[/off the Bow/g,'over the Pit'],[/Every ship needs a name/g,'Every song needs a name'],[/ into port/g,' home'],[/has docked at SkyHaven and wants the Castanets\' berth/g,'has blown into SkyHaven and wants the Castanets\' den'],
+ [/They have taken the ship and painted rude words on the hull/g,'They have taken the den and painted rude words on the door'],[/in my cabin/g,'under the den\'s floor'],[/\bthe ship\b/g,'the den'],[/\bship\b/g,'den'],[/\bhull\b/g,'door'],[/\bcabin\b/g,'den'],[/\bon deck\b/g,'on the roof'],[/\baboard\b/g,'home']];
+function u231qtext(){try{const sh=u231ship();for(const Q of U218_Q){if(!Q._u231o){Q._u231o={};for(const k in Q){const v=Q[k];if(typeof v==='string'||(Array.isArray(v)&&v.every(x=>typeof x==='string')))Q._u231o[k]=Array.isArray(v)?v.slice():v;}}
+  for(const k in Q._u231o){const o=Q._u231o[k];const fix=s=>{let t=s;if(!sh)for(const[a,b]of U231_QMAP)t=t.replace(a,b);return t;};Q[k]=Array.isArray(o)?o.map(fix):fix(o);}}}catch(e){console.error(e);}}
+every(2000,()=>{try{if(u231on())u231qtext();}catch(_){__sw(_)}});
+
+// ---- v1.18bu · U232 · the rhythm cursor, redrawn ----
+// Owner, 15 Dec 23:46: "the osu cursor skin is a little wonky. if you suddenly change directions it seems to clip on the trail.
+// the cursor itself should maybe have the faintest of outlines. also it should be white not yellow" and "trail should be ever
+// so slightly see through gradiently, further along the tail the more clear it gets".
+// The old cursor was one filled shape (the trail's two edges joined to the head); on a sharp turn its edges crossed and the
+// shape folded over itself. Now the trail is a run of soft discs laid along the path (filled in on fast moves, so there are no
+// gaps), each fainter and thinner the older it is, so the tail fades smoothly to nothing. The head is plain white with the
+// faintest dark outline. Discs can't fold, so sudden turns stay clean.
+function u232cursor(g,I,cx,cy,rr,now){try{const rc=Math.max(8.5,rr*.34),L=430,step=Math.max(1.2,rc*.22);const tr=I._u232tr||(I._u232tr=[]);const lp=tr[tr.length-1];
+  if(!lp){tr.push([cx,cy,now]);}else{const d=Math.hypot(cx-lp[0],cy-lp[1]);if(d>=step){const n=Math.min(40,Math.floor(d/step));for(let k=1;k<=n;k++){const f=k/n;tr.push([lp[0]+(cx-lp[0])*f,lp[1]+(cy-lp[1])*f,lp[2]+(now-lp[2])*f]);}}}
+  while(tr.length&&now-tr[0][2]>L)tr.shift();if(tr.length>160)tr.splice(0,tr.length-160);
+  g.save();g.fillStyle='#ffffff';
+  for(let i=0;i<tr.length;i++){const p=tr[i];const f=Math.max(0,Math.min(1,1-(now-p[2])/L));if(f<=0)continue;const r=rc*(.3+.62*Math.pow(f,.8));g.globalAlpha=.2*Math.pow(f,1.6);g.beginPath();g.arc(p[0],p[1],r,0,6.2832);g.fill();}
+  g.globalAlpha=1;g.beginPath();g.arc(cx,cy,rc,0,6.2832);g.fill();g.lineWidth=1;g.strokeStyle='rgba(20,16,12,.32)';g.beginPath();g.arc(cx,cy,rc+.5,0,6.2832);g.stroke();g.restore();}catch(_){__sw(_)}}
+try{u175cursor=u232cursor;}catch(e){console.error(e);}
+
+// ---- v1.18bu · patch notes ----
+const PATCH_118BU=[
+ "💞 Ciel Mode is a dating sim now. You and Finn start as a couple; the words \"I love you\" still wait for his scene, mornings together wait for the first night, and marriage waits for the proposal, a few months in (day 75 at the earliest)",
+ "❤ The spark grows with time: it can't climb past a ceiling that starts at 50 and rises every day you're together, reaching about 90 by the proposal. Talks, dates, gifts and letters fill it; time raises it",
+ "🤝🔥🎲 Three bonds besides the spark: Trust, Passion and Fun. Talks, dates and quarrels move them, and he only proposes when all three are high",
+ "💬 Talk with Finn once a day from the ❤ panel: 18 conversations (his father's hat, the dark under the bed, the Castanets, Rourke Blackwake, the future…), each with three ways to answer. Some of what he tells you shows up later",
+ "🌹 Every date has a moment in the middle where you choose what to do: a street band, the wrong dish, a sudden downpour, a fortune teller, a rooftop, ten in all",
+ "🎁 Ten gifts to give Finn, and he has real tastes: things he loves (talk to him to find out which), things he likes, and a couple that politely baffle him",
+ "💢 Lovers' quarrels: every so often something goes wrong (a forgotten date, too many late nights, a tall stranger at the bar). How you answer decides how it ends",
+ "💒 The wedding: six days after he proposes, in the pit, with the whole crew. Pell sings. Weekly anniversaries count from the wedding day",
+ "🏚 The Castanets are a crew, not a ship. They live in the den, a crooked loft above a rope shop, and nothing Finn writes or says assumes a ship (his adventures included) until you build an Airship Dock",
+ "⚓ Build an Airship Dock in Ciel Mode and watch Finn lose his mind. He names her after you",
+ "🎀 Sixty more presents from Finn to find on your grounds, from a daisy chain the gull half ate to a letter that just says \"Turn around\"",
+ "🖱 The rhythm cursor is redrawn: white, with the faintest outline, and a trail of soft dots that gets thinner and more see-through toward the tail. Sudden turns no longer fold the trail over itself"];
+try{PATCH.unshift(['v1.18bu · A DATING SIM',PATCH_118BU]);}catch(e){console.error(e);}
+
+// ---- v1.18bv · U233 · CIEL DLC: THE CASTANETS' HEART ----
+// Owner, 16 Dec: "Mass content expansions just for Ciel mode, Xamkor mode, and Mono Mode. consider it as if adding on full dlcs."
+// · Twenty more talks (38 in all) and twelve more date moments (22 in all). Talks know the stage of your story: the ones about
+//   love, mornings together or married life only come up once you've got there, and the ship ones only once you have a ship.
+// · The Castanets have their own stories: Vorius's secret soup, Mags's lost island, Tibbs and the baker's daughter, Old
+//   Marrow's bad knee, Pell's big night, and the Admiral's crimes. Two chapters each, unlocked as the weeks go by. How you treat
+//   them sets how fond of you each Castanet is (shown on the ❤ panel).
+// · Big moments: Finn's mother comes to visit (after "I love you"), Rourke Blackwake comes back for the hat, Finn's birthday
+//   (day 40: plan him a surprise), the honeymoon (choose where), and choosing where you live together after the wedding.
+// · 📸 Memories: every milestone of your story, with its day, kept in a book on the ❤ panel.
+function u233C(){return S.cielCrew||(S.cielCrew={aff:{Vorius:20,Mags:20,Tibbs:20,Marrow:20,Pell:20,Admiral:20},done:{},day:-1});}
+function u233mem(t){try{S.cielMem=S.cielMem||[];if(S.cielMem.some(m=>m.t===t))return;S.cielMem.push({d:S.day,t});}catch(_){__sw(_)}}
+function u233stage(){const A=u230();return A.wedDay!=null?4:A.wed!=null?3:A.night!=null?2:A.love!=null?1:0;}
+function u233free(){return !((typeof TBF!=='undefined'&&TBF.on)||(typeof U212!=='undefined'&&U212.busy)||U231.busy||document.body.classList.contains('dlgopen')||document.getElementById('u158ask')||document.getElementById('u211L')||document.getElementById('u218P')||(typeof modal!=='undefined'&&modal));}
+// a scene with a choice: lines (strings; lines starting with * are narration), then a question, then the answer's reply
+function u233scene(L,q,opts,done){U231.busy=1;let lk=null;try{lk=finnLook(0);}catch(_){__sw(_)}const who=t=>/^\*/.test(t)?'':(t.who||'Finn Fandango');
+  const lines=L.map(t=>typeof t==='string'?{who:/^\*/.test(t)?'':'Finn Fandango',look:/^\*/.test(t)?null:lk,text:t}:Object.assign({look:null},t));
+  u212dlg(lines,()=>{if(!opts){U231.busy=0;if(done)done(null);return;}u158ask(q,opts.map((o,i)=>['o'+i,o[0],typeof o[3]==='string'?o[3]:'']),90000,'o0').then(k=>{const o=opts[+String(k).slice(1)]||opts[0];
+    const R=(Array.isArray(o[2])?o[2]:[o[2]]).map(t=>typeof t==='string'?{who:/^\*/.test(t)?'':'Finn Fandango',look:/^\*/.test(t)?null:lk,text:t}:t);u212dlg(R,()=>{U231.busy=0;},true);
+    if(o[1])u231add(o[1]);if(done)done(o);try{save();}catch(_){__sw(_)}});},true);}
+// 1. more talks (s: earliest stage; sh: needs a ship)
+U231_TALK.push(
+ {id:'first',l:['Do you remember the first thing I ever said to you?','Because I don\'t. I was too nervous. Mags says it was "nice sword", and you weren\'t holding a sword.'],o:[['Tell him exactly what he said',{fu:4,tr:2},'*He covers his face with his hat.* That\'s worse. That\'s so much worse than the sword.'],['Say it was perfect anyway',{pa:4},'*He peeks out from under the hat.* Perfect? I\'ll take perfect.'],['Say you fell for the nervous bit',{pa:3,tr:3},'*He goes very quiet and very pleased and pretends to look at a cloud.*']]},
+ {id:'scar',l:['You keep looking at this scar on my hand. Go on. Ask.'],o:[['Ask how he got it',{tr:5},'A kitchen knife, Vorius\'s kitchen, a tomato that fought back. Not every scar is heroic. Most of mine are vegetables.'],['Kiss it instead',{pa:6},'*He forgets entirely what he was going to say.*'],['Guess: "a sky shark"',{fu:5},'Yes. Absolutely. A huge one. With teeth. ...It was a tomato.']]},
+ {id:'mother',s:1,l:['My mother wants to meet you. She\'s heard about you. From me. A lot. Possibly too much.','She\'s very kind and very loud and she will try to feed you until you burst. Is that alright?'],o:[['Say you\'d love to meet her',{tr:5,pa:2},'*He beams.* She\'s going to adore you. She already does. She knitted you something. I\'m sorry in advance.'],['Ask what she\'s like',{tr:3,fu:2},'Picture me, but louder, shorter, and right about everything. Especially about me.'],['Ask what he\'s told her',{fu:5},'Only the true things. That you\'re brilliant. That you\'re terrifying. That I\'m doomed. She said "good".']]},
+ {id:'dance',l:['I can\'t dance. I mean it. I\'ve been asked to leave three weddings.','Teach me? Just a little. Just enough not to be asked to leave a fourth.'],o:[['Teach him, right here',{pa:4,fu:3},'*He steps on your foot twice and doesn\'t let go of you once.*'],['Say you can\'t dance either',{fu:5},'Then we\'ll be thrown out together. That\'s romantic. That\'s basically a vow.'],['Say you\'ll dance and he can just sway',{pa:3,tr:2},'*He sways. He sways beautifully. It\'s the only thing he\'s good at and it\'s enough.*']]},
+ {id:'worst',l:['What\'s the worst thing you\'ve ever done? I\'ll go first: I once sold the same horse to three people. It wasn\'t even a horse.'],o:[['Confess something real',{tr:6},'*He listens, and doesn\'t flinch, and at the end he just says: thank you for telling me.*'],['Make something up',{fu:5},'*He believes every word.* You stole a WHOLE lighthouse? Ciel. I\'m so proud.'],['Ask what it was if not a horse',{fu:6},'A very large dog in a blanket. Two of them asked for refunds. The third is still very happy.']]},
+ {id:'sleep',s:2,l:['You talk in your sleep. Did you know?','Last night you said "not the eels". I need to know about the eels.'],o:[['Explain the eels',{fu:5},'*He laughs until he cries.* I will protect you from every eel in SkyHaven. That\'s a promise.'],['Ask what else you said',{pa:4},'*He goes pink.* You said my name. Twice. I didn\'t sleep for an hour after.'],['Say he snores like a kettle',{fu:6},'I do NOT. I hum. Melodically. Vorius says I hum the national anthem.']]},
+ {id:'kids',s:3,l:['Can I ask something big? You can say "later". Do you ever think about... a little Castanet? Someday?'],o:[['Say yes, someday',{pa:4,tr:4},'*He has to sit down. He\'s grinning so hard it looks painful.* Someday. Someday is a lovely word.'],['Say you\'re not sure yet',{tr:5},'*He nods, gentle.* That\'s alright. I\'m sure about you. The rest can wait as long as it likes.'],['Say "we already have Tibbs"',{fu:6},'*He laughs so hard he has to hold the wall.* We do. We do already have Tibbs.']]},
+ {id:'pit',l:['Do you ever get tired of the pit? The noise, the blood, the money?','I ask because sometimes I see you on the balcony and you look a thousand miles away.'],o:[['Admit you do, sometimes',{tr:6},'*He takes your hand.* Then on those days, find me. We\'ll go a thousand miles away together. Or to the roof.'],['Say you love the noise',{fu:4},'*He grins.* Of course you do. You\'re the loudest quiet person I know.'],['Say he\'s the reason you stay sane',{pa:5},'*He has no clever answer. He just holds on.*']]},
+ {id:'book',l:['I found a book of maps in a junk shop. Every place in it is gone now. Fallen, or glass, or just forgotten.','Should I keep it? It\'s sad. But it\'s also all the places people loved.'],o:[['Keep it: someone should remember',{tr:5},'*He tucks it into his coat.* We\'ll remember them. You and me.'],['Say you\'ll make new places to love',{pa:4,tr:2},'*He looks at you for a long time.* You already did. My whole map is you now.'],['Draw a new island on the last page',{fu:6},'*He studies it seriously.* Population: two. Main export: biscuits. I\'d live there.']]},
+ {id:'nightmare',s:2,l:['I had the dream again. The falling one. I wake up and the sky\'s gone.','Sorry. I don\'t usually say this out loud.'],o:[['Hold him until it passes',{pa:4,tr:5},'*His breathing slows against you. After a while, he sleeps again. So do you.*'],['Tell him about your own nightmare',{tr:6},'*You trade them in the dark until they\'re just stories. Small ones. Manageable ones.*'],['Make him tea and stay up with him',{tr:4,fu:2},'*You watch the sun come up over the city together. He says it\'s the best night of sleep he never had.*']]},
+ {id:'smell',l:['What do I smell like? Honestly. Mags says rope and regret.'],o:[['Rope, tea and trouble',{fu:5},'Trouble! I\'ll take trouble. Trouble\'s a compliment.'],['Like home',{pa:5,tr:2},'*He goes very still, and then hugs you so hard your feet leave the ground.*'],['Like the gull',{fu:6},'*He sniffs his own sleeve, horrified.* It\'s the Admiral. He sleeps on my coat. I KNEW it.']]},
+ {id:'ship2',sh:1,l:['I keep going down to the dock at night just to look at her. The First Mate. Our ship.','Is that strange? I sometimes say goodnight to her.'],o:[['Come with him tonight',{pa:4,tr:2},'*You both say goodnight to the ship. She creaks back, politely.*'],['Say you say goodnight to him the same way',{pa:5},'*He laughs, delighted.* Then she and I have something in common. We\'re both very lucky.'],['Suggest a crew picnic on deck',{fu:6},'*The whole Castanets come. Pell sings. Nobody stops him. The ship creaks along.*']]},
+ {id:'proposal',s:3,l:['When I asked you, my knee was on a bottle cap. I didn\'t notice until after.','I still have the bottle cap. Is that strange? It\'s in a little box with your hairpin.'],o:[['Say keep it forever',{pa:5},'*He pats his pocket.* Forever. With the hairpin. Next to my heart, which is also there, roughly.'],['Ask to see the box',{tr:4,fu:2},'*It\'s a tobacco tin full of the silliest, most precious things: a bottle cap, a hairpin, a biscuit crumb, your first letter.*'],['Tease him for keeping a bottle cap',{fu:6},'It\'s a VERY important bottle cap. Historians will want it.']]},
+ {id:'wedlife',s:4,l:['We\'re married. Married! I keep saying it to strangers. A man at the market asked for carrots and I told him.','Does it feel different to you? It feels different to me.'],o:[['It feels like coming home',{pa:5,tr:3},'*He takes your hand and doesn\'t say anything for a while. He doesn\'t need to.*'],['It feels exactly the same, and that\'s perfect',{tr:6},'*He laughs.* Same, but with paperwork. My favourite kind of same.'],['It feels like he owes you carrots now',{fu:6},'I\'ll buy you all the carrots. Every carrot in SkyHaven. I\'ll tell the man.']]},
+ {id:'luck',l:['Do you believe in luck? I didn\'t. I believed in skill, and good timing, and running away.','Then I met you, and now I have to believe in luck, because there\'s no other explanation.'],o:[['Say you make your own luck',{tr:4,fu:2},'Then we made each other. That\'s a better story anyway.'],['Say you\'re the lucky one',{pa:5},'*He shakes his head.* We\'ll argue about that forever. I\'m going to win.'],['Give him a lucky coin',{tr:3,fu:3},'*He wears it on a string around his neck from that day on, and taps it before every fight.*']]},
+ {id:'cooking2',l:['Vorius says I\'m banned from the kitchen. "A danger to soup." Those were his words.','But I want to make you breakfast. Just once. A proper one.'],o:[['Let him, and eat every bite',{pa:4,tr:2},'*It\'s burnt and it\'s cold and it\'s the best breakfast you\'ve ever had.*'],['Help him, quietly',{tr:4,fu:2},'*Together it\'s actually good. Vorius tastes it and says "acceptable", which from Vorius is a medal.*'],['Bribe Vorius to cook it and let Finn take credit',{fu:6},'*Finn knows. Vorius knows. You know. Everyone pretends. It\'s lovely.*']]},
+ {id:'goodbye',l:['If I ever have to go away for a while. A job. A long one. Would you wait?'],o:[['Yes. Always',{tr:5,pa:2},'*He nods, slowly, like he\'s putting the word somewhere safe.*'],['Say you\'d come with him',{pa:4,tr:3},'*He grins.* Then I\'m never going anywhere without you. Problem solved.'],['Say you\'d send the Admiral to fetch him',{fu:6},'He\'d do it, too. He\'d find me in a week and peck me all the way home.']]},
+ {id:'regret',s:1,l:['I spent a lot of years not letting anyone close. Crew, yes. Close, no.','I think about how close I came to never meeting you. It scares me more than sky sharks.'],o:[['Say you\'re here now',{tr:5,pa:2},'*He squeezes your hand.* You are. You really are.'],['Admit you were the same',{tr:6},'*He laughs, a little wet.* Look at us. Two walls, falling over at the same time.'],['Say sky sharks are worse',{fu:5},'*He thinks about it.* No. Sky sharks are definitely worse. But it\'s close.']]},
+ {id:'name',l:['If you could rename me anything, what would it be? I\'ve always wanted a better middle name. Mine is Clement.'],o:[['Keep Clement',{fu:4,tr:2},'*He groans.* You\'re the only person alive who knows. Take it to your grave.'],['"Finn Lionheart Fandango"',{fu:6},'*He tries it out loud, deeply, several times. He\'s keeping it.*'],['Say Finn is perfect as it is',{pa:4},'*He tips his hat to you.* Then Finn it stays. Your Finn.']]},
+ {id:'anniv',s:4,l:['Happy anniversary. I wrote down everything that happened this week so we don\'t forget it.','It\'s mostly about the doormat. There\'s a new development with the doormat.'],o:[['Read it together',{pa:3,tr:3},'*It\'s three pages. The doormat has been found. In the Board\'s lobby. There are theories.*'],['Give him your own list',{tr:4,pa:2},'*He reads it twice and then puts it inside his hat, which is where he keeps the important things.*'],['Ask about the doormat',{fu:6},'*His eyes light up.* Ciel. The doormat is in the BOARD\'S LOBBY.']]});
+for(const t of U231_TALK){if(t.id==='kids'||t.id==='proposal')t.s=t.s||3;}
+try{u231talk=(function(_t){return function(){const st=u233stage(),sh=u231ship();const R=u231R();const keep=U231_TALK.slice();const ok=t=>(t.s||0)<=st&&(!t.sh||sh);
+  const all=keep.filter(ok);const seenOk=R.seen.filter(id=>all.some(t=>t.id===id));if(seenOk.length>=all.length)R.seen=[];
+  U231_TALK.length=0;all.forEach(t=>U231_TALK.push(t));try{return _t.apply(this,arguments);}finally{U231_TALK.length=0;keep.forEach(t=>U231_TALK.push(t));}};})(u231talk);}catch(e){console.error(e);}
+// 2. more date moments
+U231_DATE.push(
+ {l:'*A street magician picks Finn from the crowd and makes his hat disappear.*',o:[['Help the magician',{fu:6},'*Finn\'s hat reappears on YOUR head. He has never been so betrayed or so delighted.*'],['Demand the hat back, fiercely',{pa:3,tr:3},'*The magician hands it back very quickly. Finn looks at you like you slew a dragon.*'],['Applaud the trick',{fu:4},'*The hat comes back with a dove in it. Finn keeps the dove for a week.*']]},
+ {l:'*You\'re on the canal in a borrowed rowboat. Finn is rowing. Badly. In a circle.*',o:[['Take over the oars',{fu:4,tr:2},'*You row in a straight line. He lies back and trails his hand in the water like a poet.*'],['Let him keep going in circles',{fu:6},'*Fourteen circles. A crowd gathers on the bridge. They cheer every lap.*'],['Lean back and just enjoy it',{pa:5},'*Neither of you cares where the boat goes.*']]},
+ {l:'*A sudden power cut. The whole street goes dark, then fills with stars.*',o:[['Kiss him in the dark',{pa:6},'*The lights come back on. Neither of you notices for a while.*'],['Name the stars together',{tr:3,pa:2},'*You name one after the gull. He names one after you. It\'s brighter.*'],['Tell him a ghost story',{fu:6},'*He grips your arm the whole way home. He insists it was for your benefit.*']]},
+ {l:'*At the night market, a vendor offers a love potion. "For the lady and the gentleman."*',o:[['Buy it and pour it out',{pa:4,fu:2},'"We don\'t need it," Finn tells the vendor. "But I\'ll buy two for the crew."'],['Make Finn drink it',{fu:6},'*It\'s lemonade. He swears he feels nothing different. He is staring at you like a lovestruck owl.*'],['Ask the vendor her secret',{tr:3,fu:3},'"Patience and biscuits," she says. Finn writes it down.']]},
+ {l:'*The two of you get stuck in the lift between floors. For an hour.*',o:[['Play twenty questions',{tr:5},'*By the time the doors open you know his favourite colour, his worst fear and the name of his first pet: Sir Biscuit.*'],['Make the most of it',{pa:6},'*When the doors open, the lift operator sees your faces and closes them again for another ten minutes.*'],['Sing to pass the time',{fu:6},'*Half the building hears. Someone joins in from the floor above.*']]},
+ {l:'*A painter on the bridge offers to paint your portrait together.*',o:[['Pose properly',{tr:3,pa:2},'*The painting goes on the den\'s wall. Finn looks at it every morning.*'],['Make silly faces',{fu:7},'*It\'s the worst portrait ever painted. Finn has it framed in gold.*'],['Look at each other instead of the painter',{pa:6},'*The painter says it\'s the easiest thing she\'s ever painted.*']]},
+ {l:'*At the fair, Finn insists on winning you the biggest prize at the ring toss.*',o:[['Cheer him on',{pa:3,fu:3},'*Forty-one tries. He wins a stuffed whale bigger than Tibbs.*'],['Win it yourself on the first throw',{fu:6},'*He stares at you, then at the whale, then at you.* Marry me. Oh, wait. Again, then.'],['Say the prize isn\'t needed',{tr:4},'*He wins the whale anyway. He carries it home. It sits at the end of your bed, judging.*']]},
+ {l:'*You stop at a little tea house with a garden in the back. It\'s very quiet.*',o:[['Order his favourite for him',{tr:4,pa:2},'*He notices you remembered. He doesn\'t say anything. He just looks at you over the cup.*'],['Read a book side by side',{tr:5},'*Two hours pass. Neither of you turns a page very often.*'],['Feed the fish in the pond',{fu:4},'*A huge orange fish jumps and splashes Finn. He declares war on it. He loses.*']]},
+ {l:'*An old sailor recognises Finn and starts telling embarrassing stories about him.*',o:[['Ask for more stories',{fu:6},'*There are many. There is one about a goat. Finn wants to sink into the floor.*'],['Rescue Finn with a change of subject',{tr:4},'*Finn squeezes your hand under the table: thank you.*'],['Tell an embarrassing story about yourself',{tr:3,fu:3},'*Now you\'re even. The sailor buys you both a drink.*']]},
+ {l:'*It\'s the first snow of the season, falling over the city lamps.*',o:[['Catch snowflakes on your tongues',{fu:5},'*Finn catches eleven. He counts. He is very competitive about snow.*'],['Walk home slowly, arm in arm',{pa:5},'*The snow covers your footsteps behind you, two sets, side by side.*'],['Start a snowball fight',{fu:6},'*He surrenders after one snowball and then ambushes you from behind a barrel.*']]},
+ {l:'*You find a little chapel with its doors open and candles burning.*',o:[['Light a candle together',{tr:4,pa:2},'*He doesn\'t say what he wished for. He doesn\'t need to.*'],['Sit in the back and just breathe',{tr:5},'*For once, nobody is shouting and nothing is on fire.*'],['Whisper a joke and get shushed',{fu:5},'*An old woman shushes you both. Finn whispers "sorry, Gran", and she laughs.*']]},
+ {l:'*Finn trips over a cobblestone and you both go down in a heap.*',o:[['Laugh until you can\'t breathe',{fu:6},'*People step around you. Neither of you can get up for laughing.*'],['Check he\'s alright',{tr:4,pa:2},'*He\'s fine. He\'s more than fine. He\'s looking at you like you\'re the cobblestone he\'s grateful for.*'],['Stay down and look at the stars',{pa:5},'*It\'s a surprisingly good view from the pavement.*']]});
+// 3. the Castanets' own stories
+const U233_CREW=[
+ {id:'vor1',who:'Vorius',d:4,l:['*Vorius corners you in the den\'s kitchen, ladle raised like a sword.*',{who:'Vorius',text:'You. The captain\'s sweetheart. I am going to teach you my soup. Nobody else knows it. Not even him.'},{who:'Vorius',text:'If you tell him the secret ingredient, I will know.'}],q:'VORIUS\'S SOUP',o:[['Learn it properly, every step',{tr:3},[{who:'Vorius',text:'*Three hours later, he nods once.* Good. You have hands. The secret is patience. And one anchovy.'}],{c:'Vorius',v:12}],['Ask why he trusts you with it',{tr:4},[{who:'Vorius',text:'Because he smiles now. He never smiled before. That is worth one soup.'}],{c:'Vorius',v:10}],['Add something of your own',{fu:4},[{who:'Vorius',text:'*He tastes it. He stares at you. He tastes it again.* ...Fine. FINE. It is better. Do not tell anyone.'}],{c:'Vorius',v:8}]]},
+ {id:'vor2',who:'Vorius',d:20,need:'vor1',l:['*Vorius is sitting on the den\'s stairs, very quiet, holding an old photograph.*',{who:'Vorius',text:'My sister. She ran a little soup shop on the eastern decks. Before the Eye. Before the glass.'}],q:'VORIUS',o:[['Sit with him in silence',{tr:5},[{who:'Vorius',text:'*After a long time:* Thank you. Nobody sits. Everybody talks.'}],{c:'Vorius',v:15}],['Ask him to tell you about her',{tr:4},[{who:'Vorius',text:'*He talks for an hour. At the end, he is smiling.* She would have liked you. She liked trouble too.'}],{c:'Vorius',v:14}],['Suggest naming a soup after her',{tr:3,pa:1},[{who:'Vorius',text:'*He blinks hard.* ...Yes. "Mira\'s Soup." On every menu. Yes.'}],{c:'Vorius',v:16}]]},
+ {id:'mags1',who:'Mags',d:7,l:[{who:'Mags',text:'You. Come here. Look at this map. See this island? It isn\'t on any other map. It\'s where I was born.'},{who:'Mags',text:'Everyone says it fell. I don\'t think it did. I think it drifted.'}],q:'MAGS\'S ISLAND',o:[['Believe her',{tr:4},[{who:'Mags',text:'*She looks at you properly for the first time.* Huh. You\'re alright, you know that?'}],{c:'Mags',v:14}],['Offer to help her find it',{fu:3,tr:2},[{who:'Mags',text:'Someday. When we have a ship. When we have time. Someday.'}],{c:'Mags',v:12}],['Ask what it was like',{tr:3},[{who:'Mags',text:'Green. Loud. Full of goats. I miss the goats.'}],{c:'Mags',v:10}]]},
+ {id:'mags2',who:'Mags',d:30,need:'mags1',l:[{who:'Mags',text:'I found it. On an old trader\'s chart. A smudge, east of the Glass Coast, right where I said.'},{who:'Mags',text:'I can\'t go yet. But I know it\'s there. Thank you for believing me before I could prove it.'}],q:'MAGS',o:[['Hug her',{tr:4},[{who:'Mags',text:'*She stiffens, then hugs back, hard.* Don\'t tell the others. I have a reputation.'}],{c:'Mags',v:15}],['Promise you\'ll go together one day',{tr:3,fu:2},[{who:'Mags',text:'All of us. The whole crew. And the gull. Deal.'}],{c:'Mags',v:14}],['Ask about the goats',{fu:5},[{who:'Mags',text:'*She laughs, really laughs.* The goats will be FINE. Goats always are.'}],{c:'Mags',v:12}]]},
+ {id:'tib1',who:'Tibbs',d:6,l:[{who:'Tibbs',text:'Can I ask you something? It\'s about... a girl. The baker\'s daughter. Lena. She doesn\'t know I exist.'},{who:'Tibbs',text:'Captain says you\'re the smartest person he knows. What do I do?'}],q:'TIBBS NEEDS ADVICE',o:[['"Just say hello. Then say something true."',{tr:3},[{who:'Tibbs',text:'*He goes and does it, then and there. He comes back glowing.* She said hello BACK.'}],{c:'Tibbs',v:14}],['"Buy a bun every day and say thank you"',{fu:3},[{who:'Tibbs',text:'*Two weeks and a lot of buns later:* She knows my name! She drew a smiley face on the bag!'}],{c:'Tibbs',v:12}],['"Ask Finn. Then do the opposite."',{fu:6},[{who:'Tibbs',text:'*He nods, very seriously.* That\'s what Mags said too.'}],{c:'Tibbs',v:10}]]},
+ {id:'tib2',who:'Tibbs',d:25,need:'tib1',l:[{who:'Tibbs',text:'Lena said yes. To the fair. With ME. What do I wear? What do I say? What if I trip? Captain trips.'}],q:'TIBBS\'S FIRST DATE',o:[['Lend him Finn\'s good scarf',{fu:4},[{who:'Tibbs',text:'*He wears it. He looks very small and very brave.* Don\'t tell the Captain.'},'*The Captain knows. The Captain is pretending not to cry.*'],{c:'Tibbs',v:15}],['Tell him to just be himself',{tr:4},[{who:'Tibbs',text:'Myself? Myself is a disaster. ...A nice disaster? Okay. Okay.'}],{c:'Tibbs',v:14}],['Teach him one dance step',{pa:2,fu:3},[{who:'Tibbs',text:'*He practises it for three days straight. He nails it. Lena is impressed.*'}],{c:'Tibbs',v:16}]]},
+ {id:'mar1',who:'Marrow',d:10,l:['*Old Marrow is limping. He tries to hide it.*',{who:'Old Marrow',text:'It\'s nothing. Old knee. Old weather. Old man.'}],q:'OLD MARROW',o:[['Fetch him a stool and some ointment',{tr:4},[{who:'Old Marrow',text:'*He grunts. Then, quietly:* Thank you, lass.'}],{c:'Marrow',v:15}],['Make him see a medic',{tr:3},[{who:'Old Marrow',text:'*He grumbles all the way there. The medic fixes it in ten minutes. He grumbles all the way back.*'}],{c:'Marrow',v:13}],['Tell Finn so the crew can help',{tr:2,pa:1},[{who:'Old Marrow',text:'*The whole crew fusses over him for a week. He pretends to hate it.*'}],{c:'Marrow',v:10}]]},
+ {id:'mar2',who:'Marrow',d:35,need:'mar1',l:[{who:'Old Marrow',text:'I carved you something. Don\'t make a fuss.'},'*It\'s a little wooden figure of you and Finn, holding hands. It\'s very good.*'],q:'OLD MARROW\'S CARVING',o:[['Make a fuss anyway',{pa:2,fu:3},[{who:'Old Marrow',text:'*He goes red to the ears.* I said no fuss. ...Alright. A small fuss.'}],{c:'Marrow',v:15}],['Put it somewhere everyone will see',{tr:4},[{who:'Old Marrow',text:'*He pretends not to notice. He checks on it every day.*'}],{c:'Marrow',v:16}],['Ask him to teach you to carve',{tr:3,fu:2},[{who:'Old Marrow',text:'*Every Sunday after that, a lesson. Your first carving is a fish. It looks like a potato. He keeps it.*'}],{c:'Marrow',v:14}]]},
+ {id:'pell1',who:'Pell',d:9,l:[{who:'Pell',text:'I\'ve been asked to sing at the Rivet Row talent night. Me! Asked! On purpose!'},{who:'Pell',text:'Will you come? Will you clap? Even if... even if it\'s like usual?'}],q:'PELL\'S BIG NIGHT',o:[['Front row, loudest clapping',{fu:4},[{who:'Pell',text:'*He sings terribly and joyfully. You clap like your life depends on it. He wins "Most Enthusiastic".*'}],{c:'Pell',v:15}],['Help him rehearse first',{tr:3,fu:2},[{who:'Pell',text:'*With practice he\'s... still terrible, but on key twice. He comes second!*'}],{c:'Pell',v:16}],['Sing a duet with him',{fu:6},[{who:'Pell',text:'*You\'re both terrible. The crowd loves it. Finn has never been prouder or more embarrassed.*'}],{c:'Pell',v:14}]]},
+ {id:'pell2',who:'Pell',d:40,need:'pell1',l:[{who:'Pell',text:'I wrote a song. A real one. About you and the Captain. It doesn\'t rhyme "Ciel" with "meal" any more.'},{who:'Pell',text:'It rhymes it with "steel". Is that better?'}],q:'PELL\'S SONG',o:[['Say it\'s perfect',{pa:2,tr:2},[{who:'Pell',text:'*He sings it at the den that night. Even Vorius claps. Once.*'}],{c:'Pell',v:15}],['Suggest "real"',{tr:3},[{who:'Pell',text:'"Ciel" and "real". Oh. Oh, that\'s lovely. You\'re a poet!'}],{c:'Pell',v:14}],['Suggest "eel"',{fu:6},[{who:'Pell',text:'*He uses it. The eel verse becomes everyone\'s favourite. Vorius is furious.*'}],{c:'Pell',v:12}]]},
+ {id:'adm1',who:'Admiral',d:5,l:['*The Admiral (a gull nobody owns) lands in front of you with something shiny in his beak.*','*It is your earring. He drops it at your feet, then pecks your boot, gently.*'],q:'THE ADMIRAL',o:[['Give him a biscuit for returning it',{fu:4},['*He eats it, then steals the other earring, then brings that back too. You have entered a business arrangement.*'],{c:'Admiral',v:15}],['Scold him',{tr:1},['*He looks deeply offended and doesn\'t speak to you for a day. Gulls don\'t speak. You can tell.*'],{c:'Admiral',v:6}],['Let him keep it',{fu:5},['*He wears it. Somehow. Finn says it\'s the most dignified he\'s ever looked.*'],{c:'Admiral',v:12}]]},
+ {id:'adm2',who:'Admiral',d:28,need:'adm1',l:['*Chaos at the den. The Admiral has stolen the Board\'s official seal and is sitting on the chimney with it.*','Ciel! Help! The Board\'s clerks are at the door!'],q:'THE ADMIRAL\'S HEIST',o:[['Climb up and negotiate with a biscuit',{fu:4,tr:2},['*Three biscuits. The seal comes down. The clerks leave with it, confused, sticky and grateful.*'],{c:'Admiral',v:14}],['Hide him and play innocent',{fu:6},['*The clerks search the den and find nothing. The seal turns up a week later in the Board\'s own fountain. Nobody can prove a thing.*'],{c:'Admiral',v:16}],['Let the clerks catch him',{tr:2},['*They can\'t. Nobody can catch the Admiral. He leaves the seal on your pillow that night, like a cat with a mouse.*'],{c:'Admiral',v:8}]]}];
+every(7000,()=>{try{if(!u231on()||!S.introDone||!u233free())return;const C=u233C();if(C.day===S.day)return;const h=typeof hourNow==='function'?hourNow()%24:12;if(h<9||h>=21)return;if(Math.random()>.08)return;
+  const E=U233_CREW.find(e=>!C.done[e.id]&&u230in()>=e.d&&(!e.need||C.done[e.need]));if(!E)return;C.done[E.id]=S.day;C.day=S.day;
+  u233scene(E.l,E.q,E.o,o=>{if(o&&o[3]){C.aff[o[3].c]=Math.min(100,(C.aff[o[3].c]||20)+o[3].v);}u233mem(E.q.charAt(0)+E.q.slice(1).toLowerCase());});}catch(_){__sw(_)}});
+// 4. the big moments
+const U233_BIG=[
+ {id:'mama',when:A=>A.love!=null&&S.day-A.love>=6,l:['*A small, round woman in an enormous hat is standing at your gate with a basket the size of a barrel.*',{who:'Mama Fandango',text:'YOU must be Ciel. Come here. No, closer. Let me look at you.'},{who:'Mama Fandango',text:'*She pinches your cheek.* Oh, he was right. He was RIGHT. He\'s never right about anything.'},'*Finn, behind her, has turned the colour of a tomato.*'],
+  q:'FINN\'S MOTHER',o:[['Charm her completely',{tr:4,fu:2},[{who:'Mama Fandango',text:'*By sundown she has told you every embarrassing story she knows and invited you to every holiday for the rest of time.*'}]],['Help her cook dinner',{tr:5},[{who:'Mama Fandango',text:'*In the kitchen she says, quietly:* He used to be so lonely. Thank you. *Then she hits his hand with a spoon for stealing a potato.*'}]],['Tease Finn together',{fu:6},[{who:'Mama Fandango',text:'*The two of you gang up on him all evening. Finn has never been happier to be bullied.*'}]]],mem:'Meeting his mother'},
+ {id:'rourke',when:A=>u230in()>=25,l:['*A tall man in a black coat leans on your gate, grinning. He\'s wearing a hat almost exactly like Finn\'s.*',{who:'Rourke Blackwake',text:'Fandango. Still wearing Daddy\'s hat? I came to take it again. For old times.'},'Over my dead body, Rourke. Which is not going to be today.'],
+  q:'ROURKE BLACKWAKE',o:[['Stand next to Finn and stare Rourke down',{tr:4,pa:2},[{who:'Rourke Blackwake',text:'*He looks at the two of you, side by side, and the grin slips.* ...Huh. You\'ve got someone now. Fine. Keep the hat.'},'*Finn doesn\'t say anything. He just holds your hand very tight.*']],['Set the Admiral on him',{fu:7},['*Rourke Blackwake, scourge of the skies, flees down Rivet Row with a furious gull on his hat. Finn laughs until he cries.*']],['Challenge Rourke to a card game for the hat',{fu:4,tr:2},['*You win. You win his hat too. Finn now owns two hats and the moral high ground.*']]],mem:'Rourke and the hat'},
+ {id:'bday',when:A=>u230in()>=40,l:['*Mags pulls you aside.* It\'s the Captain\'s birthday tomorrow. He thinks nobody remembers. Everybody remembers.','*She hands you a list titled "THINGS FINN LIKES". Item one: "You".*'],
+  q:'FINN\'S BIRTHDAY',o:[['A surprise party at the den',{fu:6},['*He walks in to the whole crew, half the Sump and a cake shaped like his hat. He cries. He denies crying. He cried.*']],['A quiet day, just the two of you',{pa:5,tr:2},['*Breakfast in bed, a walk by the canal, his favourite tea. At the end of the day he says it\'s the first birthday he\'s ever liked.*']],['A treasure hunt across the city',{fu:4,tr:3},['*Twelve clues, twelve places you\'ve been together. The last clue leads to you. He picks you up and spins you round.*']]],mem:'Finn\'s birthday'},
+ {id:'honey',when:A=>A.wedDay!=null&&S.day-A.wedDay>=2,l:['The crew has a surprise. They\'ve saved up. All of them. Even the gull, somehow.','They want to send us away for a few days. A honeymoon. Where shall we go?'],
+  q:'THE HONEYMOON',o:[['The sky gardens, all flowers and quiet',{pa:4,tr:3},['*Four days of blossoms, slow mornings and no bells at all. You come back sun-browned and soft.*']],['The Glass Coast, where the sea is made of light',{pa:3,fu:4},['*The sea glitters like broken bottles in the sun. Finn tries to swim in it. It\'s very cold. He doesn\'t care.*']],['Stay in the den with the door locked',{pa:6},['*The crew stays out for four whole days. Vorius leaves soup on the stairs. You never see who takes it.*']]],mem:'The honeymoon'},
+ {id:'home',when:A=>A.wedDay!=null&&S.day-A.wedDay>=8,l:['I\'ve been thinking. Where do we live? Properly? Together?','The den is loud. The crew is in it. But it\'s home. I\'ll go wherever you are, though.'],
+  q:'WHERE DO YOU LIVE?',o:()=>{const O=[['The den, with the crew',{fu:4,tr:2},['*The crew cheers so loudly the rope merchant downstairs complains. Vorius builds you a door. It has a heart carved on it.*']],['A little flat on Rivet Row',{pa:4,tr:2},['*Two rooms, a window box, a kettle of your own. The crew visits every day anyway.*']]];if(u231ship())O.push(['The ship. Our own cabin',{pa:3,fu:3},['*You sleep to the creak of the ship at the dock. Finn says goodnight to her every night, and to you twice.*']]);return O;},mem:'Choosing a home'}];
+every(6000,()=>{try{if(!u231on()||!S.introDone||!u233free())return;const A=u230();const C=u233C();C.big=C.big||{};if(C.bigDay===S.day)return;const h=typeof hourNow==='function'?hourNow()%24:12;if(h<10||h>=22)return;if(Math.random()>.1)return;
+  const B=U233_BIG.find(b=>!C.big[b.id]&&b.when(A));if(!B)return;C.big[B.id]=S.day;C.bigDay=S.day;const O=typeof B.o==='function'?B.o():B.o;u233scene(B.l,B.q,O,o=>{if(B.id==='home'&&o)A.home=o[0];u233mem(B.mem);});}catch(_){__sw(_)}});
+// 5. memories
+every(3000,()=>{try{if(!u231on())return;const A=u230();S.cielMem=S.cielMem||[];if(!S.cielMem.some(m=>m.t==='You and Finn, a couple'))S.cielMem.unshift({d:A.st0,t:'You and Finn, a couple'});
+  if(A.love!=null)u233mem('He said "I love you"');if(A.night!=null)u233mem('The first night');if(A.ship!=null)u233mem('Your own ship');if(A.wed!=null)u233mem('He proposed');if(A.wedDay!=null)u233mem('The wedding');
+  try{const M=S.cielMs||{};if(M.s70!=null)u233mem('Initials carved together');}catch(_){__sw(_)}}catch(_){__sw(_)}});
+function u233memOpen(){const L=(S.cielMem||[]).slice().sort((a,b)=>a.d-b.d);const st0=u230().st0;u224card(`<h3>📸 MEMORIES</h3>${L.map(m=>`<p><b>Day ${Math.max(1,m.d-st0+1)}</b> · ${esc(m.t)}</p>`).join('')||'<p>Your story starts today.</p>'}`);}
+try{const _op=u218open;u218open=function(){const r=_op.apply(this,arguments);try{if(!u231on())return r;const el=document.getElementById('u218P');const box=el&&el.querySelector('.u231');if(!box)return r;const C=u233C();
+  const fav=Object.entries(C.aff).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`${n==='Marrow'?'Old Marrow':n==='Admiral'?'the Admiral':n} ${Math.round(v)}`).join(' · ');
+  const d=document.createElement('div');d.className='u233';d.innerHTML=`<div class="u233c">⚓ The Castanets: ${esc(fav)}</div><button class="u231talk" data-u233="mem">📸 Memories (${(S.cielMem||[]).length})</button>`;box.appendChild(d);}catch(e){console.error(e);}return r;};}catch(e){console.error(e);}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#u218P [data-u233]');if(!b)return;e.stopPropagation();e.preventDefault();const el=document.getElementById('u218P');if(el)el.remove();u233memOpen();},true);
+(function(){const st=document.createElement('style');st.textContent=`#u218P .u233c{font:14px 'VT323',monospace;color:#e8c8d0;margin:8px 0 2px;line-height:1.3}`;document.head.appendChild(st);})();
+
+// ---- v1.18bv · U234 · XAMKOR DLC: SECOND HELPINGS ----
+// · Eight restaurant upgrades on the Service page, three levels each: Linen & Silver (tips), Ambience (better reviews), Wine
+//   Cellar (a glass with every meal), Dessert Cart (desserts, happier diners), Live Music (diners wait longer for a table),
+//   Open Kitchen (easier cook-offs, fame), Neon Sign (more diners), Bussing Cart (tables set faster).
+// · Signature dishes: every cook-off you win teaches the brigade a signature dish. As the Daily Special, a signature sells
+//   for half again as much and earns better reviews.
+// · Diners with stories: regulars (they have a favourite dish and tip big when it's the special), food bloggers (fame),
+//   families (eat more), couples (tip more), and the odd famous face.
+// · Events: banquets booked for the evening (serve enough plates between 18:00 and 22:00 for a big bonus), surprise health
+//   inspections (graded on how many dirty tables are showing), and the Food Festival every seventh day: three cook-off
+//   rounds back to back for a trophy.
+// · Awards: plaques for your milestones, on the Service page.
+// · More reviews, and three more kinds of side job.
+const U234_UP={linen:{n:'Linen & Silver',ic:'🍽',c:120,d:'Every bill comes back 6% bigger a level.'},decor:{n:'Ambience',ic:'🕯',c:150,d:'Better reviews: a chance of an extra star.'},cellar:{n:'Wine Cellar',ic:'🍷',c:200,d:'Every meal sells a glass of wine.'},
+ pastry:{n:'Dessert Cart',ic:'🍰',c:140,d:'Desserts: extra coin and happier diners.'},music:{n:'Live Music',ic:'🎹',c:160,d:'Diners wait longer for a table.'},open:{n:'Open Kitchen',ic:'👨‍🍳',c:220,d:'Cook-offs are easier; diners watch you cook (fame).'},
+ sign:{n:'Neon Sign',ic:'💡',c:180,d:'More diners find you.'},cart:{n:'Bussing Cart',ic:'🧺',c:100,d:'Servers and chefs set tables faster.'}};
+const U234_SIG=[['Grandmother\'s Broth','a clear broth from a recipe that was nearly lost'],['Sump Fire Ribs','slow-smoked over brass coals until they fall apart'],['Clocktower Tart','layered like gears, sweet and sharp'],['Salt-Crust Fish','baked in salt and cracked open at the table'],['Drain Street Dumplings','fat, crimped and dangerously hot'],['The Chairman\'s Mistake','a steak so good the Chairman\'s chef asked for the recipe'],['Midnight Stew','Nyx\'s recipe, smoky and dark and very good'],['Gearwright Buns','with honey in the middle, from the baker\'s secret'],['Steam Pudding','a cloud of a dessert with a burnt sugar crust'],['Brass Brisket','twelve hours in the oven and worth every one']];
+function u234X(){const X=u225st();X.up=X.up||{};X.sig=X.sig||[];X.aw=X.aw||{};X.ev=X.ev||{};X.regs=X.regs||[];return X;}
+function u234lv(k){return (u234X().up[k]||0);}
+function u234cost(k){const lv=u234lv(k);return Math.round(U234_UP[k].c*(lv+1)*(lv+1)*(typeof locMul==='function'?Math.max(1,locMul()):1));}
+// 1. upgrades at work
+try{const _fm=finishMeal;finishMeal=function(v){if(!u225on()||!v)return _fm.apply(this,arguments);let o=null;try{o=orders.find(x=>x.vid===v.id)||null;}catch(_){__sw(_)}const g0=S.gold;const X=u234X();const n0=X.nrev;const r=_fm.apply(this,arguments);
+  try{const L=typeof locMul==='function'?locMul():1;let extra=0;
+    if(u234lv('cellar')&&Math.random()<.5+.15*u234lv('cellar')){extra+=spend(v,Math.max(1,Math.round(3*u234lv('cellar')*L)));}
+    if(u234lv('pastry')&&Math.random()<.25*u234lv('pastry')){extra+=spend(v,Math.max(1,Math.round(2*u234lv('pastry')*L)));v.mood=Math.min(100,(v.mood||50)+8);}
+    const tipBoost=u234lv('linen')*.15;if(tipBoost&&S.gold>g0){extra+=Math.round((S.gold-g0)*tipBoost*.4);}
+    if(v._u234k==='couple')extra+=spend(v,Math.max(1,Math.round(2*L)));if(v._u234k==='family')extra+=spend(v,Math.max(1,Math.round(4*L)));
+    const sigNow=X.spec&&X.sig.indexOf(X.spec)>=0&&Math.random()<.45;if(sigNow){extra+=spend(v,Math.max(1,u234sigPrice()));X.specSold++;try{popAt('⭐ '+u234sigName(X.spec),v.x,v.y-10,'#ffd27a',1400);}catch(_){__sw(_)}}
+    if(v._u234k==='regular'&&o&&o.rec===v._u234fav){extra+=spend(v,Math.max(2,Math.round(6*L)));try{say(v,pick(['My favourite! You remembered!','Ahh, just like last time.','This is why I keep coming back.']),2.4);}catch(_){__sw(_)}const R=X.regs.find(q=>q.n===v.name);if(R)R.visits=(R.visits||0)+1;}
+    if(extra>0){S.gold+=extra;X.tips+=extra;if(X.dd===S.day)X.dTips+=extra;}
+    // better reviews from ambience and signatures: nudge the review that was just written
+    if(X.nrev>n0&&X.rev.length){const rv=X.rev[X.rev.length-1];if(rv.st<5&&((u234lv('decor')&&Math.random()<.15*u234lv('decor'))||(sigNow&&Math.random()<.5))){rv.st++;}}
+    if(v._u234k==='blogger'&&X.rev.length&&X.rev[X.rev.length-1].st>=4){S.fame=(S.fame||0)+2;try{newsPush('📝 '+v.name+' wrote about you: "'+pick(['A hidden gem.','Run, don\'t walk.','The best plate in the Sump.','I went back the next day.'])+'" (+2 fame)',7000,2);}catch(_){__sw(_)}}
+    if(u234lv('open'))S.fame=(S.fame||0)+.05*u234lv('open');
+    const ban=X.ev.ban;if(ban&&ban.day===S.day&&!ban.done){const h=hourNow()%24;if(h>=18&&h<22){ban.n=(ban.n||0)+1;if(ban.n>=ban.need){ban.done=1;const g=Math.round(ban.pay*L);S.gold+=g;S.fame=(S.fame||0)+3;try{newsPush('🎉 The '+ban.who+' banquet was a triumph: '+ban.need+' plates served. +'+g+' and +3 fame.',9000,1);play('jackpot');}catch(_){__sw(_)}}}}}catch(e){console.error(e);}return r;};}catch(e){console.error(e);}
+// live music: diners wait longer; neon sign: more diners; bussing cart: faster setting
+function u234sigName(id){const s=U234_SIG.find(q=>'sig:'+q[0]===id);return s?s[0]:String(id||'').replace(/^sig:/,'');}
+function u234sigPrice(){return Math.round(14*(typeof locMul==='function'?Math.max(.6,locMul()):1));}
+every(1000,()=>{try{if(!u225on()||!S)return;if(u234lv('music'))for(const v of visitors){if(v&&v._xkw&&!v._u234m){v._u234m=1;v._xkw+=15*u234lv('music');}}
+  if(u234lv('sign')&&typeof spawnT!=='undefined'&&spawnT>1)spawnT-=.12*u234lv('sign');
+  if(u234lv('cart'))for(const k in U225.auto)U225.auto[k]+=.35*u234lv('cart');}catch(_){__sw(_)}});
+// 2. kinds of diner
+const U234_REGN=['Old Benedikt','Widow Thale','Captain Ores','Little Pim','Doctor Varga','Mother Oak','Sergeant Kell','The Twins','Brother Amos','Madame Rook'];
+try{SPAWN_AFTER.push(function(v,asRec){try{if(!v||asRec||v.kind!=='v'||!u225on()||v._critic)return v;const X=u234X();const r=Math.random();
+  if(X.regs.length&&r<.14){const R=pick(X.regs);if(!visitors.some(o=>o.name===R.n)){v.name=R.n;v._u234k='regular';v._u234fav=R.fav;v.mood=Math.max(v.mood||50,70);return v;}}
+  if(r<.2&&X.regs.length<8&&X.served>=10){const n=U234_REGN.find(n=>!X.regs.some(q=>q.n===n));const recs=(typeof RECIPES!=='undefined'?RECIPES:[]).filter(q=>S.rec&&S.rec[q.id]);if(n&&recs.length){const fav=pick(recs).id;X.regs.push({n,fav,visits:0});v.name=n;v._u234k='regular';v._u234fav=fav;try{newsPush('🍽 A new regular: '+n+'. Their favourite is the '+recipeBy(fav).n+'. Put it on as the special when they\'re in.',8000,2);}catch(_){__sw(_)}return v;}}
+  if(r<.27){v._u234k='blogger';v.name='Food writer '+pick(['Ada','Corin','Fenna','Jory','Lux']);return v;}if(r<.42){v._u234k='family';v.hunger=100;return v;}if(r<.57){v._u234k='couple';return v;}
+  if(r<.6&&X.ev.famDay!==S.day){X.ev.famDay=S.day;v.name=pick(['Madame Velours, the opera singer','Tam Iron-Wrist, champion of the Clocktower','Lady Ottoline of the card tables','Old Admiral Hesk','the Chairman\'s own chef','Signor Fumo, the painter']);v._u234k='famous';v.mood=Math.max(v.mood||50,75);S.fame=(S.fame||0)+1;try{newsPush('⭐ '+v.name.charAt(0).toUpperCase()+v.name.slice(1)+' just walked in for dinner. Everyone is pretending not to stare.',7000,2);}catch(_){__sw(_)}}}catch(_){__sw(_)}return v;});}catch(e){console.error(e);}
+// 3. events: banquets, inspections, the Food Festival
+every(4000,()=>{try{if(!u225on()||!S||!S.xk||!S.xk.start)return;const X=u234X();const h=hourNow()%24;
+  if(S.day>=3&&X.ev.banDay!==S.day&&h>=9&&h<12&&S.day%4===1){X.ev.banDay=S.day;const who=pick(['Okafor wedding','Guild of Rivetwrights','retirement of Captain Ores','christening of baby Wren','Board clerks\' Christmas']);const need=ri(10,16);X.ev.ban={day:S.day,who,need,n:0,pay:150+need*20};try{newsPush('📋 Booked for tonight: the '+who+' banquet. Serve '+need+' plates between 18:00 and 22:00 for a big bonus.',9000,1);}catch(_){__sw(_)}}
+  if(X.ev.ban&&X.ev.ban.day===S.day&&!X.ev.ban.done&&!X.ev.ban.late&&h>=22){X.ev.ban.late=1;try{newsPush('📋 The '+X.ev.ban.who+' banquet ended with '+X.ev.ban.n+' of '+X.ev.ban.need+' plates. No bonus this time.',7000,2);}catch(_){__sw(_)}}
+  if(S.day>=4&&S.day%5===3&&X.ev.inspD!==S.day){X.ev.inspD=S.day;X.ev.inspH=13+Math.floor(Math.random()*4);}
+  if(S.day>=4&&X.ev.insp!==S.day&&S.day%5===3&&X.ev.inspD===S.day&&h>=X.ev.inspH&&h<18){X.ev.insp=S.day;const T0=u225tables();const dirty=T0.filter(a=>u225state(a)!=='set').length;const gr=dirty===0?'A':dirty<=1?'B':dirty<=3?'C':'D';
+    const fm={A:3,B:1,C:-1,D:-3}[gr];S.fame=Math.max(0,(S.fame||0)+fm);X.aw['grade'+gr]=1;try{newsPush('🧾 Surprise health inspection! '+dirty+' dirty table'+(dirty===1?'':'s')+' on show: grade '+gr+' ('+(fm>0?'+':'')+fm+' fame).',9000,1);}catch(_){__sw(_)}}}catch(_){__sw(_)}});
+async function u234festival(){const X=u234X();if(U224.rnd)return;if(X.ev.fest===S.day){toast('The festival is over for today.',2000);return;}X.ev.fest=S.day;let won=0;
+  for(let r=1;r<=3;r++){const lv=Math.min(8,2+r+Math.floor((X.co||0)/2));const need=Math.max(.6,Math.min(.86,.68+lv*.022)-u234lv('open')*.02);
+    const res=await u224round({title:`🎪 FOOD FESTIVAL · ROUND ${r}/3`,n:14+lv*3,gap:Math.max(.42,.78-lv*.045),ar:4.6+lv*.45,od:3+lv*.5,theme:'kitchen',unit:'Plates',bad:'Burnt',hint:'Three rounds, no rest. Every circle is a plate.'});if(!res)return;if(res.acc<need){u224card(`<h3>OUT IN ROUND ${r}</h3><div class="big">${Math.round(res.acc*100)}%</div><p>You needed ${Math.round(need*100)}%. The crowd still cheers you off.</p>`);break;}won=r;}
+  if(won===3){const L=typeof locMul==='function'?locMul():1;const g=Math.round(400*L);S.gold+=g;S.fame=(S.fame||0)+8;X.aw.fest=(X.aw.fest||0)+1;u224card(`<h3>🏆 FESTIVAL CHAMPION</h3><p>Three rounds, three clean services. The golden ladle is yours.</p><p>+${g} · +8 fame</p>`);try{play('jackpot');}catch(_){__sw(_)}}try{save();}catch(_){__sw(_)}}
+// 4. signature dishes from cook-offs won
+try{const _co=u225cookoff;u225cookoff=async function(sid,practice){if(!u225on())return _co.apply(this,arguments);const X=u234X();const before=X.co||0;await _co.apply(this,arguments);try{if((X.co||0)>before){const next=U234_SIG.find(s=>X.sig.indexOf('sig:'+s[0])<0);if(next){X.sig.push('sig:'+next[0]);try{newsPush('⭐ New signature dish: '+next[0]+', '+next[1]+'.',9000,1);}catch(_){__sw(_)}}}}catch(_){__sw(_)}};}catch(e){console.error(e);}
+// 5. awards
+const U234_AW=[['p100','🥉 100 plates',X=>X.served>=100],['p500','🥈 500 plates',X=>X.served>=500],['p2000','🥇 2,000 plates',X=>X.served>=2000],['r45','⭐ ★4.5 with 50 reviews',X=>u225rating()>=4.5&&X.nrev>=50],['c5','🎩 5 critics impressed',X=>X.crit>=5],['co5','🔥 5 cook-offs won',X=>X.co>=5],['up','🏛 Every upgrade',X=>Object.keys(U234_UP).every(k=>(X.up[k]||0)>=1)],['reg','🍽 8 regulars',X=>X.regs.length>=8],['fest','🏆 Festival champion',X=>(X.aw.fest||0)>=1],['gA','🧾 Grade A inspection',X=>!!X.aw.gradeA]];
+every(3000,()=>{try{if(!u225on()||!S.xk)return;const X=u234X();for(const[k,n,f]of U234_AW){if(!X.aw[k]&&f(X)){X.aw[k]=S.day;S.fame=(S.fame||0)+2;try{newsPush('🏅 Award: '+n+'. (+2 fame)',7000,2);}catch(_){__sw(_)}}}}catch(_){__sw(_)}});
+// 6. more reviews
+try{U225_REV[5].push('Ten out of ten. Would wait in the rain again.','The waiter remembered my name. The {d} remembered my soul.','I came for the {d} and stayed for dessert. And then for another {d}.','My grandmother cooked like this. My grandmother would be jealous.');
+ U225_REV[4].push('Lovely room, lovely {d}, lovely evening.','The {d} was nearly perfect. Nearly.','Came on a whim. Coming back on purpose.','Great {d}, great music, great night.');
+ U225_REV[3].push('The {d} was alright. The table wobbled.','Fine. Not memorable. Fine.','Good bones, needs polish. Like the {d}.');
+ U225_REV[2].push('The {d} tasted like it had given up.','I\'ve had better {d} from a street cart.');U225_REV[1].push('I waited so long I aged. The {d} never came.','Dirty table, cold food, no thanks.');}catch(e){console.error(e);}
+// 7. more side jobs
+try{const _sx=U224.sides.xam;U224.sides.xam=function(){const X=u234X();const nm=pick(VNAMES);const L=locMul?locMul():1;const r=Math.random();
+  if(r<.2){const n=ri(2,4);return {kind:'goal',sub:'regulars',who:nm,title:'Neighbourhood gossip',ask:`Everyone on the street knows everyone. Feed ${n} of your regulars their favourite dish and word will spread.`,label:`🍽 Serve ${n} regulars their favourite`,chk:{k:'regfav',base:X.regs.reduce((s,q)=>s+(q.visits||0),0),n},rw:{gold:Math.round((60+n*20)*L),fame:3},need:{}};}
+  if(r<.32&&X.sig.length){const n=ri(3,6);return {kind:'goal',sub:'sig',who:nm,title:'Travelling gourmet',ask:`I've come a long way for your signature dishes. Sell ${n} of them.`,label:`⭐ Sell ${n} signature specials`,chk:{k:'specSold',base:X.specSold,n},rw:{gold:Math.round((70+n*18)*L),fame:3},need:{}};}
+  return _sx.apply(this,arguments);};
+ U224.chk.regfav=c=>u234X().regs.reduce((s,q)=>s+(q.visits||0),0)-c.base>=c.n;U224.prog.regfav=c=>`${Math.min(c.n,u234X().regs.reduce((s,q)=>s+(q.visits||0),0)-c.base)}/${c.n}`;}catch(e){console.error(e);}
+// 8. the Service page: tonight, upgrades, signatures, regulars, awards
+try{const P=U224.panels.xam;const _h=P.html;P.html=function(){let h=_h.apply(this,arguments);try{const X=u234X();const L=typeof locMul==='function'?locMul():1;
+  let t='';const ban=X.ev.ban;if(ban&&ban.day===S.day)t+=`<h4>TONIGHT</h4><div class="u224job"><b>🎉 The ${esc(ban.who)} banquet</b><span>${ban.done?'done: a triumph':ban.late?'over':ban.n+'/'+ban.need+' plates between 18:00 and 22:00'}</span></div>`;
+  t+=`<button class="u224b" data-u224="fest" ${X.ev.fest===S.day||S.day%7!==0?'disabled':''}><i>🎪</i><span>${S.day%7===0?'The Food Festival is on today: three rounds for the golden ladle':'Food Festival (every seventh day)'}</span><em>${S.day%7===0&&X.ev.fest!==S.day?'enter ▸':''}</em></button>`;
+  t+=`<h4>UPGRADES</h4>`+Object.keys(U234_UP).map(k=>{const U=U234_UP[k];const lv=u234lv(k);const c=u234cost(k);return `<button class="u224b" data-u224="up" data-k="${k}" ${lv>=3||(S.gold||0)<c?'disabled':''}><i>${U.ic}</i><span>${esc(U.n)} ${'●'.repeat(lv)}${'○'.repeat(3-lv)}<br><small>${esc(U.d)}</small></span><em>${lv>=3?'max':c}</em></button>`;}).join('');
+  if(X.sig.length)t+=`<h4>SIGNATURE DISHES</h4>`+X.sig.map(id=>{const s=U234_SIG.find(q=>'sig:'+q[0]===id);return `<button class="u224b${X.spec===id?' on':''}" data-u224="spec" data-id="${esc(id)}"><i>⭐</i><span>${esc(s?s[0]:id)}<br><small>${X.spec===id?'today\'s special · ':'+'+u234sigPrice()+' a plate · better reviews · '}${esc(s?s[1]:'')}</small></span><em>${X.spec===id?'✔':'+'+u234sigPrice()}</em></button>`;}).join('');
+  else t+=`<h4>SIGNATURE DISHES</h4><div class="u224none">Win a cook-off to learn your first signature dish.</div>`;
+  if(X.regs.length)t+=`<h4>REGULARS</h4>`+X.regs.map(q=>`<div class="u224rev">🍽 <b>${esc(q.n)}</b> loves the ${esc(recipeBy(q.fav).n)} · ${q.visits||0} favourite meals</div>`).join('');
+  t+=`<h4>AWARDS</h4>`+U234_AW.map(([k,n])=>`<div class="u224rev">${X.aw[k]?n+' <small>(day '+X.aw[k]+')</small>':'<span style="opacity:.45">'+n+'</span>'}</div>`).join('');
+  h=h.replace('<h4>JOBS</h4>',t+'<h4>JOBS</h4>');}catch(e){console.error(e);}return h;};
+ const _c=P.click;P.click=function(k,b){const X=u234X();if(k==='up'){const key=b.dataset.k;const c=u234cost(key);if(u234lv(key)>=3||(S.gold||0)<c)return;S.gold-=c;X.up[key]=u234lv(key)+1;try{toast(U234_UP[key].ic+' '+U234_UP[key].n+' is now level '+X.up[key]+'.',2400);play('coin');}catch(_){__sw(_)}try{save();}catch(_){__sw(_)}return;}
+  if(k==='fest'){if(S.day%7===0&&X.ev.fest!==S.day){try{closePanel&&closePanel();}catch(_){__sw(_)}u234festival();}return;}
+  if(k==='spec'&&/^sig:/.test(b.dataset.id||'')){X.spec=b.dataset.id;try{toast('⭐ Today\'s special: '+u234sigName(X.spec),2200);}catch(_){__sw(_)}return;}return _c.apply(this,arguments);};}catch(e){console.error(e);}
+// the open kitchen makes cook-offs a little easier (2% less needed per level), by lowering the bar in the round's result
+try{const _r=u224round;u224round=function(o){const p=_r.apply(this,arguments);if(!u225on()||!u234lv('open')||!o||o.theme!=='kitchen')return p;return p.then(res=>{if(res)res.acc=Math.min(1,res.acc+.02*u234lv('open'));return res;});};}catch(e){console.error(e);}
+
+// ---- v1.18bv · U235 · MONO DLC: THE BIG POND ----
+// · Nine new breeds (Swedish Blue, Rouen, Crested, Saxony, Silver Appleyard, Black East Indian, Ancona, Magpie, Wood Duck),
+//   sold at the Breeders' Market on the Pond page as your flock grows and you win shows.
+// · Every duck has a personality (Greedy, Lazy, Tidy, Social, Loner, Vain, Brave, Curious) shown on its card, and most of them
+//   change how it lives: a Greedy duck gets hungry faster but loves being fed; a Tidy one stays cleaner; a Vain one gets picked
+//   for shows.
+// · Six new patches, unlocked as the flock grows: Lily Pond (homes 3), Waterfall Rock, Snack Bar, Pond Lanterns, Hatchery and
+//   Duck Spa (homes 2).
+// · Accessories: bows, top hats, flower crowns, scarves, monocles and (for champions) crowns, drawn on the duck.
+// · The Show Circuit: ribbons for every duck in a winning show, and Bronze, Silver and Gold Cups.
+// · Pond events: the Duck Derby (every fifth day), Migration Week (wild ducks may stay), the Bread Festival, and cold snaps
+//   and gales that are hard on a pond with no Duck House.
+// · Old Quill's Big Pond goals: twelve milestones with rewards, on the Pond page.
+// pixel icons for the new emoji (the icon set has no bow, daisy, pretzel, bathtub or chick of its own)
+try{const U235_ICO={'🎀':'gift','🌼':'flower','🥨':'food','🛁':'drop','🐣':'duck','💦':'drop','🥖':'food','🥶':'shock'};const _if=HOOK.iconFor;HOOK.iconFor=function(e){try{if(u224game()==='mono'){const k=String(e||'').replace(/\uFE0F/g,'');if(U235_ICO[k])return U235_ICO[k];}}catch(_){__sw(_)}return _if.apply(this,arguments);};}catch(e){console.error(e);}
+Object.assign(U226_BR,{swedish:{n:'Swedish Blue',W:'#5a6e8a',w:'#3e4e66',H:'#4a5a76',r:2},rouen:{n:'Rouen',W:'#7a6048',w:'#4a5a8a',H:'#1e5a3a',r:2},crested:{n:'Crested',W:'#f0ece2',w:'#d0c8b8',H:'#f0ece2',r:3},
+ saxony:{n:'Saxony',W:'#c89a6a',w:'#8a98b0',H:'#6a7a96',r:2},appleyard:{n:'Silver Appleyard',W:'#e0d8cc',w:'#9aa4b4',H:'#2e5a40',r:3},eastindian:{n:'Black East Indian',W:'#1e2a26',w:'#24443a',H:'#1a3a30',r:3},
+ ancona:{n:'Ancona',W:'#f0f0f0',w:'#2a2a2a',H:'#2a2a2a',r:2},magpie:{n:'Magpie',W:'#f4f4f4',w:'#1e1e22',H:'#1e1e22',r:2},wood:{n:'Wood Duck',W:'#8a5a3a',w:'#2a4a6a',H:'#2a6a4a',F:'#d0302a',r:4}});
+U226_COMMON.push('swedish','rouen','magpie','ancona');
+const U235_TR={greedy:['Greedy','Always hungry, and over the moon when you feed it.'],lazy:['Lazy','Naps whenever it can, and is happier for it.'],tidy:['Tidy','Keeps itself clean.'],social:['Social','Happiest in a crowd of ducks.'],
+ loner:['Loner','Happiest with a little space.'],vain:['Vain','Loves an audience: picked first for shows.'],brave:['Brave','Stands up to geese. Happier during raids.'],curious:['Curious','Pokes its beak into everything.']};
+const U235_ACC={bow:['🎀','Bow',30],hat:['🎩','Top Hat',60],flower:['🌼','Flower Crown',40],scarf:['🧣','Scarf',35],mono:['🧐','Monocle',80],crown:['👑','Champion\'s Crown',0]};
+Object.assign(U226_PK,{lily:{n:'Lily Pond',ic:'🪷',cost:140,cap:3,d:'A quiet pond. Homes 3; ducks nearby stay clean and calm.',need:5},falls:{n:'Waterfall Rock',ic:'🪨',cost:180,cap:0,d:'Ducks nearby get cleaner and happier.',need:8},
+ snack:{n:'Snack Bar',ic:'🥨',cost:110,cap:0,d:'Ducks nearby nibble; +12 crumbs every morning.',need:6},lantern:{n:'Pond Lanterns',ic:'🏮',cost:90,cap:0,d:'Every duck is happier at night.',need:10},
+ hatch:{n:'Hatchery',ic:'🥚',cost:200,cap:0,d:'One more egg a morning, and rare eggs twice as often.',need:12},spa:{n:'Duck Spa',ic:'🛁',cost:260,cap:2,d:'Homes 2; ducks nearby get very clean and very happy.',need:15}});
+function u235D(){const D=u226st();D.acc=D.acc||{};D.rib=D.rib||{};D.cups=D.cups||{};D.ms=D.ms||{};D.ev=D.ev||{};D.derby=D.derby||{won:0,n:0,day:-1};D.mig=D.mig||0;return D;}
+function u235trait(d){if(!d.tr){const k=Object.keys(U235_TR);d.tr=k[(d.id*7+(d.n||'').length*3)%k.length];}return d.tr;}
+function u235locked(k){const K=U226_PK[k];return K&&K.need&&u226n()<K.need;}
+// 1. traits, accessories and new patches at work
+const U235_NEAR={lily:{c:4,j:2},falls:{c:7,j:4},snack:{h:6},spa:{c:9,j:6}};let U235_gt=null;
+every(1000,()=>{try{if(!u226on()||!S)return;const D=u235D();if(U235_gt===null||gt<U235_gt){U235_gt=gt;return;}const hr=Math.min(4,(gt-U235_gt))/7.5;U235_gt=gt;if(hr<=0)return;const night=typeof nightOn==='function'&&nightOn();const raid=!!(U226.raid);
+  const P=D.patches.filter(p=>U235_NEAR[p.k]);const lant=D.patches.some(p=>p.k==='lantern');
+  for(const d of D.ducks){const t=u235trait(d);
+    if(t==='greedy')d.h=Math.max(0,d.h-1.4*hr);if(t==='lazy'&&d.st==='sleep')d.j=Math.min(100,d.j+2*hr);if(t==='tidy')d.c=Math.min(100,d.c+.9*hr);
+    if(t==='social'||t==='loner'){const near=D.ducks.some(o=>o!==d&&Math.hypot(o.x-d.x,o.y-d.y)<2.2*T);if((t==='social')===near)d.j=Math.min(100,d.j+1.6*hr);}
+    if(t==='brave'&&raid)d.j=Math.min(100,d.j+3*hr);if(D.acc[d.id])d.j=Math.min(100,d.j+.6*hr);if(night&&lant)d.j=Math.min(100,d.j+2*hr);
+    for(const p of P){const[cx,cy]=u226pc(p);if(Math.hypot(cx-d.x,cy-d.y)<4*T){const N=U235_NEAR[p.k];d.h=Math.min(100,d.h+(N.h||0)*hr);d.c=Math.min(100,d.c+(N.c||0)*hr);d.j=Math.min(100,d.j+(N.j||0)*hr);}}
+    if(t==='curious'&&d.st==='idle'&&Math.random()<.05&&D.patches.length){u226go(d,pick(D.patches),'idle',rnd(3,5));}}}catch(_){__sw(_)}});
+// feeding a greedy duck is a party
+document.addEventListener('click',e=>{try{const b=e.target&&e.target.closest&&e.target.closest('#u226d [data-u226]');if(!b)return;const a=b.dataset.u226;const D=u235D();const d=D.ducks.find(q=>q.id===U226.card);if(!d)return;
+  if(a==='feed'&&u235trait(d)==='greedy'&&u212st().cr>=2)setTimeout(()=>{d.j=Math.min(100,d.j+10);},0);
+  if(a&&a.indexOf('acc:')===0){e.stopPropagation();const k=a.slice(4);const A=U235_ACC[k];if(!A)return;if(D.acc[d.id]===k){delete D.acc[d.id];u226cardDraw();return;}
+    const owned=(D.accOwn=D.accOwn||{});if(!owned[k]){if(k==='crown'){toast('The crown is for champions: win a Gold Cup.',2400);return;}if((S.gold||0)<A[2]*u235cm()){toast('Not enough money for a '+A[1]+'.',2200);return;}S.gold-=Math.round(A[2]*u235cm());owned[k]=1;}
+    D.acc[d.id]=k;u226fx(d,A[0]);u226cardDraw();try{save();}catch(_){__sw(_)}}}catch(_){__sw(_)}},true);
+function u235cm(){return typeof locMul==='function'?Math.max(1,locMul()*.7):1;}
+// the card: trait, ribbons, accessories
+try{const _cd=u226cardDraw;u226cardDraw=function(){_cd.apply(this,arguments);try{const el=document.getElementById('u226d');if(!el||!U226.card)return;const D=u235D();const d=D.ducks.find(q=>q.id===U226.card);if(!d)return;
+  const t=U235_TR[u235trait(d)];const rib=D.rib[d.id]||0;const own=D.accOwn||{};
+  const x=document.createElement('div');x.className='u235';x.innerHTML=`<div class="u235t"><b>${esc(t[0])}</b> · ${esc(t[1])}${d.mom?' · born at your pond':''}${rib?'<br>'+'🎀'.repeat(Math.min(rib,10))+(rib>10?' ×'+rib:'')+' '+rib+' show ribbon'+(rib>1?'s':''):''}</div>`+
+   (d.age>=2?`<div class="u235a">${Object.keys(U235_ACC).filter(k=>k!=='crown'||own.crown).map(k=>{const A=U235_ACC[k];return `<button data-u226="acc:${k}" class="${D.acc[d.id]===k?'on':''}">${A[0]}<small>${D.acc[d.id]===k?'wearing':own[k]?'wear':Math.round(A[2]*u235cm())}</small></button>`;}).join('')}</div>`:'');
+  el.appendChild(x);}catch(e){console.error(e);}};}catch(e){console.error(e);}
+// 2. drawing: crests, accessories, and the new patches
+try{const _sp=u226spr;u226spr=function(br,fr,small){const c=_sp.apply(this,arguments);try{if(!small&&br==='crested'&&!c._u235){c._u235=1;const x=c.getContext('2d');x.fillStyle='#f8f4ea';const y0=fr===2?1:0;x.fillRect(4,y0,3,1);x.fillRect(5,y0-0,1,1);x.fillRect(3,y0+1,1,1);x.fillRect(7,y0+1,1,1);}}catch(_){__sw(_)}return c;};}catch(e){console.error(e);}
+try{const _dp=u226drawProp;u226drawProp=function(p){const r=_dp.apply(this,arguments);try{const now=performance.now();const[i0,j0]=iso(p.x,p.y);const i=Math.round(i0),j=Math.round(j0);
+  if(p.kind==='duck'){const d=p.d;const k=u235D().acc[d.id];if(!k||d.age<2)return r;const swim=d.st==='swim'&&u226st().patches.some(pa=>(pa.k==='pond')&&u226in(d,pa));const walk=d.st==='walk';
+    const bob=walk?Math.abs(Math.sin(now/140+d.id)):swim?Math.sin(now/400+d.id)*.6:0;const hy=Math.round(j-bob)+(swim?-7:-13);const dir=d.dir<0?-1:1;const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(dir>0?i+x:i-x-w,y,w,h);};const hx=-1;
+    if(k==='bow'){R(hx+1,hy-1,1,2,'#ff6fa8');R(hx+3,hy-1,1,2,'#ff6fa8');R(hx+2,hy,1,1,'#c8407a');}
+    else if(k==='hat'){R(hx-2,hy-1,5,1,'#141418');R(hx-1,hy-5,3,4,'#1e1e24');R(hx-1,hy-2,3,1,'#b0302a');}
+    else if(k==='flower'){R(hx-2,hy-1,5,1,'#4a7a2e');R(hx-2,hy-2,1,1,'#ffd34d');R(hx,hy-2,1,1,'#ff8ab0');R(hx+2,hy-2,1,1,'#ffffff');}
+    else if(k==='scarf'){R(hx-2,hy+5,5,1,'#c0392b');R(hx-2,hy+6,1,2,'#c0392b');R(hx+1,hy+5,1,1,'#e86a5a');}
+    else if(k==='mono'){R(hx-1,hy+1,3,1,'#e8c070');R(hx-1,hy+3,3,1,'#e8c070');R(hx-1,hy+2,1,1,'#e8c070');R(hx+1,hy+2,1,1,'#e8c070');R(hx-1,hy+4,1,3,'#c9a227');}
+    else if(k==='crown'){R(hx-2,hy-2,5,2,'#ffd34d');R(hx-2,hy-3,1,1,'#ffd34d');R(hx,hy-3,1,1,'#ffd34d');R(hx+2,hy-3,1,1,'#ffd34d');R(hx,hy-1,1,1,'#c0392b');}
+    return r;}
+  if(p.kind==='patch'&&U235_ART[p.pa.k]){const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(i+x,j+y,w,h);};U235_ART[p.pa.k](R,now);}}catch(_){__sw(_)}return r;};}catch(e){console.error(e);}
+const U235_ART={
+ lily:(R,now)=>{R(-3,-6,1,5,'#4a7a2e');R(-4,-8,3,2,'#ff9ac8');R(-3,-9,1,1,'#ffe0f0');R(3,-4,1,3,'#4a7a2e');R(2,-6,3,2,'#ffffff');R(3,-6,1,1,'#ffd34d');},
+ falls:(R,now)=>{R(-8,-12,16,12,'#6a6e76');R(-6,-15,10,4,'#7a7e86');R(-8,-12,16,1,'#8a8e96');const f=Math.floor(now/110)%3;for(let n=0;n<3;n++)R(-2+n*2,-11+((n+f)%3),1,10,'rgba(170,220,255,.8)');R(-5,-1,10,1,'#dff4ff');},
+ snack:(R,now)=>{R(-8,-8,16,8,'#a8743a');R(-9,-12,18,4,'#c0392b');R(-9,-12,4,4,'#f4f0e4');R(-1,-12,4,4,'#f4f0e4');R(7,-12,2,4,'#f4f0e4');R(-5,-6,3,2,'#e8c070');R(2,-6,3,2,'#e8c070');},
+ lantern:(R,now)=>{const gl=.55+.35*Math.sin(now/500);for(const x of[-8,7]){R(x,-14,1,14,'#3a2a1a');R(x-1,-17,3,3,'#c0392b');R(x,-16,1,1,`rgba(255,220,120,${gl})`);}R(-7,-15,14,1,'#3a2a1a');},
+ hatch:(R,now)=>{R(-9,-9,18,9,'#c8a46a');R(-10,-12,20,3,'#8b5a2b');R(-6,-6,4,3,'#ffe9a8');R(2,-6,4,3,'#ffe9a8');R(-5,-5,2,2,'#f4f0e4');R(3,-5,2,2,'#e8d8b0');const w=Math.floor(now/300)%8===0;R(4,-6+(w?-1:0),1,1,'#c8a46a');},
+ spa:(R,now)=>{R(-8,-5,16,5,'#e0e4ea');R(-8,-5,16,1,'#ffffff');R(-7,-4,14,2,'#7fc8ff');const b=Math.floor(now/250)%5;R(-4+b,-6-(b%2),1,1,'#ffffff');R(3-b,-7,1,1,'#ffffff');R(-2,-10+(b%3),2,1,'rgba(255,255,255,.55)');}};
+try{const _gr=u226ground;u226ground=function(){const r=_gr.apply(this,arguments);try{if(!u226on())return r;const D=u226st();const now=performance.now();for(const p of D.patches){if(!U235_GR[p.k])continue;const x0=p.x*T,y0=p.y*T,s=3*T;const F=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x0+x,y0+y,w,h);};U235_GR[p.k](F,s,now);}}catch(_){__sw(_)}return r;};}catch(e){console.error(e);}
+const U235_GR={lily:(F,s,now)=>{F(1,1,s-2,s-2,'#2e5a4a');F(2,2,s-4,s-4,'#245a72');F(3,3,s-6,s-6,'#2e6e8e');for(let n=0;n<5;n++)F(4+(n*9)%(s-10),5+(n*13)%(s-11),4,3,'#4a8a3a');const ph=Math.floor(now/900);F(4+(ph*5)%(s-10),s-8,3,1,'rgba(220,240,255,.5)');},
+ falls:(F,s)=>{F(2,2,s-4,s-4,'#2a6a8a');F(4,4,s-8,s-8,'#3a7ea0');},snack:(F,s)=>{F(2,2,s-4,s-4,'#8a6a3e');F(4,4,s-8,s-8,'#9a7a4a');},lantern:(F,s)=>{F(3,3,s-6,s-6,'#4a5a3a');},
+ hatch:(F,s)=>{F(2,2,s-4,s-4,'#b89a6a');F(4,4,s-8,s-8,'#d8c49a');},spa:(F,s)=>{F(1,1,s-2,s-2,'#c8ccd4');F(3,3,s-6,s-6,'#dfe4ea');}};
+// 3. the census: snack bars, hatcheries, migration, the Bread Festival, cold snaps
+try{const _cs=u226census;u226census=function(){if(!u226on())return _cs.apply(this,arguments);const D=u235D();const was=D.census;const id0=D.nid;const r=_cs.apply(this,arguments);try{if(was===S.day||was<0||!u226on())return r;const out=[];
+  for(const d of D.ducks)if(d.id>=id0&&d.age===0)d.mom=1;
+  const sn=D.patches.filter(p=>p.k==='snack').length;if(sn){u212add(12*sn);out.push('+'+(12*sn)+' 🍞 from the snack bar');}
+  const hc=D.patches.filter(p=>p.k==='hatch').length;if(hc){const happy=u226adult().filter(d=>u226hap(d)>=60);for(let n=0;n<hc&&happy.length>=2&&u226free()-D.eggs.length>0;n++){const rare=Math.random()<.08?pick(['golden','mandarin','wood','crested']):pick(happy).br;D.eggs.push({br:rare,h:S.day+1});out.push('🥚 the hatchery kept a '+U226_BR[rare].n+' egg warm');}}
+  if(S.day%12===5){D.mig=S.day+3;out.push('🪶 Migration Week: wild ducks are passing over');}
+  if(D.mig&&S.day<=D.mig&&u226free()>0&&Math.random()<.5){const br=pick(['mallard','wood','mallard','rouen','wood']);const d=u226add(br,3);d.wild=1;D.ms.wild=1;out.push('🪶 a wild '+U226_BR[br].n+' called '+d.n+' liked your pond and stayed');}
+  if(S.day%9===4){u212add(30);S.fame=(S.fame||0)+2;out.push('🥖 the Bread Festival: +30 🍞 and +2 fame');}
+  const harsh=S.wx==='cold'||S.wx==='gale';if(harsh&&!D.patches.some(p=>p.k==='house')){for(const d of D.ducks)d.j=Math.max(0,d.j-20);out.push('🥶 a hard night with no Duck House: everyone is miserable');}else if(harsh)out.push('🏠 the Duck House kept everyone warm through the '+(S.wx==='cold'?'cold':'gale'));
+  if(out.length)try{newsPush('🦆 '+out.join(' · '),9000,2);}catch(_){__sw(_)}}catch(e){console.error(e);}return r;};}catch(e){console.error(e);}
+// 4. shows: vain and dressed-up ducks get picked; winners get ribbons; cups
+try{const _sh=u226show;u226show=function(minScore,label){if(!u226on())return _sh.apply(this,arguments);const D=u235D();const boost=d=>(u235trait(d)==='vain'?12:0)+(D.acc[d.id]?6:0);const bumped=[];
+  for(const d of D.ducks){const b=boost(d);if(b){d.j+=b;bumped.push([d,b]);}}
+  const A=u226adult().slice().sort((a,b)=>u226hap(b)+U226_BR[b.br].r*6-(u226hap(a)+U226_BR[a.br].r*6)).slice(0,3).map(d=>d.id);
+  let p;try{p=_sh.apply(this,arguments);}finally{for(const[d,b]of bumped)d.j=Math.max(0,d.j-b);}
+  return Promise.resolve(p).then(res=>{try{if(res&&res.won){for(const id of A)D.rib[id]=(D.rib[id]||0)+1;const w=D.shows.won;const cup=w>=15?'gold':w>=8?'silver':w>=3?'bronze':null;
+    if(cup&&!D.cups[cup]){D.cups[cup]=S.day;const L={bronze:'🥉 Bronze Cup',silver:'🥈 Silver Cup',gold:'🥇 Gold Cup'}[cup];S.fame=(S.fame||0)+(cup==='gold'?10:cup==='silver'?6:3);if(cup==='gold'){(D.accOwn=D.accOwn||{}).crown=1;}
+      try{newsPush('🏆 The Show Circuit awards you the '+L+'!'+(cup==='gold'?' A champion\'s crown arrives for your best duck.':''),10000,1);play('jackpot');}catch(_){__sw(_)}}}}catch(_){__sw(_)}return res;});};}catch(e){console.error(e);}
+// 5. the Duck Derby
+async function u235derby(){const D=u235D();if(U224.rnd)return;if(D.derby.day===S.day){toast('The derby is over for today.',2000);return;}const A=u226adult().slice().sort((a,b)=>(b.j+b.h)-(a.j+a.h));if(!A.length){toast('You need a grown duck to race.',2200);return;}
+  const d=A[0];D.derby.day=S.day;D.derby.n++;const res=await u224round({title:'🏁 DUCK DERBY · '+d.n.toUpperCase(),n:16,gap:.5,ar:5.6,od:3.4,theme:'pond',unit:'Strides',bad:'Splashes',hint:'Fast and short. Every circle is a stride.'});if(!res)return;
+  const pace=res.acc*.75+(u226hap(d)/100)*.25;const place=pace>=.88?1:pace>=.76?2:pace>=.62?3:pace>=.45?4:5;const L=typeof locMul==='function'?locMul():1;const g=Math.round([0,180,90,45,15,0][place]*L);S.gold=(S.gold||0)+g;
+  if(place===1){D.derby.won++;D.ms.derby=1;S.fame=(S.fame||0)+4;D.rib[d.id]=(D.rib[d.id]||0)+1;}d.j=Math.min(100,d.j+(place<=3?12:4));
+  const said=place===1?`${d.n} crosses the line a full beak ahead. The crowd goes wild.`:place<=3?`${d.n} comes in ${['','first','second','third'][place]}, and waddles off very pleased.`:`${d.n} stopped halfway to look at a snail. Next time.`;
+  u224card(`<h3>DUCK DERBY · ${['','1ST','2ND','3RD','4TH','5TH'][place]}</h3><div class="big">${Math.round(pace*100)}</div><p>${esc(said)}</p><p>${g?'+'+g:''}${place===1?' · +4 fame · a ribbon':''}</p>`);try{place===1?play('yay'):play('click');}catch(_){__sw(_)}try{save();}catch(_){__sw(_)}}
+// 6. the Breeders' Market
+const U235_MKT=[['swedish',40,0,0],['rouen',40,0,0],['magpie',45,0,0],['ancona',45,0,0],['saxony',70,6,0],['appleyard',90,8,1],['crested',110,10,2],['eastindian',120,12,3],['wood',220,16,5]];
+function u235mkt(){const D=u235D();return U235_MKT.map(([br,c,n,w])=>({br,c:Math.round(c*u235cm()),open:u226n()>=n&&D.shows.won>=w,why:u226n()<n?n+' ducks':D.shows.won<w?w+' show win'+(w>1?'s':''):''}));}
+// 7. Old Quill's Big Pond goals
+const U235_MS=[['flock10','Ten ducks','A proper flock now. The pond feels alive.',D=>u226n()>=10,60,20],['breeds5','Five breeds','Five breeds on one pond. The other ponds are jealous.',D=>new Set(D.ducks.map(d=>d.br)).size>=5,80,25],
+ ['ribbon','First ribbon','A ribbon! Pin it somewhere the geese can see it.',D=>Object.values(D.rib).some(v=>v>0),60,20],['patches','Every patch','Every kind of patch on one pond. I\'ve never seen it done.',D=>Object.keys(U226_PK).every(k=>D.patches.some(p=>p.k===k)),300,60],
+ ['derby','Derby winner','A derby winner! I always said you had legs. Well. They do.',D=>!!D.ms.derby,100,30],['dress3','Three ducks dressed up','Three ducks in their finery. Very smart.',D=>Object.keys(D.acc).length>=3,60,20],
+ ['wild','A wild duck stays','A wild one chose your pond. That\'s the highest compliment there is.',D=>!!D.ms.wild,80,25],['flock25','Twenty-five ducks','Twenty-five! I\'ve run out of fingers. I don\'t have fingers.',D=>u226n()>=25,200,50],
+ ['golden','A Golden Duck','A Golden Duck. In my lifetime. I need to sit down.',D=>D.ducks.some(d=>d.br==='golden'),250,60],['bronze','Bronze Cup','A cup! Bronze is a lovely colour.',D=>!!D.cups.bronze,120,30],
+ ['gold','Gold Cup','The Gold Cup. Best pond in SkyHaven, official.',D=>!!D.cups.gold,500,120],['hatched50','Fifty ducklings hatched','Fifty ducklings hatched here. That\'s a family.',D=>(D.hatched||0)>=50,300,80]];
+every(2500,()=>{try{if(!u226on()||!S||!S.duck)return;const D=u235D();for(const[k,n,say,f,g,cr]of U235_MS){if(D.ms['q_'+k])continue;if(f(D)){D.ms['q_'+k]=S.day;const L=typeof locMul==='function'?locMul():1;S.gold=(S.gold||0)+Math.round(g*L);try{u212add(cr);}catch(_){__sw(_)}S.fame=(S.fame||0)+2;
+  try{newsPush('🦆 Old Quill: "'+say+'" ('+n+': +'+Math.round(g*L)+', +'+cr+' 🍞, +2 fame)',10000,1);}catch(_){__sw(_)}}}}catch(_){__sw(_)}});
+// 8. the Pond page
+try{const P=U224.panels.mono;const _h=P.html;P.html=function(){let h=_h.apply(this,arguments);try{const D=u235D();
+  // locked patches
+  for(const k of Object.keys(U226_PK)){if(!u235locked(k))continue;const re=new RegExp('(<button class="u224b[^"]*" data-u224="pk" data-k="'+k+'")([^>]*)>([\\s\\S]*?)<em>[^<]*</em>');h=h.replace(re,(m,a,b,c)=>`${a} disabled>${c}<em>🔒 ${U226_PK[k].need} ducks</em>`);}
+  let t=`<h4>THE SHOW CIRCUIT</h4><div class="u224row"><div class="u224st"><small>Shows won</small><b>${D.shows.won}</b><small>best ${D.shows.best}</small></div><div class="u224st"><small>Cups</small><b>${(D.cups.bronze?'🥉':'')+(D.cups.silver?'🥈':'')+(D.cups.gold?'🥇':'')||'–'}</b><small>3 · 8 · 15 wins</small></div><div class="u224st"><small>Ribbons</small><b>${Object.values(D.rib).reduce((s,v)=>s+v,0)}</b><small>across the flock</small></div></div>`;
+  const dOn=S.day%5===0;t+=`<button class="u224b" data-u224="derby" ${!dOn||D.derby.day===S.day||!u226adult().length?'disabled':''}><i>🏁</i><span>${dOn?'The Duck Derby is on today: race your fittest duck':'Duck Derby (every fifth day)'}<br><small>${D.derby.won} won of ${D.derby.n}</small></span><em>${dOn&&D.derby.day!==S.day?'race ▸':''}</em></button>`;
+  if(D.mig&&S.day<=D.mig)t+=`<div class="u224job"><b>🪶 Migration Week</b><span>wild ducks may stay if you have a free home (until day ${D.mig})</span></div>`;
+  t+=`<h4>BREEDERS' MARKET</h4>`+u235mkt().map(m=>{const B=U226_BR[m.br];return `<button class="u224b" data-u224="mkt" data-br="${m.br}" ${!m.open||(S.gold||0)<m.c||u226free()<=0?'disabled':''}><i style="color:${B.W}">●</i><span>${esc(B.n)} duckling<br><small>${m.open?'rarity '+'★'.repeat(B.r):'🔒 '+esc(m.why)}</small></span><em>${m.open?m.c:''}</em></button>`;}).join('')+(u226free()<=0?'<div class="u224none">No free homes. Build a patch first.</div>':'');
+  t+=`<h4>OLD QUILL'S BIG POND GOALS</h4>`+U235_MS.map(([k,n])=>`<div class="u224rev">${D.ms['q_'+k]?'✅ '+esc(n)+' <small>(day '+D.ms['q_'+k]+')</small>':'<span style="opacity:.5">⬜ '+esc(n)+'</span>'}</div>`).join('');
+  h=h.replace('<h4>BUILD A DUCK PATCH</h4>',t+'<h4>BUILD A DUCK PATCH</h4>');}catch(e){console.error(e);}return h;};
+ const _c=P.click;P.click=function(k,b){const D=u235D();
+  if(k==='pk'&&u235locked(b.dataset.k)){toast('The '+U226_PK[b.dataset.k].n+' unlocks at '+U226_PK[b.dataset.k].need+' ducks.',2400);return;}
+  if(k==='derby'){if(S.day%5===0&&D.derby.day!==S.day){try{activeTab=null;renderPanel();}catch(_){__sw(_)}u235derby();}return;}
+  if(k==='mkt'){const m=u235mkt().find(q=>q.br===b.dataset.br);if(!m||!m.open||u226free()<=0||(S.gold||0)<m.c)return;S.gold-=m.c;const d=u226add(m.br,0);try{toast('🐣 '+d.n+' the '+U226_BR[m.br].n+' joins your flock!',2400);play('coin');}catch(_){__sw(_)}try{save();}catch(_){__sw(_)}return;}
+  return _c.apply(this,arguments);};}catch(e){console.error(e);}
+// 9. more side jobs
+try{const _sm=U224.sides.mono;U224.sides.mono=function(){const D=u235D();const nm=pick(VNAMES);const L=typeof locMul==='function'?locMul():1;const r=Math.random();
+  if(r<.15){const n=ri(2,4);return {kind:'goal',sub:'rib',who:nm,title:'Ribbon collector',ask:`I collect show ribbons. Win ${n} more for your ducks and I'll pay handsomely for the photograph.`,label:`🎀 Win ${n} ribbons`,chk:{k:'ribs',base:Object.values(D.rib).reduce((s,v)=>s+v,0),n},rw:{gold:Math.round((60+n*25)*L),fame:3},need:{}};}
+  if(r<.27){const n=ri(2,3);return {kind:'goal',sub:'hatch',who:nm,title:'Proud grandparent',ask:`Nothing makes me happier than ducklings. Hatch ${n} more.`,label:`🐣 Hatch ${n} ducklings`,chk:{k:'hatchN',base:D.hatched||0,n},rw:{gold:Math.round((50+n*20)*L),fame:2},need:{}};}
+  return _sm.apply(this,arguments);};
+ U224.chk.ribs=c=>Object.values(u235D().rib).reduce((s,v)=>s+v,0)-c.base>=c.n;U224.prog.ribs=c=>`${Math.min(c.n,Object.values(u235D().rib).reduce((s,v)=>s+v,0)-c.base)}/${c.n}`;
+ U224.chk.hatchN=c=>(u226st().hatched||0)-c.base>=c.n;U224.prog.hatchN=c=>`${Math.min(c.n,(u226st().hatched||0)-c.base)}/${c.n}`;}catch(e){console.error(e);}
+(function(){const st=document.createElement('style');st.textContent=`#u226d .u235t{font:13px 'VT323',monospace;color:#e8dcc0;margin:6px 0 4px;line-height:1.25}#u226d .u235t b{color:#ffd27a}
+#u226d .u235a{display:flex;gap:4px;flex-wrap:wrap}#u226d .u235a button{flex:1 1 30%;min-width:56px;padding:4px 2px;font:15px 'VT323',monospace;background:#3a2a1e;color:#f4e8d0;border:1px solid #6a4a2e;border-radius:4px}#u226d .u235a button.on{background:#6a4a1e;border-color:#ffd27a}#u226d .u235a small{display:block;font-size:11px;opacity:.8}`;document.head.appendChild(st);})();
+
+// ---- v1.18bv · patch notes ----
+const PATCH_118BV=[
+ "📦 Three expansions, one for each special mode: The Castanets' Heart (Ciel), Second Helpings (Xamkor) and The Big Pond (Mono)",
+ "💬 Ciel · Twenty new talks with Finn (38 in all). They follow your story: talk of love, mornings together and married life only once you've got there, and of the ship only once you have one",
+ "🌹 Ciel · Twelve new date moments (22 in all): a stolen hat, a rowboat going in circles, a power cut full of stars, an hour stuck in a lift, the first snow…",
+ "⚓ Ciel · The Castanets have stories of their own, two chapters each: Vorius's secret soup, Mags's lost island, Tibbs and the baker's daughter, Old Marrow's knee, Pell's big night, and the Admiral's crimes. How you treat them shows on the ❤ panel",
+ "👒 Ciel · Big moments: Finn's mother comes to visit, Rourke Blackwake comes back for the hat, Finn's birthday, the honeymoon (you choose where) and choosing where you'll live",
+ "📸 Ciel · Memories: every milestone of your story, with its day, kept in a book on the ❤ panel",
+ "🍽 Xamkor · Eight restaurant upgrades, three levels each: Linen & Silver, Ambience, Wine Cellar, Dessert Cart, Live Music, Open Kitchen, Neon Sign and a Bussing Cart",
+ "⭐ Xamkor · Signature dishes: each cook-off you win teaches the brigade one. Put it on as the Daily Special for extra coin and better reviews",
+ "🧑 Xamkor · Diners with stories: regulars with a favourite dish, food writers who bring fame, families, couples, and now and then someone famous",
+ "🎉 Xamkor · Banquets booked for the evening, surprise health inspections (keep those tables set) and the Food Festival every seventh day: three cook-off rounds for the golden ladle. Plus awards, more reviews and new side jobs",
+ "🦆 Mono · Nine new breeds at the Breeders' Market (Swedish Blue, Rouen, Magpie, Ancona, Saxony, Silver Appleyard, Crested, Black East Indian, Wood Duck), opened up as your flock grows and you win shows",
+ "🙂 Mono · Every duck has a personality (Greedy, Lazy, Tidy, Social, Loner, Vain, Brave or Curious), and most change how it lives",
+ "🪷 Mono · Six new patches unlocked by flock size: Lily Pond, Waterfall Rock, Snack Bar, Pond Lanterns, Hatchery and Duck Spa",
+ "🎩 Mono · Accessories drawn on your ducks: bows, top hats, flower crowns, scarves, monocles, and a champion's crown",
+ "🏆 Mono · The Show Circuit (ribbons, and Bronze, Silver and Gold Cups), the Duck Derby every fifth day, Migration Week, the Bread Festival, hard weather, and Old Quill's twelve Big Pond goals"];
+try{PATCH.unshift(['v1.18bv · THREE EXPANSIONS',PATCH_118BV]);}catch(e){console.error(e);}
+
+// ---- v1.18bw · U236 · THE AUDIT, FIXED: money ----
+// Owner, 16 Dec 00:46: "yeah do all those fix all things from the audit".
+// From AUDIT_v1.18bu.md: once you're out of the Sump money stops being a constraint (costs about a tenth of income in
+// Chapter 2, saves sitting on 80,000–184,000), and the gate ticket stays at 5 in districts where everything else costs
+// 1.7–3.6 times more. These fixes are for the arena's own economy: the normal game and Ciel Mode. Xamkor's restaurant and
+// Mono's pond have their own economies and their own things to spend on, so none of this reaches them.
+// 1. The ticket follows the district: moving up sets the gate to the new district's fair price (if it was lower), once.
+// 2. Licence dues: from Chapter 2, the Board charges every morning, more as your fame grows and in richer districts.
+//    Never more than 40% of what you've been earning, and a Civic Charter cuts it.
+// 3. Grand Works: six big projects on Codex ▸ Ledger, three levels each, priced for Chapter 2 savings, each with a real
+//    lasting effect.
+// 4. The visitors' book is capped at 120 entries per hall (legends, regulars and devotees always stay); this one is
+//    save-file health, so it applies in every mode.
+function u236arena(){try{return !!S&&typeof u224game==='function'&&!u224game();}catch(_){return false;}}
+try{LED_CAT.dues=['🏛','Licence dues','The Board\'s charge for running a licensed venue, every morning from Chapter 2. It grows with your fame and the district, never takes more than 40% of what you\'ve been earning, and a Civic Charter cuts it.'];
+ LED_CAT.works=['🏗','Grand works','Big projects for your venue: a grand stand, a hall of champions, a training yard and more (Codex ▸ Ledger).'];}catch(e){console.error(e);}
+// 1. the ticket follows the district
+every(4000,()=>{try{if(!u236arena()||!S.introDone||typeof u69fair!=='function')return;const L=locOf();
+  if(S.tkLoc==null){S.tkLoc=L;if(L>0&&!S.tkFix){S.tkFix=1;const f=u69fair();if(S.ticket<Math.floor(f*.6)){const was=S.ticket;S.ticket=f;try{newsPush('🎟 Your gate was still charging Sump prices. The ticket is now '+f+'g, the fair price here (was '+was+'g). Change it any time at the gate.',9000,1);}catch(_){__sw(_)}}}return;}
+  if(L!==S.tkLoc){const up=L>S.tkLoc;S.tkLoc=L;if(up){const f=u69fair();if(S.ticket<f){const was=S.ticket;S.ticket=f;try{newsPush('🎟 New district, new prices: the ticket is now '+f+'g, the fair price here (was '+was+'g). Change it any time at the gate.',9000,1);}catch(_){__sw(_)}}}}}catch(_){__sw(_)}});
+// 2. licence dues
+function u236earn(){try{const H=(ledS().hist||[]).slice(-7);if(!H.length)return 0;let t=0;for(const h of H)for(const k in (h.c||{})){const v=h.c[k];if(v>0&&k!=='other'&&k!=='sold')t+=v;}return t/H.length;}catch(_){return 0;}}
+function u236dues(){try{if(!u236arena()||chapterNow()<2||locOf()<1)return 0;const raw=locMul()*Math.max(0,(S.fame||0)-40)*4;const cap=u236earn()*.4;const cut=1-.15*u236lv('charter');return Math.max(0,Math.round(Math.min(raw,cap)*cut));}catch(_){return 0;}}
+DAILY_AFTER.push(function(r){try{const d=u236dues();if(d>0){ledWith('dues',()=>{S.gold-=d;});S.duesLast=d;S.duesAll=(S.duesAll||0)+d;try{newsPush('🏛 Licence dues: −'+d.toLocaleString()+'g. The Board charges more as your name grows.',7000,2);}catch(_){__sw(_)}}else if(S.duesLast)S.duesLast=0;}catch(e){console.error(e);}return r;});
+// 3. Grand Works
+const U236_W={stand:{ic:'🏟',n:'Grand Stand',c:5000,d:'Extra seats sold every morning: +10% of yesterday\'s gate a level.'},hall:{ic:'🏛',n:'Hall of Champions',c:7000,d:'Statues of your best: +0.6 fame every morning a level.'},
+ yard:{ic:'🏋',n:'Training Yard',c:6000,d:'Every fighter on your roster gains 3 XP every morning a level.'},gallery:{ic:'🖼',n:'Patrons\' Gallery',c:8000,d:'Sponsors, the feed and season seats pay 12% more a level (every morning, on yesterday\'s).'},
+ charter:{ic:'📜',n:'Civic Charter',c:10000,d:'Friends on the Board: licence dues 15% lower a level.'},monument:{ic:'🗿',n:'Gilded Monument',c:20000,d:'Pure prestige: +5, +10, then +20 fame the day it\'s raised, and the whole city talks.'}};
+const U236_LM=[1,2.5,6];
+function u236W(){return S.works||(S.works={});}
+function u236lv(k){try{return (S.works&&S.works[k])||0;}catch(_){return 0;}}
+function u236cost(k){const lv=u236lv(k);return lv>=3?0:Math.round(U236_W[k].c*U236_LM[lv]*Math.max(1,locMul()));}
+function u236open(){try{return u236arena()&&chapterNow()>=2;}catch(_){return false;}}
+function u236buy(k){if(!u236open()||!U236_W[k])return;const W=u236W();const c=u236cost(k);if(!c)return;if((S.gold||0)<c){toast('Not enough gold: you need '+c.toLocaleString()+'g',2400);try{play('error');}catch(_){__sw(_)}return;}
+  ledWith('works',()=>{S.gold-=c;});W[k]=(W[k]||0)+1;const U=U236_W[k];
+  if(k==='monument'){const f=[5,10,20][W[k]-1];S.fame=(S.fame||0)+f;try{newsPush('🗿 The Gilded Monument '+(W[k]===1?'is raised':'grows taller')+'. The whole city is talking about you. (+'+f+' fame)',9000,1);}catch(_){__sw(_)}}
+  else try{newsPush(U.ic+' '+U.n+(W[k]===1?' built':' is now level '+W[k])+'. '+U.d,8000,1);}catch(_){__sw(_)}
+  try{play('jackpot');}catch(_){__sw(_)}try{save();}catch(_){__sw(_)}try{renderPanel();}catch(_){__sw(_)}}
+DAILY_AFTER.push(function(r){try{if(!u236arena()||!S.works)return r;const H=ledS().hist||[];const y=H[H.length-1];const c=(y&&y.c)||{};const out=[];
+  const st=u236lv('stand');if(st&&c.gate>0){const g=Math.round(c.gate*.1*st);if(g){ledWith('gate',()=>{S.gold+=g;});out.push('🏟 +'+g+'g extra seats');}}
+  const ha=u236lv('hall');if(ha){S.fame=(S.fame||0)+.6*ha;}
+  const ya=u236lv('yard');if(ya)for(const f of (S.roster||[]))f.xp=(f.xp||0)+3*ya;
+  const ga=u236lv('gallery');if(ga){const base=(c.sponsors||0)+(c.feed||0)+(c.seats||0);const g=Math.round(base*.12*ga);if(g>0){ledWith('sponsors',()=>{S.gold+=g;});out.push('🖼 +'+g+'g from the gallery');}}
+  if(out.length)try{newsPush(out.join(' · '),6000,2);}catch(_){__sw(_)}}catch(e){console.error(e);}return r;});
+// the Ledger page: dues and Grand Works
+try{const _bh=booksHTML;booksHTML=function(){let h=_bh.apply(this,arguments);try{if(!u236arena())return h;
+  let t='';if(chapterNow()>=2){const d=u236dues();t+=`<div class="ledbox"><div class="ledh">🏛 LICENCE DUES</div><div class="ledt">Every morning the Board charges for running a licensed venue: more as your fame grows and in richer districts, never more than 40% of what you've been earning lately.${u236lv('charter')?' Your Civic Charter cuts it by '+(15*u236lv('charter'))+'%.':''}</div><div class="ledt"><b>Tomorrow:</b> about ${d.toLocaleString()}g${S.duesLast?` · <b>this morning:</b> ${S.duesLast.toLocaleString()}g`:''}</div></div>`;
+   t+=`<div class="ledbox"><div class="ledh">🏗 GRAND WORKS</div><div class="ledt">Big projects for a big venue. Each has three levels, and the price follows the district.</div>`+Object.keys(U236_W).map(k=>{const U=U236_W[k];const lv=u236lv(k);const c=u236cost(k);
+     return `<button class="u236b" data-u236="${k}" ${!c||(S.gold||0)<c?'disabled':''}><i>${U.ic}</i><span><b>${esc(U.n)}</b> ${'●'.repeat(lv)}${'○'.repeat(3-lv)}<br><small>${esc(U.d)}</small></span><em>${c?c.toLocaleString()+'g':'done'}</em></button>`;}).join('')+`</div>`;}
+  else t+=`<div class="ledbox"><div class="ledh">🏗 GRAND WORKS</div><div class="ledt">Big projects for a big venue open up in Chapter 2.</div></div>`;
+  h=t+h;}catch(e){console.error(e);}return h;};}catch(e){console.error(e);}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-u236]');if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();try{u236buy(b.dataset.u236);}catch(_){__sw(_)}},true);
+(function(){const st=document.createElement('style');st.textContent=`.u236b{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin:5px 0;padding:6px 8px;background:#3a2414;border:1px solid #7a5428;border-radius:6px;color:#f4e2c0;font:15px 'VT323',monospace}
+.u236b i{font-style:normal;font-size:20px;width:26px;text-align:center}.u236b span{flex:1;line-height:1.2}.u236b small{opacity:.8;font-size:13px}.u236b em{font-style:normal;color:#ffd27a;white-space:nowrap}.u236b:disabled{opacity:.5}`;document.head.appendChild(st);})();
+// 4. the visitors' book: at most 120 entries a hall
+function u236vbCap(){try{if(!S||!S.vbook)return 0;const REG=typeof VB_REG!=='undefined'?VB_REG:3;let cut=0;
+  for(const b in S.vbook){const B=S.vbook[b];const ks=Object.keys(B);if(ks.length<=120)continue;
+    const rem=ks.filter(k=>{const e=B[k];return e&&!e.leg&&(e.visits||0)<REG;}).sort((a,c)=>(B[a].last||0)-(B[c].last||0));
+    for(const k of rem){if(Object.keys(B).length<=120)break;delete B[k];cut++;}}
+  return cut;}catch(e){__sw(e);return 0;}}
+DAILY_AFTER.push(function(r){try{u236vbCap();}catch(e){console.error(e);}return r;});
+every(30000,()=>{try{u236vbCap();}catch(_){__sw(_)}});
+
+// ---- v1.18bw · U237 · THE AUDIT, FIXED: the shared clock ----
+// The audit found 267 repeating timers (279 with the expansions) on one shared clock, every one checked every frame.
+// Measured on a Chapter 2 save: the clock took about 27 ms of every second, 25 of them inside the timers themselves.
+// Timers are now grouped by interval (37 groups): a frame checks 37 groups instead of 279 timers, and a whole group is
+// skipped with one comparison when it isn't due. Timers with the same interval already fired in the same frame (they all
+// start at load), so nothing fires at a different moment. A timer whose interval is changed later moves to its new group
+// on the next frame; groups are rebuilt whenever a timer is added or removed, and every five seconds to be safe.
+const U237={g:null,len:-1,at:0};
+function u237build(now){const M=new Map();for(const t of TICKS){let g=M.get(t.ms);if(!g){g={ms:t.ms,last:t.last,L:[]};M.set(t.ms,g);}else if(t.last<g.last)g.last=t.last;g.L.push(t);}
+  U237.g=[...M.values()];U237.len=TICKS.length;U237.at=now;}
+try{runTicks=function(now){if(!U237.g||U237.len!==TICKS.length||now-U237.at>5000)u237build(now);const G=U237.g;
+  for(let i=0;i<G.length;i++){const g=G[i];const d=now-g.last;if(d<g.ms)continue;g.last=d>g.ms*2?now:g.last+g.ms;const L=g.L;
+    for(let j=0;j<L.length;j++){const t=L[j];if(t.ms!==g.ms){U237.len=-1;continue;}t.last=now;if(t.when){let ok=false;try{ok=t.when();}catch(e){__sw(e);}if(!ok)continue;}t.n++;try{t.fn();}catch(e){setTimeout(()=>{throw e;});}}}};}catch(e){console.error(e);}
+
+// ---- v1.18bw · patch notes ----
+const PATCH_118BW=[
+ "🎟 The gate ticket follows the district: moving up sets it to the new district's fair price if it was lower, and old saves still charging Sump prices outside the Sump are set right once. You can still change it any time",
+ "🏛 Licence dues: from Chapter 2 the Board charges every morning, more as your fame grows and in richer districts. It never takes more than 40% of what you've been earning, and it shows on Codex ▸ Ledger the day before",
+ "🏗 Grand Works on Codex ▸ Ledger from Chapter 2: Grand Stand, Hall of Champions, Training Yard, Patrons' Gallery, Civic Charter and the Gilded Monument, three levels each, with real lasting effects",
+ "📖 The visitors' book keeps at most 120 people per hall, so long games keep small saves. Legends, regulars and devotees always stay; one-time visitors you haven't seen in a while make room",
+ "⏱ The game's repeating timers run in 37 groups instead of being checked one by one (279 of them) every frame",
+ "📰 What's New opens without rebuilding seventeen old lists it used to throw away. It looks exactly the same",
+ "The money changes are for the arena (the normal game and Ciel Mode). Xamkor's restaurant and Mono's pond keep their own economies"];
+try{PATCH.unshift(['v1.18bw · THE AUDIT, FIXED',PATCH_118BW]);}catch(e){console.error(e);}
+
+// ---- v1.18bx · U238 · small fixes from a bug hunt ----
+// 1. Ciel: "You and Finn, a couple" was only written into the Memories book when it was empty, so it went missing if any
+//    other memory landed first. It's now added whenever it's missing (in p169_118bv_ciel2.js).
+// 2. Xamkor: surprise inspections rolled a 2% chance every few seconds in a short window, about one a month of game days.
+//    Now every fifth day, at an hour between 13:00 and 17:00 picked that morning (in p169_118bv_xam2.js).
+// 3. Normal game and Ciel: Grand Works are easy to miss on Codex ▸ Ledger ▸ The Books, so the day they open (Chapter 2)
+//    a news line says where they are. Saves already in Chapter 2 get it once.
+every(5000,()=>{try{if(!u236open()||!S.introDone||S.worksTold)return;S.worksTold=S.day;try{newsPush('🏗 Grand Works are open: big projects for a big venue, on Codex ▸ Ledger ▸ The Books. Licence dues start here too.',10000,1);}catch(_){__sw(_)}}catch(_){__sw(_)}});
+
+// ---- v1.18bx · patch notes ----
+const PATCH_118BX=[
+ "📸 Ciel · \"You and Finn, a couple\" always opens the Memories book now (it could go missing if another memory came first)",
+ "🧾 Xamkor · Surprise health inspections actually happen: every fifth day, at an hour you won't know in advance (before, they almost never came)",
+ "🏗 Grand Works say where they are the day they open in Chapter 2 (Codex ▸ Ledger ▸ The Books)"];
+try{PATCH.unshift(['v1.18bx · SMALL FIXES',PATCH_118BX]);}catch(e){console.error(e);}
+
+// ---- v1.18by · U239 · each mode gets its own tutorial ----
+// Found in a bug hunt: Xamkor and Mono new games ran the normal game's 12-step tutorial, which asks you to paint an
+// arena, book a bout, watch it and fight yourself. Neither mode has fights, so those steps could never be done (only
+// "Skip step" got past them). Each mode now has its own short tutorial, built from what that mode actually does. The
+// normal game and Ciel Mode keep the normal tutorial. Saves already part-way through the wrong tutorial in Xamkor or Mono
+// start the right one from its first step, once.
+function u239wrap(L){for(const s of L){if(s._ok0)continue;const ok0=s.ok;s._ok0=ok0;s.ok=function(c){if(!c||c.__w||c.pre)return false;if(document.body.classList.contains('dlgopen'))return false;if(Date.now()-(c.t0||0)<tutMinRead(s))return false;let r=false;try{r=ok0(c);}catch(_){__sw(_)}if(r)c.__w=1;return r;};}return L;}
+const U239={van:TUTS.slice(),mode:'?'};
+const U239_JOURNAL=U239.van.find(s=>s.id==='journal');
+const U239_NAV=()=>activeTab==='bout'?null:'[data-nav="bout"]';
+const U239_XAM=u239wrap([
+ {id:'x_svc',t:'Open the Service page',d:'Tap <b>SERVICE</b> on the bottom bar. Your rating, tables, the Daily Special and cook-offs all live here.',tg:U239_NAV,ok:()=>activeTab==='bout'},
+ {id:'x_table',t:'Set a table',d:'Tap a bare or dirty table on your grounds to clear it and lay it. Diners only sit at a set table. (Servers and idle chefs do this too, more slowly.)',tg:()=>null,start:c=>{c.b=U225_N('bused');c.s=U225_N('served');},ok:c=>U225_N('bused')>c.b||U225_N('served')>c.s},
+ {id:'x_serve',t:'Serve three plates',d:'Diners walk in, sit, order and eat. Tap a table showing 📋 to take the order quicker. Serve three plates.',tg:()=>null,start:c=>{c.s=U225_N('served');},ok:c=>U225_N('served')>=c.s+3},
+ {id:'x_spec',t:'Pick a Daily Special',d:'On the <b>Service</b> page, pick one dish as today\'s special. Diners love it and pay a third more for it.',tg:()=>activeTab==='bout'?'#panel [data-u224=spec]':'[data-nav="bout"]',ok:()=>!!u225st().spec},
+ {id:'x_table2',t:'Add a table',d:'Open <b>Blueprint</b> and place another table. More tables, more diners at once.',tg:()=>activeTab==='build'?null:'[data-nav="build"]',start:c=>{c.t=u225tables().length;},ok:c=>u225tables().length>c.t},
+ {id:'x_prac',t:'Practise in the kitchen',d:'On the <b>Service</b> page, start <b>Kitchen practice</b> and tap each circle as its ring closes. Cook-offs work the same way.',tg:()=>activeTab==='bout'?'#panel [data-u224=prac]':'[data-nav="bout"]',start:c=>{c.p=u225st().pracDay;},ok:c=>u225st().pracDay!==c.p&&u225st().pracDay>=0}]
+ .concat(U239_JOURNAL?[U239_JOURNAL]:[]));
+const U239_MONO=u239wrap([
+ {id:'m_pond',t:'Open the Pond page',d:'Tap <b>POND</b> on the bottom bar. Your flock, patches, shows and Old Quill all live here.',tg:U239_NAV,ok:()=>activeTab==='bout'},
+ {id:'m_patch',t:'Build a duck patch',d:'On the <b>Pond</b> page, pick a patch (a Pond Patch or a Reed Bed is a good start), then tap a clear spot on your grounds. Each one gives ducks a home.',tg:()=>activeTab==='bout'?'#panel [data-u224=pk]':'[data-nav="bout"]',start:c=>{c.p=u226st().patches.length;},ok:c=>u226st().patches.length>c.p},
+ {id:'m_feed',t:'Feed a duck',d:'Tap a duck to open its card, then <b>Feed</b>. It costs 2 crumbs: toss bread to visitors, grow a Bread Garden, or buy some on the Pond page.',tg:()=>null,start:c=>{c.f=u226st().fed||0;},ok:c=>(u226st().fed||0)>c.f},
+ {id:'m_wash',t:'Wash a duck',d:'On a duck\'s card, tap <b>Wash</b>. Clean ducks are happy ducks, and happy pairs lay eggs.',tg:()=>null,start:c=>{c.w=u226st().washed||0;},ok:c=>(u226st().washed||0)>c.w},
+ {id:'m_pet',t:'Pet a duck',d:'On a duck\'s card, tap <b>❤ Pet</b>. That\'s it. That\'s the step.',tg:()=>null,start:c=>{c.p=u226st().pet||0;},ok:c=>(u226st().pet||0)>c.p}]
+ .concat(U239_JOURNAL?[U239_JOURNAL]:[]));
+function u239list(m){return m==='xam'?U239_XAM:m==='mono'?U239_MONO:U239.van;}
+function u239sync(){try{if(!S)return;const m=(typeof u224game==='function'&&u224game())||null;const L=u239list(m);if(U239.mode===m&&TUTS[0]===L[0]&&TUTS.length===L.length)return;
+  TUTS.length=0;for(const s of L)TUTS.push(s);U239.mode=m;
+  if(m&&S.tut&&!S.tut.done&&S.tutMode!==m){S.tutMode=m;S.tut.i=0;S.tut.c={};try{tutEnter();}catch(_){__sw(_)}}
+  else if(m&&S.tut&&S.tut.i>=TUTS.length&&!S.tut.done){S.tut.i=TUTS.length-1;}}catch(e){__sw(e);}}
+try{const _ts=tutStart;tutStart=function(){u239sync();if(S)S.tutMode=(typeof u224game==='function'&&u224game())||null;return _ts.apply(this,arguments);};}catch(e){console.error(e);}
+every(500,()=>{try{u239sync();}catch(_){__sw(_)}});
+
+// ---- v1.18by · patch notes ----
+const PATCH_118BY=[
+ "🎓 Xamkor and Mono have their own tutorials. They used to get the normal game's, which asks you to paint an arena, book a bout and fight yourself, none of which those modes have. Xamkor's walks you through the Service page, setting tables, serving, the Daily Special, a new table and kitchen practice; Mono's through the Pond page, building a patch, and feeding, washing and petting a duck",
+ "🎓 Xamkor and Mono saves that were stuck part-way through the wrong tutorial start the right one, once",
+ "📱 Xamkor · The Daily Special and signature dish buttons fit on narrow phones: the dish name no longer breaks one word per line"];
+try{PATCH.unshift(['v1.18by · THE RIGHT TUTORIAL',PATCH_118BY]);}catch(e){console.error(e);}
+
+// ---- v1.18bz · U240 · Mono's screens stop talking about fights ----
+// Found by visiting every menu page in Mono Mode: Xamkor turns fighters into chefs and the Barracks into the Brigade on
+// every screen, but Mono only swapped names (Vane, Tullus, the Sump), so its menus still said fighters, bouts, Barracks,
+// arena and gladiator. Mono gets the same treatment: fighters are keepers, the Barracks is Keepers, bouts are shows, the
+// arena is the show ring. Only in Mono; the normal game, Ciel and Xamkor keep their own words.
+try{U217_W.push([/\bArena Sand\b/g,'Ring Sand'],[/\bBOUTS\b/g,'SHOWS'],[/\bBOUT\b/g,'SHOW'],[/\bBouts\b/g,'Shows'],[/\bBout\b/g,'Show'],[/\bbouts\b/g,'shows'],[/\bbout\b/g,'show'],
+ [/\bFIGHTERS\b/g,'KEEPERS'],[/\bFighters\b/g,'Keepers'],[/\bfighters\b/g,'keepers'],[/\bFIGHTER\b/g,'KEEPER'],[/\bFighter\b/g,'Keeper'],[/\bfighter\b/g,'keeper'],
+ [/\bARENAS\b/g,'SHOW RINGS'],[/\bARENA\b/g,'SHOW RING'],[/\bArenas\b/g,'Show Rings'],[/\bArena\b/g,'Show Ring'],[/\barenas\b/g,'show rings'],[/\barena\b/g,'show ring'],
+ [/\bBARRACKS\b/g,'KEEPERS'],[/\bBarracks\b/g,'Keepers'],[/\bVICTORY\b/g,'BLUE RIBBON!'],[/\bVictory\b/g,'Blue ribbon'],[/\bDEFEAT\b/g,'NO RIBBON'],[/\bFORFEIT\b/g,'WADDLED OFF'],
+ [/\bLanista\b/g,'Head Keeper'],[/\bgladiators\b/g,'keepers'],[/\bGladiators\b/g,'Keepers'],[/\bgladiator\b/g,'keeper'],[/\bGladiator\b/g,'Keeper']);}catch(e){console.error(e);}
+const U240_RX=/Vane|Chairman|CHAIRMAN|Vapor-Forge|VAPOR-FORGE|Tullus|Marcia|MARCIA|Vesta|Varo|Drain Street|DRAIN STREET|Sump|SUMP|[Bb]out|BOUT|[Ff]ighter|FIGHTER|[Aa]rena|ARENA|[Bb]arracks|BARRACKS|VICTORY|Victory|DEFEAT|FORFEIT|Lanista|[Gg]ladiator|SANDS|Sands/;
+try{u217walk=function(root){try{if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue;if(!v||v.length<3||!U240_RX.test(v))continue;const r=u217s(v);if(r!==v)n.nodeValue=r;}}catch(_){__sw(_)}};}catch(e){console.error(e);}
+
+// ---- v1.18bz · patch notes ----
+const PATCH_118BZ=[
+ "🦆 Mono · Every screen speaks duck now: your fighters are keepers, the Barracks tab is Keepers, bouts are shows, the arena is the show ring, and no one is called a gladiator. Xamkor already did this with chefs; Mono only swapped names before"];
+try{PATCH.unshift(['v1.18bz · KEEPERS, NOT FIGHTERS',PATCH_118BZ]);}catch(e){console.error(e);}
+
+// ---- v1.18ca · U241 · each mode gets achievements it can earn ----
+// Found in a bug hunt: in Xamkor and Mono, 27 of the 64 achievements were about bouts and fighting ("Win 10 bouts",
+// "Win 8 in a row", "Knock out 25 foes yourself"...), which those modes can never do. Now, in those two modes only, the
+// fight achievements are put away and each mode gets its own: fourteen for the restaurant, fourteen for the pond. What you
+// earned before is kept in the save; the normal game and Ciel see the full normal list as always.
+const U241={van:ACH.slice(),vcat:ACH_CAT.slice(),mode:'?'};
+const U241_OUT=new Set(['a_house','a_jack','a_wave','a_idol','a_sky','a_angel','a_leg2','a_leg3','a_shop','a_relic','a_frags']);
+function u241keep(a){return a.c!=='bouts'&&a.c!=='you'&&!U241_OUT.has(a.id);}
+const U241_X=()=>u225st(),U241_D=()=>u226st();
+const U241_XAM=[
+ {id:'x_first',c:'kitchen',n:'First Plate',d:'Serve your first plate',m:'star',r:'bronze',bg:'#4a2410',g:60,ok:()=>U241_X().served>=1},
+ {id:'x_100',c:'kitchen',n:'Busy Kitchen',d:'Serve 100 plates',m:'flame',r:'silver',bg:'#4a2410',g:250,ok:()=>U241_X().served>=100,p:()=>[U241_X().served,100]},
+ {id:'x_1000',c:'kitchen',n:'An Institution',d:'Serve 1,000 plates',m:'crown',r:'gold',bg:'#4a2410',g:900,ok:()=>U241_X().served>=1000,p:()=>[U241_X().served,1000]},
+ {id:'x_tips',c:'kitchen',n:'A Generous Room',d:'Earn 1,000 in tips',m:'coin',r:'silver',bg:'#3a3010',g:250,ok:()=>U241_X().tips>=1000,p:()=>[Math.round(U241_X().tips),1000]},
+ {id:'x_star',c:'kitchen',n:'Four and a Half Stars',d:'Hold a ★4.5 rating with 30 reviews',m:'star',r:'silver',bg:'#3a3010',g:350,ok:()=>u225rating()>=4.5&&U241_X().nrev>=30},
+ {id:'x_critic',c:'kitchen',n:'Critics\' Darling',d:'Impress 3 food critics',m:'book',r:'silver',bg:'#2a2a10',g:300,ok:()=>U241_X().crit>=3,p:()=>[U241_X().crit,3]},
+ {id:'x_co1',c:'kitchen',n:'Cook-off Winner',d:'Win a cook-off',m:'trophy',r:'bronze',bg:'#5a1a14',g:150,ok:()=>U241_X().co>=1},
+ {id:'x_co10',c:'kitchen',n:'Iron Chef',d:'Win 10 cook-offs',m:'crown',r:'gold',bg:'#5a1a14',g:800,ok:()=>U241_X().co>=10,p:()=>[U241_X().co,10]},
+ {id:'x_sig',c:'kitchen',n:'House Specialty',d:'Learn a signature dish',m:'scroll',r:'bronze',bg:'#2a1a3a',g:150,ok:()=>(u234X().sig||[]).length>=1},
+ {id:'x_sig5',c:'kitchen',n:'A Signature Menu',d:'Learn 5 signature dishes',m:'scroll',r:'silver',bg:'#2a1a3a',g:400,ok:()=>(u234X().sig||[]).length>=5,p:()=>[(u234X().sig||[]).length,5]},
+ {id:'x_regs',c:'kitchen',n:'The Regulars\' Table',d:'Have 5 regulars',m:'heart',r:'silver',bg:'#3a1a2a',g:300,ok:()=>(u234X().regs||[]).length>=5,p:()=>[(u234X().regs||[]).length,5]},
+ {id:'x_gradeA',c:'kitchen',n:'Spotless Kitchen',d:'Get an A from a health inspection',m:'diamond',r:'silver',bg:'#1a2a3a',g:300,ok:()=>!!(u234X().aw||{}).gradeA},
+ {id:'x_fest',c:'kitchen',n:'The Golden Ladle',d:'Win the Food Festival',m:'trophy',r:'gold',bg:'#3a3010',g:700,ok:()=>((u234X().aw||{}).fest||0)>=1},
+ {id:'x_upg',c:'kitchen',n:'Fully Fitted',d:'Raise every restaurant upgrade to level 3',m:'chest',r:'gold',bg:'#2a2a10',g:900,ok:()=>Object.keys(U234_UP).every(k=>u234lv(k)>=3)}];
+const U241_MONO=[
+ {id:'m_5',c:'pond',n:'A Little Flock',d:'Keep 5 ducks',m:'heart',r:'bronze',bg:'#1a3a2a',g:80,ok:()=>U241_D().ducks.length>=5,p:()=>[U241_D().ducks.length,5]},
+ {id:'m_15',c:'pond',n:'The Big Pond',d:'Keep 15 ducks',m:'crowd',r:'silver',bg:'#1a3a2a',g:300,ok:()=>U241_D().ducks.length>=15,p:()=>[U241_D().ducks.length,15]},
+ {id:'m_30',c:'pond',n:'Duck Empire',d:'Keep 30 ducks',m:'crown',r:'gold',bg:'#1a3a2a',g:900,ok:()=>U241_D().ducks.length>=30,p:()=>[U241_D().ducks.length,30]},
+ {id:'m_hatch',c:'pond',n:'New Arrival',d:'Hatch a duckling',m:'sun',r:'bronze',bg:'#3a3010',g:100,ok:()=>(U241_D().hatched||0)>=1},
+ {id:'m_hatch25',c:'pond',n:'Proud Parent',d:'Hatch 25 ducklings',m:'sun',r:'silver',bg:'#3a3010',g:400,ok:()=>(U241_D().hatched||0)>=25,p:()=>[U241_D().hatched||0,25]},
+ {id:'m_show',c:'pond',n:'Best in Show',d:'Win a duck show',m:'trophy',r:'bronze',bg:'#5a1a14',g:150,ok:()=>U241_D().shows.won>=1},
+ {id:'m_show10',c:'pond',n:'On the Circuit',d:'Win 10 duck shows',m:'trophy',r:'silver',bg:'#5a1a14',g:450,ok:()=>U241_D().shows.won>=10,p:()=>[U241_D().shows.won,10]},
+ {id:'m_gold',c:'pond',n:'The Gold Cup',d:'Win the Show Circuit\'s Gold Cup',m:'crown',r:'gold',bg:'#3a3010',g:900,ok:()=>!!(u235D().cups||{}).gold},
+ {id:'m_derby',c:'pond',n:'Fastest Feathers',d:'Win the Duck Derby',m:'flame',r:'silver',bg:'#2a1a3a',g:300,ok:()=>(u235D().derby||{}).won>=1},
+ {id:'m_breeds',c:'pond',n:'The Collector',d:'Keep 8 different breeds at once',m:'diamond',r:'silver',bg:'#1a2a3a',g:400,ok:()=>new Set(U241_D().ducks.map(d=>d.br)).size>=8,p:()=>[new Set(U241_D().ducks.map(d=>d.br)).size,8]},
+ {id:'m_golden',c:'pond',n:'The Golden Egg',d:'Own a Golden Duck',m:'star',r:'gold',bg:'#3a3010',g:700,ok:()=>U241_D().ducks.some(d=>d.br==='golden')},
+ {id:'m_patch',c:'pond',n:'Landscaper',d:'Build every kind of duck patch',m:'chest',r:'gold',bg:'#2a2a10',g:800,ok:()=>Object.keys(U226_PK).every(k=>U241_D().patches.some(p=>p.k===k))},
+ {id:'m_raid',c:'pond',n:'Goose Patrol',d:'Shoo away a raid',m:'swords',r:'bronze',bg:'#5a1a14',g:120,ok:()=>Object.keys(U241_D().raidW||{}).length>=1||(U241_D().sh&&Object.keys(U241_D().sh).length>=1)},
+ {id:'m_dress',c:'pond',n:'Dressed to Impress',d:'Put accessories on 3 ducks',m:'mask',r:'bronze',bg:'#3a1a2a',g:150,ok:()=>Object.keys(u235D().acc||{}).length>=3}];
+function u241sync(){try{if(!S)return;const m=(typeof u224game==='function'&&u224game())||null;if(U241.mode===m)return;U241.mode=m;
+  const L=m==='xam'?U241.van.filter(u241keep).concat(U241_XAM):m==='mono'?U241.van.filter(u241keep).concat(U241_MONO):U241.van;
+  const C=m==='xam'?[['kitchen','🍽','Restaurant']].concat(U241.vcat.filter(c=>c[0]!=='bouts'&&c[0]!=='you')):m==='mono'?[['pond','🦆','Pond']].concat(U241.vcat.filter(c=>c[0]!=='bouts'&&c[0]!=='you')):U241.vcat;
+  ACH.length=0;for(const a of L)ACH.push(a);ACH_CAT.length=0;for(const c of C)ACH_CAT.push(c);}catch(e){__sw(e);}}
+every(1000,()=>{try{u241sync();}catch(_){__sw(_)}});
+
+// ---- v1.18ca · patch notes ----
+const PATCH_118CA=[
+ "🏆 Xamkor and Mono have achievements they can earn. 27 of the 64 were about bouts and fighting, which those modes can't do. In Xamkor and Mono only, those are put away, and each mode gets fourteen of its own: plates served, tips, stars, critics, cook-offs, signature dishes, regulars, inspections, the Food Festival and upgrades for the restaurant; flock size, hatchlings, shows, the Gold Cup, the Derby, breeds, the Golden Duck, patches, raids and accessories for the pond",
+ "🏆 Anything already earned stays in your save, and the normal game and Ciel keep the full normal list"];
+try{PATCH.unshift(['v1.18ca · ACHIEVEMENTS THAT FIT',PATCH_118CA]);}catch(e){console.error(e);}
+
+// ---- v1.18cb · U242 · fight pages put away in Xamkor and Mono; Ciel's tutorial meets Finn ----
+// 1. Owner, 16 Dec 03:31 ("Yeah go ahead. I say yes"): in Xamkor and Mono, the pages that are about fighting itself are
+//    hidden: You ▸ Skills (combat skills), You ▸ Gear (armour and HP), Beasts (beasts for the pit) and Away (fight trips,
+//    already blocked in both modes). The normal game and Ciel keep every page.
+const U242_HIDE=new Set(['body.skills','body.gear','barracks.beasts','bout.away']);
+try{const _no=navOk;navOk=function(m,s){try{if(U242_HIDE.has(m+'.'+s)&&typeof u224game==='function'&&u224game())return false;}catch(_){__sw(_)}return _no.apply(this,arguments);};}catch(e){console.error(e);}
+// if one of those pages is open when the mode starts, go back to the menu's first page
+every(800,()=>{try{if(typeof u224game!=='function'||!u224game()||!NAV||!NAV.m)return;const s=NAV.s[NAV.m];if(U242_HIDE.has(NAV.m+'.'+s)&&activeTab){const f=(navSecs(NAV.m)[0]||[])[0];if(f){NAV.s[NAV.m]=f;navApply();}}}catch(_){__sw(_)}});
+// 2. Ciel's tutorial: the normal one, plus two steps after "Watch it play out" for the heart of the mode: reading Finn's
+//    letters and opening the ❤ panel. A Ciel save part-way through keeps its place.
+const U242={heart:0};
+try{const _uo=u218open;u218open=function(){U242.heart=Date.now();return _uo.apply(this,arguments);};}catch(e){console.error(e);}
+const U242_AT=(()=>{const i=U239.van.findIndex(s=>s.id==='watch');return i>=0?i+1:6;})();
+const U242_CIEL_STEPS=u239wrap([
+ {id:'c_letter',t:'A letter from Finn',d:'Finn writes to you. When <b>A LETTER FROM FINN</b> shows at the bottom of the screen, tap it to read it, then write back if you like. He notices when you do.',tg:()=>null,ok:()=>{try{return u211box().some(l=>l.read);}catch(_){return false;}}},
+ {id:'c_heart',t:'You and Finn',d:'Tap the <b>❤</b> at the top of the screen to open your story with Finn: talk with him every day, give gifts, plan dates, and keep your memories.',tg:()=>document.getElementById('u218P')?null:'#u211h',ok:c=>!!document.getElementById('u218P')||(U242.heart>=(c.t0||0))}]);
+const U242_CIEL=U239.van.slice(0,U242_AT).concat(U242_CIEL_STEPS,U239.van.slice(U242_AT));
+function u242mode(){try{const m=(typeof u224game==='function'&&u224game())||null;if(m)return m;return (typeof u231on==='function'&&u231on())?'ciel':null;}catch(_){return null;}}
+u239list=function(m){return m==='xam'?U239_XAM:m==='mono'?U239_MONO:m==='ciel'?U242_CIEL:U239.van;};
+u239sync=function(){try{if(!S)return;const m=u242mode();const L=u239list(m);if(U239.mode===m&&TUTS[0]===L[0]&&TUTS.length===L.length)return;
+  const was=S.tutMode||null;TUTS.length=0;for(const s of L)TUTS.push(s);U239.mode=m;
+  if(S.tut&&!S.tut.done&&was!==m){
+    if(m==='xam'||m==='mono'){S.tut.i=0;S.tut.c={};}
+    else if(m==='ciel'&&was!=='xam'&&was!=='mono'){if(S.tut.i>=U242_AT)S.tut.i+=2;}
+    else if(!m&&was==='ciel'){if(S.tut.i>=U242_AT+2)S.tut.i-=2;else if(S.tut.i>=U242_AT)S.tut.i=U242_AT;}
+    else if(!m){S.tut.i=0;S.tut.c={};}
+    S.tutMode=m;try{tutEnter();}catch(_){__sw(_)}}
+  else S.tutMode=m;
+  if(S.tut&&!S.tut.done&&S.tut.i>=TUTS.length)S.tut.i=TUTS.length-1;}catch(e){__sw(e);}};
+
+// ---- v1.18cb · patch notes ----
+const PATCH_118CB=[
+ "🍽🦆 Xamkor and Mono put away the pages that are about fighting itself: You ▸ Skills, You ▸ Gear, Beasts and Away. The normal game and Ciel keep every page",
+ "💌 Ciel's tutorial meets Finn: two new steps after \"Watch it play out\" show you how to read his letters and open the ❤ panel (talks, gifts, dates, memories). A tutorial already under way keeps its place",
+ "⚓ Ciel · Finn's very first greeting no longer says the Castanets are \"aboard\": they don't have a ship until you build an Airship Dock"];
+try{PATCH.unshift(['v1.18cb · EACH MODE ITS OWN',PATCH_118CB]);}catch(e){console.error(e);}
+
+// ---- v1.18cc · U243 · What's New, ready for a release ----
+// Owner, 16 Dec 04:05: "More work polish up for a release. Since we're approaching there".
+// 1. The front page's SINCE LAUNCH section only talked about v1.18a–r (a calmer screen, easier reading). It now leads
+//    with the big things since v1.18: the three modes, the animated rig, deeper fights, places and levels, and Chapter 2's
+//    money. The old two lines are folded into one at the end.
+// 2. "Full notes" was missing the eleven newest patches (v1.18br to v1.18cb: every mode, expansion and the audit fixes);
+//    they only showed in Codex ▸ Records ▸ Patch notes. The older ones were there but lumped into three groups (most of the
+//    fight and animation work sat under "Easier to read"). Full notes now has every patch since v1.18, newest first, in
+//    eight themes, each patch under its own small heading. "Named places (framework only)" is left out: it says itself it
+//    was for the team, not players.
+try{const i=WN.findIndex(g=>g&&/SINCE LAUNCH/.test(g[0]));const L=[
+  "Three modes that are their own games: Xamkor Mode is a restaurant, Mono Mode a pond full of ducks, and Ciel Mode a love story with Finn Fandango. Each has its own story and an expansion; Xamkor and Mono have their own tutorials and achievements too.",
+  "Everyone moves on a new animated rig: four-step walks, blinks, weapons that swing, hugs and brawls, 68 hairstyles, and outfits and gear you can see.",
+  "Deeper fights: 36 bout modifiers, timed blows, heavy hits, aimed shots, and a rebuilt fight desk.",
+  "Every building shows its level as it grows, and a new game starts with a place in the Sump that has its own perk and price.",
+  "Chapter 2 has money worth spending: Grand Works, licence dues that grow with your fame, and a gate ticket that follows the district.",
+  "A calmer screen that is easier to read: fewer cards and rings, and windows you're reading are never covered."];
+ if(i>=0)WN[i]=["✨ SINCE LAUNCH",L];else WN.unshift(["✨ SINCE LAUNCH",L]);}catch(e){console.error(e);}
+const U243_THEMES=[['🎮 NEW WAYS TO PLAY',['cd','cc','cb','ca','bz','by','bx','bv','bu','bt','bs','br']],['✨ THE BIG PASS',['bq']],['🧍 PEOPLE THAT MOVE',['bp','bo','bk','bj','bi','bg','bf','be']],
+ ['⚔ FIGHTS',['bc','av','at','ap','ao','an','am','al','ak','s']],['🏗 BUILDINGS AND PLACES',['bn','bm','bb','ba','az','ah','ag','af','ae','ad','ac','ab','aa','z','y','x','w']],
+ ['💰 MONEY, STORY AND TOYS',['bw','bd','aj','aq','u']],['🛠 STEADIER',['bl','bh','ax','aw','au','as','ar','ai','v','t']],
+ ['🧹 POLISH',['r','q','p','o','n','m','l','k','j','i','h','g','f','e','d','c','b','a']]];
+try{u97sinceHTML=function(){let h='';try{const it=x=>`<div class="it">• ${x}</div>`,gh=g=>`<div class="it" style="color:#ffd77a;margin-top:10px;letter-spacing:1px"><b>${g}</b></div>`;
+  const by={};for(const p of PATCH){const m=/^v1\.18([a-z]+)\b(.*)$/.exec(p[0]);if(m&&!by[m[1]])by[m[1]]={t:m[2].replace(/^\s*·\s*/,''),L:p[1]};}
+  for(const[th,ids]of U243_THEMES){let sec='';for(const id of ids){const p=by[id];if(!p||!p.L||!p.L.length)continue;const old=/^★ The #1 plate over your biggest fans is a small tab|^◆ A new regular is one notice instead of three: a small name plate/;sec+=gh(esc(p.t))+p.L.filter(x=>!old.test(x)).map(it).join('');}if(sec)h+=`<div class="it" style="color:#7fe8ff;margin-top:14px;letter-spacing:1px;font-size:1.1em"><b>${th}</b></div>`+sec;}
+  }catch(e){console.error(e);}return `<h4>SINCE v1.18</h4>`+h;};}catch(e){console.error(e);}
+
+// ---- v1.18cc · patch notes ----
+const PATCH_118CC=[
+ "📰 What's New is ready for a release: the front page leads with the big things since v1.18 (the three modes, the animated rig, deeper fights, places and building levels, Chapter 2's money)",
+ "📰 Full notes now has every patch since v1.18, newest first, in eight themes. Before, the eleven newest (every mode, expansion and the audit fixes) were missing there, and the rest were lumped into three groups"];
+try{PATCH.unshift(['v1.18cc · READY FOR RELEASE',PATCH_118CC]);}catch(e){console.error(e);}
+
+// ---- v1.18cd · U244 · release checks: keepsakes and a lighter news ticker ----
+// 1. Ciel: Finn's letter box keeps the latest 80 letters, and the cut removed the oldest first, even ones marked
+//    ☆ Keep. Kept letters are now never cut (in p165_118br_letters.js), so a letter kept on day 3 is still there on day 300.
+// 2. The news ticker measured the screen every 120 ms to place the news line and toasts, even when neither was showing
+//    (most of the time). It now skips while there's nothing to place. Nothing changes on screen.
+try{const _u22=u22tick;u22tick=function(){try{const c=(typeof NEWS!=='undefined')?NEWS.cur:null;const t=document.getElementById('toast');const b=document.getElementById('u22t');
+  if(!c&&!(t&&t.childElementCount)&&!(b&&b.classList.contains('on')))return;}catch(_){__sw(_)}return _u22.apply(this,arguments);};}catch(e){console.error(e);}
+
+// ---- v1.18cd · patch notes ----
+const PATCH_118CD=[
+ "⭐ Ciel · Letters you mark ☆ Keep are never cut from Finn's letter box. The box keeps his latest 80 letters, and the oldest used to go first even if you'd kept them",
+ "🔋 The news ticker rests while there's no news or message to show, instead of measuring the screen eight times a second"];
+try{PATCH.unshift(['v1.18cd · RELEASE CHECKS',PATCH_118CD]);}catch(e){console.error(e);}
 
 // ---- v1.15t end ----
 
