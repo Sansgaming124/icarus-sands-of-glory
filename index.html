@@ -378,7 +378,7 @@ img.pxi,#dlg img.pxi,.tool img.pxi,.card img.pxi,.chip img.pxi,.frow img.pxi,.lo
 </div>
 <script>
 'use strict';
-const VERSION='v1.18dy';const DAY_RATE=1/1.5; // days last 1.5x longer (v1.09c)
+const VERSION='v1.18ea';const DAY_RATE=1/1.5; // days last 1.5x longer (v1.09c)
 // (The app's updater reads the version from the line above. Keep it the first line of the script.)
 // ================= HOW THIS FILE IS LAID OUT =================
 // One script. It is ordered by history: the base game first, then each update's additions in release order, then the
@@ -59114,7 +59114,7 @@ function stgSet(id,o,d){const T=stgObj(id);if(!T)return 0;const from={};for(cons
 function stgCamFor(o){if(o.home&&STG.bk){const c=STG.bk.cam;return {cx:c.x+cw/2/c.z,cy:c.y+ch/2/c.z,z:c.z};}
   const on=(Array.isArray(o.on)&&typeof o.on[0]!=='number'&&!(typeof o.on[0]==='string'&&typeof o.on[1]==='number')?o.on:[o.on]).filter(r=>typeof r!=='string'||STG.A[r]||STG.P[r]||STG_ANCN[r]||stgFind(r));
   const pts=(on.length?on:[[0,0]]).map(stgPt);const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length+(o.dx||0),cy=pts.reduce((s,p)=>s+p[1],0)/pts.length+(o.dy||0);
-  const sp=o.span||80;let z=Math.min(o.max||10,cw/sp,ch/(sp*.78));if(o.fitH)z=Math.min(z,ch/o.fitH);if(o.fitW)z=Math.min(z,cw/o.fitW);return {cx,cy,z};}
+  const sp=o.span||80;let z=Math.min((o.max||10)*stgBig(),cw/sp,ch/(sp*.78));if(o.fitH)z=Math.min(z,ch/o.fitH);if(o.fitW)z=Math.min(z,cw/o.fitW);return {cx,cy,z};}
 function stgCamNow(){const z=STG.cam.z;return {cx:STG.cam.x+cw/2/z,cy:STG.cam.y+ch/2/z,z};}
 // the handheld feel: a slow wander with a little unsteadiness in it, and a slow push in; it eases in so nothing jumps
 function stgCamOff(){const t=STG.t;let k=1,dx=0,dy=0;if(STG.push)k=1+STG.push.rate*Math.max(0,Math.min(STG.push.max,t-STG.push.t0));
@@ -64967,27 +64967,28 @@ function advBubble(g,c,b,X,Y,al){if(b.shout==null)advClass(b);const gh=b.style==
   const n=advN(b);if(n>(b.n||0)){const jump=n-(b.n||0);b.n=n;if(jump<5&&!b.full)advBlip(b);}
   const el=STG.t-b.t0,hd=b.who?Math.round(fs*.85):0,pad=8*dpr,tail=6*dpr;let tw=0;for(const l of b.L)tw=Math.max(tw,l.w);
   const bw=Math.max(g.measureText(b.who||'').width,tw)+pad*2,bh=b.L.length*fs+10*dpr+hd;
-  const Xc=Math.max(bw/2+6*dpr,Math.min(c.width-bw/2-6*dpr,X)),Yb=Math.max(bh+56*dpr,Math.min(c.height-20*dpr,Y-tail));
+  const dg=typeof advDodge==='function'?advDodge(b,X,Y,bw,bh,c,tail):null,ox=dg?dg[0]:0,oy=dg?dg[1]:0;
+  const Xc=Math.max(bw/2+6*dpr,Math.min(c.width-bw/2-6*dpr,X+ox)),Yb=Math.max(bh+56*dpr,Math.min(c.height-20*dpr,Y-tail-oy));
   const pop=.86+.14*Math.min(1,el/.11),jx=b.shout&&el<.42?Math.round(Math.sin(el*95)*2.2*dpr):gh?Math.round(Math.sin(STG.t*31)*.6*dpr):0;
   g.globalAlpha=al;g.translate(Xc+jx,Yb);g.scale(pop,pop);g.translate(-Xc,-Yb);
   const x0=Math.round(Xc-bw/2),y0=Math.round(Yb-bh),bg=gh?'rgba(14,10,26,.92)':'rgba(16,10,6,.9)';
   g.fillStyle=bg;g.strokeStyle=b.style==='angel'?'#ff6a7a':gh?'#b9a8ff':b.shout?'#e8c070':b.whisper?'#8a7c66':'#c8b490';g.lineWidth=1.5*dpr;
   g.beginPath();g.rect(x0,y0,Math.round(bw),Math.round(bh));g.fill();if(b.whisper)g.setLineDash([3*dpr,3*dpr]);g.stroke();g.setLineDash([]);
-  if(Math.abs((Y-tail)-Yb)<2*dpr){const bx=Math.max(x0+9*dpr,Math.min(x0+bw-9*dpr,X)),tx=Math.max(x0-5*dpr,Math.min(x0+bw+5*dpr,X));
-    g.fillStyle=bg;g.beginPath();g.moveTo(bx-4*dpr,Yb-1.2*dpr);g.lineTo(tx,Yb+tail);g.lineTo(bx+4*dpr,Yb-1.2*dpr);g.closePath();g.fill();
-    g.beginPath();g.moveTo(bx-4*dpr,Yb);g.lineTo(tx,Yb+tail);g.lineTo(bx+4*dpr,Yb);g.stroke();}
+  const tl=Y-Yb;if(tl>tail-2*dpr&&tl<tail+40*dpr){const bx=Math.max(x0+9*dpr,Math.min(x0+bw-9*dpr,X)),tx=Math.max(x0-5*dpr,Math.min(x0+bw+5*dpr,X));
+    g.fillStyle=bg;g.beginPath();g.moveTo(bx-4*dpr,Yb-1.2*dpr);g.lineTo(tx,Yb+tl);g.lineTo(bx+4*dpr,Yb-1.2*dpr);g.closePath();g.fill();
+    g.beginPath();g.moveTo(bx-4*dpr,Yb);g.lineTo(tx,Yb+tl);g.lineTo(bx+4*dpr,Yb);g.stroke();}
   g.textBaseline='top';if(b.who){g.textAlign='center';g.fillStyle=gh?'#9a88e0':'#c8b490';g.fillText(b.who,Xc,y0+3*dpr);}
   g.textAlign='left';g.fillStyle=gh?'#e6dcff':b.whisper?'#b8aa90':'#efe2c6';
   for(let k=0;k<b.L.length;k++){const l=b.L[k];if(n<=l.s)break;g.fillText(b.text.slice(l.s,Math.min(l.e,n)),Math.round(Xc-l.w/2),y0+5*dpr+hd+k*fs);}
   if(b.full&&STG.ln&&STG.ln.b===b&&(STG.t*2%1)<.6){const ax=x0+bw-9*dpr,ay=Yb-2.5*dpr;g.fillStyle='#c9a227';g.beginPath();g.moveTo(ax-3.5*dpr,ay);g.lineTo(ax+3.5*dpr,ay);g.lineTo(ax,ay+4.5*dpr);g.closePath();g.fill();}
   g.restore();}
 function advBubbles(){const c=cv,g=c.getContext('2d'),s=cam.z*dpr,F=STG.fx||{};
-  const T2=ADV.tone;if(T2&&T2.v>0.01&&!STG.view){g.save();g.setTransform(1,0,0,1,0,0);try{g.globalCompositeOperation='saturation';g.globalAlpha=Math.min(1,T2.v*.82);g.fillStyle='#808080';g.fillRect(0,0,c.width,c.height);
+  const T2=ADV.tone;if(T2&&T2.v>0.01&&!STG.view){g.save();g.setTransform(1,0,0,1,0,0);try{if(T2.sat!==0){g.globalCompositeOperation='saturation';g.globalAlpha=Math.min(1,T2.v*.82);g.fillStyle='#808080';g.fillRect(0,0,c.width,c.height);}
       g.globalCompositeOperation='soft-light';g.globalAlpha=Math.min(1,T2.v*.55);g.fillStyle=T2.c||'#b08a50';g.fillRect(0,0,c.width,c.height);}catch(_){__sw(_)}g.restore();}
   const fade=1-Math.min(1,F.black||0);if(fade<=.02||!STG.bub.length)return;
   g.save();g.setTransform(1,0,0,1,0,0);
   for(const b of STG.bub){const a=STG.A[b.id]||STG.P[b.id];if(!a)continue;const isP=!STG.A[b.id];const[i,j]=iso(a.x,a.y);
-    const X=(i-cam.x)*s,Y=(j-(isP?(a.sayH||21):17+(a.z||0))-cam.y)*s;const al=Math.max(0,Math.min(1,(STG.t-b.t0)*9,(b.t0+b.d-STG.t)*6))*fade;if(al<=0)continue;
+    const X=(i-cam.x)*s,Y=(j-(isP?(a.sayH||21):(typeof advHeadTop==='function'?advHeadTop(a)+1.5:17)+(a.z||0))-cam.y)*s;const al=Math.max(0,Math.min(1,(STG.t-b.t0)*9,(b.t0+b.d-STG.t)*6))*fade;if(al<=0)continue;
     try{if(b.mark)advMark(g,b,X,Y,al);else advBubble(g,c,b,X,Y,al);}catch(e){__sw(e)}}
   g.restore();}
 {const _post=stgPost;stgPost=function(){const B=STG.bub;STG.bub=[];try{_post.apply(this,arguments);}finally{STG.bub=B;}try{advBubbles();}catch(e){__sw(e)}};}
@@ -65066,8 +65067,8 @@ STG_CMD.getup=(id)=>{const a=STG.A[id];if(!a)return 0;a.z=0;a.pose='stand';a.x+=
 STG_CMD.pace=(id,by,n,spd)=>{const a=STG.A[id];if(!a)return 0;const sc=STG.sc,tok=(a.paceTok=(a.paceTok||0)+1),v=by||[1.2,-1.2];let k=0,sg=1;
   const leg=()=>{if(!STG.on||STG.sc!==sc||a.paceTok!==tok||a.hidden||k++>=(n||4)*2)return;const d=STG_CMD.walk(id,null,{by:[v[0]*sg,v[1]*sg],spd:spd||16})||.5;sg=-sg;stgLater(d+.35+Math.random()*.3,leg);};leg();return 0;};
 STG_CMD.unpace=id=>{const a=STG.A[id];if(a)a.paceTok=(a.paceTok||0)+1;return 0;};
-STG_CMD.tone=(k,v,d)=>{const cur=ADV.tone?ADV.tone.v:0,to=v==null?(k?1:0):v,col=k==='cold'?'#5a7aa8':k==='blood'?'#a03a2a':k==='memory'?'#b08a50':(ADV.tone&&ADV.tone.c)||'#b08a50';
-  ADV.tone={v:cur,c:col};const T0=ADV.tone;stgTween(d||.9,q=>{T0.v=stgLerp(cur,to,q);},()=>{if(ADV.tone===T0&&to<=0)ADV.tone=null;});return 0;};
+STG_CMD.tone=(k,v,d)=>{const cur=ADV.tone?ADV.tone.v:0,to=v==null?(k?1:0):v,col=k==='cold'?'#5a7aa8':k==='blood'?'#a03a2a':k==='memory'?'#b08a50':k==='warm'?'#e8a070':k==='night'?'#4a5aa0':(ADV.tone&&ADV.tone.c)||'#b08a50';
+  ADV.tone={v:cur,c:col,sat:(k==='warm'||k==='night')?0:(k?1:(ADV.tone?ADV.tone.sat:1))};const T0=ADV.tone;stgTween(d||.9,q=>{T0.v=stgLerp(cur,to,q);},()=>{if(ADV.tone===T0&&to<=0)ADV.tone=null;});return 0;};
 STG_CMD.punch=(a,d)=>{ADV.punch={t0:STG.t,d:d||.3,a:a||.04};return 0;};
 
 // every command notes when it last touched an actor: a scene's own direction always wins over the automatic acting
@@ -65122,7 +65123,7 @@ function advUI(){const u=stgUI();if(u.querySelector('.advlb'))return u;for(const
 #u292ui .advlb.t{top:0}#u292ui .advlb.b{bottom:0}
 #u292ui.advon .advlb{height:min(6.5vh,46px)}#u292ui.view .advlb,#u292ui.end .advlb,#u292ui.idle .advlb{height:0!important}
 #advfade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-body.u292>#u158ask:not(#app):not(#u292ui){visibility:visible!important;z-index:99995;top:73%!important}
+body.u292>#u158ask:not(#app):not(#u292ui){visibility:visible!important;z-index:99995;top:77%!important}
 #u292ui .advlb.t span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:15px VT323,monospace;letter-spacing:4px;color:#c9a227;opacity:0;transition:opacity .8s;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 #u292ui .advlb.t span.on{opacity:.85}@media (max-height:480px){#u292ui .advlb.t span{font-size:12px;bottom:1px}}`;document.head.appendChild(st);}
 function advFade(from,ms){try{const f=advUI().querySelector('#advfade');f.style.transition='none';f.style.opacity=from;void f.offsetWidth;f.style.transition='opacity '+ms+'ms ease';f.style.opacity=0;}catch(_){__sw(_)}}
@@ -65470,6 +65471,451 @@ const PATCH_118DY=[
  "✍ The last of the \"not this, that\" lines are rewritten (the ones that opened a line, which the first sweep couldn't see)"];
 try{PATCH.unshift(["v1.18dy · IN THE PICTURE",PATCH_118DY]);}catch(e){console.error(e);}
 try{if(typeof U243_THEMES!=='undefined'&&!U243_THEMES[0][1].includes('dy'))U243_THEMES[0][1].unshift('dy');}catch(e){console.error(e);}
+
+
+// ================= v1.18dz · a date is acted out =================
+// A date was a chat box: an opener, four places to pick from, one line, some numbers. It is now a scene on your own
+// grounds. They walk up, you choose where to go on the stage, and the evening is played: stew eaten standing over the
+// pot, a dance at the bar, dice at the tables, the two of you sat looking up at the lamps, a spar at dawn that they
+// lose on purpose. Evenings somewhere else (the airship, the market, the terrace, the skiff, the Board's brandy) cut
+// away and come back. It ends with hands held, or an embrace once you are close. What a date gives is unchanged and is
+// paid when the scene ends. This is for the main game's romances and for Finn in Ciel Mode; the same date lines are used.
+const DATE_AWAY={air:1,market:1,terrace:1,skiff:1,brandy:1,kite:1,fortune:1,bath:1,arcade:1};
+function dateBeat(a,o){const id=a.id,S2=(x,y,spd)=>[['&walk','p',['stage',x+.55,y-.1],{spd:spd||12}],['walk','you',['stage',x-.5,y+.15],{spd:spd||12}],['face','p','you'],['face','you','p']];
+  if(DATE_AWAY[id])return [['&walk','p',['stage',4.6,.1],{spd:14}],['walk','you',['stage',4,.5],{spd:14}],['&fx',{black:1},.5],['wait',.6],['card',a.ic+' '+a.n,'',1.9],
+    ['put','p',['stage',.55,.2]],['put','you',['stage',-.5,.45]],['face','p','you'],['face','you','p'],['&fx',{black:0},.7],['wait',.7],
+    ...(id==='brandy'?[['pose','p','drink'],['wait',1],['pose','p','stand'],['act','you','laugh',.9]]:id==='market'?[['emote','p','note',1.3]]:[['emote','p','spark',1.4]]),['wait',.3]];
+  if(id==='cook')return [...S2(0,.9),['show','d_pot'],['wait',.3],['pose','p','cook'],['pose','you','chop'],['wait',1.5],['emote','p','sweat',1.2],['sfx','sizzle'],['wait',.8],['mark','you','!'],['pose','p','stand'],['pose','you','stand'],['act','p','laugh',1.1],['wait',.5]];
+  if(id==='stew')return [...S2(0,.9),['show','d_pot'],['wait',.3],['pose','p','eat'],['pose','you','eat'],['wait',1.6],['pose','p','stand'],['pose','you','stand'],['emote','you','sweat',1],['act','p','laugh',1.1],['wait',.5]];
+  if(id==='bar'||id==='shanty'||id==='bard'||id==='dance'||id==='rain')return [...(id==='rain'?[['tone','cold',.4,1]]:id==='dance'?[['tone','night',.4,1]]:[]),...S2(0,.8),...(id==='bar'?[['show','d_cup'],['pose','p','drink'],['pose','you','drink'],['wait',1.1],['pose','p','stand'],['pose','you','stand']]:[]),
+    ['emote','p','note',2.4],['emote','you','note',2.4],['hop','p',4,.35],['wait',.42],['hop','you',3,.35],['wait',.42],['hop','p',4,.35],['wait',.42],['hop','you',3,.35],['wait',.3],['act','you','laugh',1]];
+  if(id==='casino')return [...S2(0,.8),['show','d_tin'],['act','you','shake',.9],['sfx','tick'],['wait',.5],['sfx','tick'],['wait',.5],['mark','p','!'],['pose','p','cheer'],['wait',.7],['pose','p','stand'],['act','you','laugh',.9],['wait',.4]];
+  if(id==='map'||id==='letters')return [...(id==='letters'?[['tone','night',.5,1]]:[]),...S2(0,.9,10),...(id==='letters'?[['show','d_lamp']]:[]),['pose','p','sit'],['pose','you','sit'],['wait',.5],['pose','p','write'],['wait',1.6],['pose','p','sit'],['emote','you','heart',1.2],['wait',1],['pose','p','stand'],['pose','you','stand'],['tone',null,0,.8]];
+  if(id==='roof'||id==='stars'||id==='grate'||id==='star'||id==='sunrise')return [['tone',id==='sunrise'?'warm':'night',.55,1.2],...S2(0,.9,10),['face','p','right'],['face','you','right'],['pose','p','sit'],['pose','you','sit'],['look','p','up'],['look','you','up'],['wait',1.3],
+    ['emote','p','spark',1.6],['wait',1.5],['look','p',null],['look','you',null],['pose','p','stand'],['pose','you','stand'],['face','p','you'],['face','you','p'],['tone',null,0,1]];
+  if(id==='spar'||id==='duel')return [['walk','p',['stage',1.5,.1],{spd:16}],['face','p','you'],['act','p','bow',.7],['wait',.8],['act','p','point',.35],['sfx','whoosh'],['startle','you','p'],['wait',.45],
+    ['act','you','point',.35],['sfx','clang'],['hop','p',3,.3],['wait',.5],['act','p','point',.35],['sfx','clang'],['wait',.4],['act','you','point',.35],['sfx','hit'],['pose','p','crouch'],['wait',.6],['pose','p','stand'],['act','p','laugh',1],['walk','p',['stage',.6,.2],{spd:12}],['face','p','you']];
+  if(id==='picnic'||id==='picnic2')return [...(id==='picnic2'?[['tone','night',.45,1]]:[]),...S2(0,.9),['show','d_bread'],['show','d_cup'],['pose','p','sit'],['pose','you','sit'],['wait',.8],['emote','p','heart',1.2],['wait',1.2],['pose','p','stand'],['pose','you','stand']];
+  // a walk (the garden, and anything not listed above)
+  return [['&walk','p',['stage',2.6,-.7],{spd:7}],['walk','you',['stage',1.7,-.3],{spd:7}],['emote','p','note',1.4],['wait',.4],['&walk','p',['stage',.55,.2],{spd:7}],['walk','you',['stage',-.5,.45],{spd:7}],['face','p','you'],['face','you','p']];}
+function dateFx(T,a,finn){const out=[];try{const cost=Math.round((a.cost||0)*(typeof locMul==='function'?Math.max(1,locMul()*.6):1));
+    const dd=addRap(T,3);if(dd)out.push('♥ Rapport +'+dd);addMor(T,6);out.push('💪 Morale +6');if(cost){S.gold=Math.max(0,S.gold-cost);out.push('-'+cost+'g');}
+    const x=finn?finnSparkAdd(10+ri(0,6)):romAff(T,7+ri(0,6));if(x)out.push(String(x).replace(/<[^>]+>/g,''));S.ctrChats=(S.ctrChats||0)+1;try{save();}catch(_){__sw(_)}}catch(e){console.error(e);}return out;}
+function dateScene(f,cb){const finn=!!(f.finn&&typeof CIEL==='function'&&CIEL()),conv=dateConvo(f),nm=rcFn(f),acts=dateOpts(f).sort(()=>Math.random()-.5).slice(0,4);if(!acts.length)return null;
+  const st=romStageOf(f),cost=a=>Math.round((a.cost||0)*(typeof locMul==='function'?Math.max(1,locMul()*.6):1));let chosen=null;
+  const props={};if(acts.some(a=>a.id==='stew'||a.id==='cook'))props.d_pot={item:'pot',at:['stage',0,1.25],hidden:1};if(acts.some(a=>a.id==='bar'))props.d_cup={item:'cup',at:['stage',0,1.2],hidden:1};
+  if(acts.some(a=>a.id==='casino'))props.d_tin={item:'tin',at:['stage',0,1.2],hidden:1};if(acts.some(a=>a.id==='letters'))props.d_lamp={item:'lantern',at:['stage',0,1.25],hidden:1};if(acts.some(a=>a.id==='picnic'||a.id==='picnic2')){props.d_bread={item:'bread',at:['stage',-.1,1.3],hidden:1};props.d_cup={item:'cup',at:['stage',.35,1.35],hidden:1};}
+  const close=(finn||st>=2)?[['hug','p','you',{t:1.4}],['emote','p','heart',1.5],['wait',.5]]:[['clasp','p','you',{t:.9}],['emote','p','heart',1.3],['wait',.5]];
+  const sc=[['tone','warm',.3,1.2],['wait',.4],...rcIn('p',0,[.9,.1],9),['face','p','you'],['face','you','p'],['hop','p',2,.25],rc2L('p',conv.t.s,nm),
+    ['ask','A date with '+nm,acts.map(a=>[a.id,a.ic+' '+a.n,cost(a)?cost(a)+'g':'']),{id:'date',def:acts[0].id}]];
+  for(const a of acts)sc.push(['if',a.id,[...dateBeat(a,{finn,st}),rc2L('p',pick(a.say),nm),...close]]);
+  sc.push(['tone',null,0,.8],['wait',.3]);
+  return {o:{mus:'cs_dawn',you:[-.6,.4],span:78,cast:{p:{look:rc2F(f),at:[5.8,-.3],hidden:1}},props,script:sc,more:{onAsk:k=>{chosen=acts.find(a=>a.id===k)||acts[0];}}},
+    done:()=>{try{const a=chosen||acts[0],L=dateFx(f,a,finn);toast('🌹 '+a.ic+' '+a.n+' with '+nm+(L.length?' · '+L.join(' · '):''),4200);}catch(e){console.error(e);}try{cb&&cb();}catch(e){console.error(e);}}};}
+{const _rd=romDate;romDate=function(f){try{if(f&&rc2Can()&&!rcBusy()){const finn=f.finn&&typeof CIEL==='function'&&CIEL(),key=finn?'finnDate':'romDate';
+      if(S[key]!==S.day&&f.status!=='fighting'&&f.status!=='away'){const D=dateScene(f);if(D){S[key]=S.day;if(!finn&&S.pRom)S.pRom.dates=(S.pRom.dates||0)+1;try{closeModal();}catch(_){__sw(_)}
+          rcPlay(D.o,D.done,()=>{try{dlxOpenForced(f,dateConvo(f));}catch(e){console.error(e);}});return;}}}}catch(e){console.error(e);}
+  return _rd.apply(this,arguments);};}
+
+
+// ================= v1.18dz · the Gate, acted further =================
+// Owner 21 Dec 00:28, asked whether the Gate should get acted beats too: "yes add whatever".
+// Nothing is said that wasn't said before. What is added is what people do while they say it, and one thing the old
+// version of this scene only described in a caption and the staged one had lost: at the very end he lifts one hand,
+// open, the way you'd show someone you aren't holding anything anymore.
+STG_POSE.palm=()=>({key:'palm',o:{hands:[[13,3,[11,8]]]}});
+function advAt(id,pred,where,cmds){try{const sc=STAGE_SCENES[id],s=sc&&sc.script;if(!Array.isArray(s))return 0;const i=s.findIndex(c=>Array.isArray(c)&&pred(c));if(i<0)return 0;s.splice(where==='before'?i:i+1,0,...cmds);return 1;}catch(e){console.error(e);return 0;}}
+ADV.gateN=0;
+for(const B of[
+  // the money behind the third brick: he can't hold her eye while she tells him how long she has known
+  ['c1_gate',"You knew.",'before',[['look','tul','up'],['wait',.3]],'tul'],
+  ['c1_gate',"Since I was twelve.",'after',[['wait',.5],['look','tul','down']],'mar'],
+  ['c1_gate',"It's for when we leave.",'before',[['look','tul',null]],'tul'],
+  // the number on the post
+  ['c1_gate',"Nine thousand four hundred.",'after',[['wait',.3],['look','mar','down']],'mar'],
+  ['c1_gate',"Can't read anyway.",'after',[['act','pell','shrug',.8]],'pell'],
+  ['c1_gate',"In ink.",'after',[['wait',.3],['pose','junia','chest']],'junia'],
+  ['c1_gate',"In ink.",'after',[['act','mar','yes',.7],['wait',.5]],'mar']])ADV.gateN+=advBeat(B[0],B[1],B[2],B[3],B[4]);
+// the note goes into your hand, and his hand stays on your shoulder a moment after it
+ADV.gateN+=advAt('c1_gate',c=>c[0]==='note2','after',[['wait',.3],['pat','tul','you',{t:.9}],['wait',.3]]);
+// the whistle: every head in the pit comes up, not only theirs
+ADV.gateN+=advAt('c1_gate',c=>c[0]==='sfx'&&c[1]==='whistle','after',[['look','you','up'],['look','pell','up'],['look','otta','up'],['look','junia','up'],['gus',[['look','gus','up']]]]);
+ADV.gateN+=advAt('c1_gate',c=>c[0]==='look'&&c[1]==='tul'&&c[2]===null,'after',[['look','you',null],['look','pell',null],['look','otta',null],['look','junia',null],['gus',[['look','gus',null]]]]);
+// at the gate she turns round. He lifts one hand, open. She looks at the floor, and goes.
+ADV.gateN+=advAt('c1_gate',c=>c[0]==='hide'&&c[1]==='mar','before',[['&cam',{on:'mar',span:60,t:.7}],['face','mar','tul'],['wait',1.1],
+  ['&cam',{on:'tul',span:56,t:.9}],['wait',.9],['face','tul','mar'],['wait',.3],['act','tul','palm',2.6],['wait',2],
+  ['&cam',{on:'mar',span:60,t:.8}],['wait',.9],['look','mar','down'],['wait',.8],['look','mar',null]]);
+
+
+// ---- v1.18dz · patch notes ----
+const PATCH_118DZ=[
+ "🌹 A date is acted out. They walk up, you pick where to go on the stage, and the evening is played on your own grounds: stew eaten standing over the pot, a dance at the bar, dice at the tables, the two of you sat looking up at the lamps, a spar at dawn they lose on purpose. Evenings somewhere else (the airship, the market, the skiff, the Board's brandy) cut away and come back. It ends with hands held, or an embrace once you're close",
+ "⛵ The same goes for Finn in Ciel Mode, with all of his dates: the kite, the fortune teller, the old letters by candlelight, the sunrise on the wall",
+ "🚪 The Gate has more acting in it and no new words. He can't hold her eye while she tells him how long she has known about the third brick. His hand stays on your shoulder a moment after the note. Every head in the pit comes up at the whistle. And at the gate she turns round, he lifts one hand, open, and she looks at the floor and goes",
+ "🎯 A choice asked on the stage sits a little lower, clear of the people it's about"];
+try{PATCH.unshift(["v1.18dz · AN EVENING OUT",PATCH_118DZ]);}catch(e){console.error(e);}
+try{if(typeof U243_THEMES!=='undefined'&&!U243_THEMES[0][1].includes('dz'))U243_THEMES[0][1].unshift('dz');}catch(e){console.error(e);}
+
+
+// ================= v1.18ea · the side quests are acted =================
+// Twenty side quests were people standing still and talking. Each one now has business of its own: something in the hand,
+// a look over the shoulder, a step closer for the line that matters. No words were added or changed.
+const SQ_ACT={n:0,miss:[]};
+function sqAct(id,prefix,where,rows){try{const q=SQBY[id];if(!q){SQ_ACT.miss.push(id+':'+prefix);return 0;}
+    for(const st of q.steps||[])for(const key of['lines','pre']){let L=null;try{L=st&&st[key];}catch(_){L=null;}if(!Array.isArray(L))continue;
+      for(let i=0;i<L.length;i++){const l=L[i];if(!l||l[0]==='!'||typeof l[1]!=='string'||l[1].indexOf(prefix)!==0)continue;
+        L.splice(where<0?i:i+1,0,...rows.map(r=>['!'].concat(r)));SQ_ACT.n++;return 1;}}
+    SQ_ACT.miss.push(id+':'+prefix);return 0;}catch(e){console.error(e);return 0;}}
+function sqHold(id,name,item,who){try{const X=SQX[id];if(!X)return;X.props=Object.assign({},X.props||{});X.props[name]={item,on:'q_'+who,slot:'hand'};}catch(e){console.error(e);}}
+// one step closer for the line that matters, never closer than people stand, and facing them at the end of it
+STG_CMD.near=(id,to,px,spd)=>{const a=STG.A[id],b=STG.A[to];if(!a||!b)return 0;const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;let room=L;try{room=advM(a.x,a.y,b.x,b.y)-(advR()+3);}catch(_){__sw(_)}
+  const st=Math.min(px||9,room*.7);if(st<2){try{STG_CMD.face(id,to);}catch(_){__sw(_)}return 0;}
+  const d=STG_CMD.walk(id,null,{by:[dx/L*st/16,dy/L*st/16],spd:spd||14})||0;stgLater(d+.02,()=>{try{STG_CMD.face(id,to);}catch(_){__sw(_)}});return d+.05;};
+// a direction for Gus is dropped with his line when he is gone
+{const _s=sqStageScene;sqStageScene=function(q,lines,id){try{if(Array.isArray(lines)&&!sqGusOK())lines=lines.filter(l=>!(l&&l[0]==='!'&&l.slice(2).includes('gus')));}catch(_){__sw(_)}return _s.call(this,q,lines,id);};}
+(function(){const A=sqAct;
+  // ---- the brass beetles: he has brought the soup as evidence ----
+  sqHold('bugs','h_soup','pot','pike');
+  A('bugs','It clicks now.',-1,[['sfx','tick'],['startle','pike'],['wait',.3]]);
+  A('bugs','It clicks now.',1,[['look','pike','down'],['sfx','tick'],['wait',.5]]);
+  A('bugs','Brass beetles.',-1,[['look','pike',null]]);
+  A('bugs','Brass beetles.',1,[['sfx','tick'],['hop','pike',2,.2],['mark','you','!']]);
+  A('bugs',"I'm not blaming you.",-1,[['act','pike','no',.8],['wait',.4]]);
+  A('bugs','If we seal the drain',1,[['look','pike','down'],['wait',.5]]);
+  A('bugs','So is soup.',1,[['look','pike',null]]);
+  // ---- the feast: a chef with a ladle and one secret ----
+  sqHold('feast','h_spoon','ladle','xam');
+  A('feast','Four ingredients.',-1,[['act','xam','think',.8],['wait',.5]]);
+  A('feast',"And one I'm not telling you.",-1,[['near','xam','you',9]]);
+  A('feast',"And one I'm not telling you.",1,[['mark','you','?']]);
+  A('feast','Chef Gristle up at',-1,[['point','xam',['stage',7,-6]],['wait',.6],['face','xam','you']]);
+  A('feast','Chef Gristle up at',1,[['startle','you']]);
+  A('feast',"Don't panic.",1,[['pat','xam','you']]);
+  // ---- the Eye: everyone looks up ----
+  A('eye','Arena-keeper. Thessaly Vane',1,[['act','eng','glance',.8],['wait',.5]]);
+  A('eye','Once a month, at midnight',-1,[['look','eng','up'],['tone','night',.45,1.1],['wait',.4],['look','you','up']]);
+  A('eye','Every month we turn SkyHaven',-1,[['look','eng',null],['look','you',null],['tone',null,0,1]]);
+  A('eye','Every drop you send up',-1,[['point','eng','you']]);
+  A('eye','Means pay up, boss.',-1,[['act','gus','scratch',.9],['wait',.4]]);
+  A('eye','Means pay up, boss.',1,[['emote','gus','sweat',1.3]]);
+  // ---- the breach: she checks for drones before she says a word ----
+  A('breach',"You're the arena-keeper. Good.",-1,[['act','ines','glance',.7],['wait',.6],['act','ines','glanceB',.7],['wait',.6]]);
+  A('breach','Your fans have been talking.',-1,[['near','ines','you',9]]);
+  A('breach','Go and look at it.',1,[['sfx','beep'],['look','ines','up'],['look','you','up'],['wait',.7],['look','ines',null],['look','you',null]]);
+  // ---- the lantern scanner: he carries it with him ----
+  sqHold('lantern','h_lamp','lantern','doc');
+  A('lantern','Lab Nine had a breach.',1,[['look','doc','down'],['wait',.5],['look','doc',null]]);
+  A('lantern',"The scan's a little thorough.",-1,[['act','doc','scratch',.9],['wait',.5]]);
+  A('lantern',"It's nothing.",-1,[['act','doc','no',.7],['wait',.3]]);
+  A('lantern',"It's nothing.",1,[['mark','you','…']]);
+  // ---- the Undying: an announcer who bows ----
+  A('undying','The Board, in its generosity',-1,[['act','ann','bow',1],['wait',.8]]);
+  A('undying','You.',-1,[['point','ann','you']]);
+  A('undying','You.',1,[['startle','you']]);
+  A('undying','Winners are paid in gold.',-1,[['sfx','coins']]);
+  A('undying','Very nice flowers.',1,[['act','ann','bow',.9]]);
+  // ---- the tithe: she ran here ----
+  A('tithe','The tithe men are pumping',-1,[['emote','nell','sweat',1.4],['act','nell','droop',.7],['wait',.6]]);
+  A('tithe','Forty families in that building.',-1,[['point','nell',['stage',-7,-4]]]);
+  A('tithe','Forty families in that building.',1,[['look','nell','down'],['mark','you','!']]);
+  // ---- the glass child: you go down on one knee to hear the question ----
+  sqHold('glasschild','h_loaf','bread','wren');
+  A('glasschild',"Mama says I can't come home yet.",-1,[['look','wren','down'],['wait',.5]]);
+  A('glasschild','I bring her bread anyway.',1,[['look','wren',null]]);
+  A('glasschild','People keep trying to take her.',-1,[['act','wren','glance',.8],['wait',.5]]);
+  A('glasschild','Can you make them stop?',-1,[['pose','you','kneel'],['wait',.5],['look','wren','up']]);
+  // ---- the strike: the scrip goes in the sand ----
+  sqHold('scrip','h_chit','bill','red');
+  A('scrip','Every licensed pit pays its fighters',1,[['drop','red','h_chit'],['wait',.4]]);
+  A('scrip',"We're striking.",-1,[['pose','red','arms'],['wait',.5],['pose','red','stand']]);
+  A('scrip','Will you stand with us?',-1,[['near','red','you',9]]);
+  A('scrip','Will you stand with us?',1,[['act','red','palm',1.2]]);
+  // ---- the late mirror ----
+  A('latemirror','Since then, their reflection',1,[['mark','you','?']]);
+  A('latemirror',"I'm the one who fixed my hair properly.",-1,[['act','refl','scratch',.9],['wait',.6]]);
+  A('latemirror',"I'm the one who fixed my hair properly.",1,[['mark','you','!']]);
+  // ---- the organ seller: a tin, and a look behind him ----
+  sqHold('organs','h_jar','tin','saw');
+  A('organs','Kinetic lungs.',-1,[['act','saw','glance',.7],['wait',.5]]);
+  A('organs','Half the licensed price.',-1,[['near','saw','you',9]]);
+  A('organs','Where do the organs come from?',-1,[['act','saw','shrug',.9],['wait',.4]]);
+  A('organs','Generous ones.',1,[['mark','you','…']]);
+  // ---- the wet man: one cup a person, and you are a person ----
+  sqHold('wetman','h_mug','cup','ab');
+  A('wetman','I give the water away.',1,[['take','you','h_mug',{t:.5}],['wait',.5],['pose','you','drink'],['wait',1],['pose','you','stand']]);
+  A('wetman',"I'd like to keep doing that.",-1,[['look','ab','down'],['wait',.4]]);
+  A('wetman',"I'd like to keep doing that.",1,[['look','ab',null]]);
+  // ---- the clock that runs backwards ----
+  A('rivetclock','The clock in the Quarter.',1,[['sfx','tick'],['wait',.4]]);
+  A('rivetclock','Bring it back.',-1,[['point','saint','you']]);
+  A('rivetclock',"And whatever you do, don't wind it.",-1,[['near','saint','you',9]]);
+  A('rivetclock',"And whatever you do, don't wind it.",1,[['sfx','tick'],['wait',.35],['sfx','tick'],['mark','you','?']]);
+  // ---- the sealed lab ----
+  A('alab',"The first one's sealed.",1,[['wait',.9],['mark','you','…']]);
+  A('alab','I was there.',-1,[['look','vell','down'],['wait',.4]]);
+  A('alab','I was there.',1,[['look','vell',null]]);
+  A('alab',"I'll tell you when I know more.",1,[['sfx','beep'],['look','vell','up'],['wait',.6],['look','vell',null]]);
+  // ---- the sweepers ----
+  A('robots','I love this job.',-1,[['act','ref','sweep',1],['wait',.7]]);
+  A('robots','Money, parts, a bit of muscle.',-1,[['point','ref','you']]);
+  // ---- Shawna ----
+  A('shawna','Then a promoter paid my opponent',-1,[['look','sh','down']]);
+  A('shawna',"Now I fight wherever there's sand",-1,[['look','sh',null]]);
+  A('shawna','Nine pits since.',-1,[['act','sh','glance',.8],['wait',.6],['act','sh','glanceB',.8],['wait',.5]]);
+  A('shawna','Nine pits since.',1,[['clasp','sh','you']]);
+  A('shawna','Nice pit.',-1,[['act','fix','glance',.8],['wait',.5]]);
+  A('shawna','Grubb says hello.',-1,[['sfx','coins']]);
+  A('shawna','One more. You.',-1,[['point','sh','you']]);
+  A('shawna',"Don't hold back.",1,[['act','sh','yes',.7]]);
+  // ---- the cask of amber: a perfect gentleman ----
+  A('amber','Never mind.',-1,[['act','monty','no',.7],['wait',.4]]);
+  A('amber','Never mind.',1,[['act','monty','bow',.9]]);
+  A('amber','*bells jingling*',-1,[['sfx','chime'],['hop','fort',2,.2]]);
+  A('amber','Mind the steps.',-1,[['point','monty',['stage',-6,3]]]);
+  A('amber','Mind the steps.',1,[['act','monty','bow',.8]]);
+  // ---- the house with the crack in it ----
+  A('ushervane','It grows while I sleep.',-1,[['look','rod','down']]);
+  A('ushervane','My sister Madeline is ill.',-1,[['look','rod',null]]);
+  A('ushervane','My sister Madeline is ill.',1,[['act','rod','shiver',.9],['wait',.6]]);
+  A('ushervane','I heard her… no.',-1,[['act','rod','glance',.7],['wait',.5]]);
+  A('ushervane','I hear everything now.',1,[['sfx','knock'],['startle','rod']]);
+  A('ushervane','Please. Come now.',-1,[['emote','rod','sweat',1.3]]);
+  A('ushervane','Please. Come now.',1,[['sfx','rumble'],['shake',.3]]);
+  // ---- the detective and the robot ----
+  A('irobot','I say a machine pushed her.',-1,[['face','det','tick'],['point','det','tick']]);
+  A('irobot','I was in the room.',-1,[['act','tick','no',.8],['wait',.4]]);
+  A('irobot',"…I hate that that's clever.",-1,[['look','det','down'],['act','det','scratch',.9],['wait',.5]]);
+  A('irobot','Every bot above the forty-line',-1,[['look','det',null],['face','det','you']]);
+  A('irobot','A tent with a cot, please.',1,[['pose','tick','crouch'],['wait',.9],['pose','tick','stand']]);
+  A('irobot','Reading costs, mind.',1,[['act','clk','palm',1.1]]);
+})();
+
+
+// ================= v1.18ea · a speech bubble keeps off other people's heads =================
+// A bubble sits above whoever is talking, which used to put it square over anyone standing behind them. Where it goes
+// now is worked out in bubPlace (with the new bubbles): to one side, on a longer tail, or beside the speaker.
+// how far above their feet the top of someone's head (or hat, or plume) is, measured off the sprite itself, so a bubble sits just above it
+const ADV_TOP=new WeakMap();
+function advHeadTop(a){try{const low=a.pose==='crouch'||a.pose==='sit',sp=getSprite(a.look,low?2:0);let v=ADV_TOP.get(sp);
+    if(v==null){const w=sp.width,h=sp.height,d=sp.getContext('2d').getImageData(0,0,w,h).data;let top=0;scan:for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){top=y;break scan;}
+      v=Math.max(6,Math.min(26,h-2-top));ADV_TOP.set(sp,v);}
+    return a.pose==='lie'?5:a.pose==='kneel'?v-2:v;}catch(_){return 15.5;}}
+
+// ================= Ciel Mode: Finn arrives, and Finn's hidden gifts =================
+RC_DET.push(lines=>{try{if(!rcCan()||lines.length!==1||!lines[0]||lines[0].who!=='Finn Fandango'||!/^Ciel! First mate!/.test(String(lines[0].text||'')))return null;const L=lines[0];
+    return (cb,fb)=>rcPlay({mus:'airship',cast:{f:{look:L.look,at:[7,-1.6],hidden:1}},script:[...rcIn('f',0,[1.8,-.4],16),['face','f','you'],['face','you','f'],['act','f','bow',1],['wait',.9],
+      ['line','f','Ciel! First mate! The Castanets are here, every last one of us, and the sand is ours.',{as:'Finn Fandango'}],
+      ['line','f',"Privateers to the bone. Point me at something and I'll make it sing.",{as:'Finn Fandango'}],
+      ['emote','f','note',1.4],['act','f','cheer',.9],['wait',.7]]},cb,fb);}catch(_){return null;}});
+RC_DET.push(lines=>{try{if(!rcCan()||lines.length!==1||!lines[0]||lines[0].who!=='Finn Fandango'||!(typeof CIEL==='function'&&CIEL()))return null;
+    const m=/^\*You find (.+?)\.\* ([\s\S]+)$/.exec(String(lines[0].text||''));if(!m)return null;let look=lines[0].look;try{const F=finnIn();if(F)look=lookOf(F);}catch(_){__sw(_)}
+    return (cb,fb)=>rcPlay({mus:'whimsy',cast:{f:{look,at:[7,-1.6],hidden:1}},props:{gift:{item:'bundle',at:['stage',.6,.35],z:0}},
+      script:[['look','you','down'],['wait',.4],['pose','you','crouch'],['wait',.5],['take','you','gift',{t:.4}],['wait',.3],['pose','you','stand'],['look','you',null],['mark','you','?'],['wait',.5],
+        ...rcIn('f',0,[1.9,-.4],15),['face','f','you'],['face','you','f'],['line','f',m[2],{as:'Finn Fandango'}],['emote','f','heart',1.4],['act','f','bow',.9],['wait',.8]]},
+      ()=>{try{toast('🎁 You found '+m[1],4200);}catch(_){__sw(_)}cb&&cb();},fb);}catch(_){return null;}});
+
+// ================= a few more acted moments up on Drain Street =================
+ADV.beat2N=0;
+for(const B of[
+  ['c2_s5rival_scene','Fight his champion here','before',[['face','mar','you']],'mar'],
+  ['c2_s5rival_scene','My champion will be gentle.','after',[['act','kael','bow',1],['wait',.7]],'kael'],
+  ['c2_s5gate_scene','Keep the line running','before',[['face','mar','you']],'mar'],
+  ['c2_s8corvus_scene','I sent men to turn a valve.','before',[['act','corvus','shrug',.9],['wait',.5]],'corvus'],
+  ['c2_s8corvus_scene','He means it.','before',[['face','mar','you']],'mar'],
+  ['c2_s8table_scene','If there are leftovers','after',[['emote','gus','gloom',1.4],['wait',.5]],'varo'],
+  ['c2_s8harmony_scene','Yes. Yes. Unfortunately.','after',[['pose','aud','write'],['sfx','scratch'],['wait',.7],['pose','aud','stand']],'mar'],
+  ['c2_s8harmony_scene','Will your fighters demonstrate compliance?','after',[['mark','mar','…']],'aud'],
+  ['c2_s8gate_scene','Ninety floors, boss.','before',[['look','gus','up'],['wait',.5],['look','gus',null]],'gus']])ADV.beat2N+=advBeat(B[0],B[1],B[2],B[3],B[4]);
+
+
+// ================= v1.18ea · speech bubbles: bigger, framed in brass, and they grow as the words arrive =================
+// A bubble used to appear at its full size and fill with text. Now it starts as little more than the speaker's name plate
+// and opens out as the line is typed: wider along the first line, then taller with each new one.
+// It is drawn on its own sharp layer over the game picture, so the lettering stays crisp at any graphics setting, and it
+// is sized from the window: large on a PC monitor, still readable on a phone.
+// The frame is the game's own brass and umber: a gold band with a dark seam, a rivet in each corner, and the name on a
+// small plate in the colour of the speaker's coat. A shout gets a jagged frame, a whisper a thin dashed one.
+const BUB={cv:null,g:null,dirty:0,rt:0,k:1,ox:0,oy:0};
+// on a window larger than 1600x900 the camera may come in proportionally closer, so a scene is framed on a big monitor
+// the way it is on a laptop instead of drifting further and further away (windows up to that size are untouched)
+function stgBig(){try{if(STG.sc&&STG.sc.noact)return 1;return Math.max(1,Math.min(cw/1600,ch/900,3));}catch(_){return 1;}}
+{const st=document.createElement('style');st.textContent=`#advbub{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}`;document.head.appendChild(st);}
+function bubCanvas(){let c=BUB.cv;if(c&&c.isConnected)return c;const u=advUI();c=document.createElement('canvas');c.id='advbub';u.insertBefore(c,u.firstChild);BUB.cv=c;BUB.g=c.getContext('2d');BUB.rt=0;return c;}
+function bubClear(){try{const c=BUB.cv;if(c&&BUB.dirty){BUB.g.setTransform(1,0,0,1,0,0);BUB.g.clearRect(0,0,c.width,c.height);BUB.dirty=0;}}catch(_){__sw(_)}}
+// sizes, in the window's own pixels
+function bubM(c){const vw=c.width/dpr,vh=c.height/dpr,pc=document.body.classList.contains('pc'),base=Math.min(vh,vw*.62);
+  const fs=Math.max(pc?22:19,Math.min(42,base*(pc?.036:.034)));return {fs,k:fs/24,vw,vh,pc,bar:Math.min(vh*.065,46)};}
+function bubRGB(c){try{let h=String(c||'').trim();if(h[0]==='#')h=h.slice(1);if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];if(!/^[0-9a-f]{6}$/i.test(h))return null;return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}catch(_){return null;}}
+const bubMix=(a,b,q)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*q)).join(',')+')';
+// the name plate takes the colour of the speaker's coat
+function bubAccent(b,P){try{if(P.pl)return bubRGB(P.pl);const a=STG.A[b.id],L=a&&a.look;let c=null;if(L&&L.type==='duck')c='#d8a648';else if(L&&L.pal)c=L.pal.c||L.pal.b;let v=bubRGB(c)||[201,162,39];
+    const lum=(v[0]*.299+v[1]*.587+v[2]*.114)/255;if(lum<.16)v=v.map((x,i)=>Math.round(x+([112,84,52][i]-x)*.5));return v;}catch(_){return [201,162,39];}}
+function bubPath(g,x0,y0,x1,y1,r,T){g.beginPath();g.moveTo(x0+r,y0);
+  if(T&&T.side==='t'){g.lineTo(T.bx-T.half,y0);g.lineTo(T.tx,T.ty);g.lineTo(T.bx+T.half,y0);}
+  g.lineTo(x1-r,y0);g.quadraticCurveTo(x1,y0,x1,y0+r);
+  if(T&&T.side==='r'){g.lineTo(x1,T.by-T.half);g.lineTo(T.tx,T.ty);g.lineTo(x1,T.by+T.half);}
+  g.lineTo(x1,y1-r);g.quadraticCurveTo(x1,y1,x1-r,y1);
+  if(T&&T.side==='b'){g.lineTo(T.bx+T.half,y1);g.lineTo(T.tx,T.ty);g.lineTo(T.bx-T.half,y1);}
+  g.lineTo(x0+r,y1);g.quadraticCurveTo(x0,y1,x0,y1-r);
+  if(T&&T.side==='l'){g.lineTo(x0,T.by+T.half);g.lineTo(T.tx,T.ty);g.lineTo(x0,T.by-T.half);}
+  g.lineTo(x0,y0+r);g.quadraticCurveTo(x0,y0,x0+r,y0);g.closePath();}
+// the heads a bubble should keep off: everyone on the stage but the speaker
+function bubHeads(b,c){const H=[],s=cam.z*dpr;try{for(const k in STG.A){if(k===b.id)continue;const a=STG.A[k];if(!a||a.hidden||a.vanish!=null)continue;const[i,j]=iso(a.x,a.y);
+      const hx=(i-cam.x)*s,hy=(j-((typeof advHeadTop==='function'?advHeadTop(a):15)-4)-(a.z||0)-cam.y)*s;if(hx<-10||hx>c.width+10||hy<0||hy>c.height)continue;H.push([hx,hy]);}}catch(_){__sw(_)}return H;}
+// Where a bubble goes. Every place it could go is priced: a face it would cover costs the most, then how far it has to
+// move from straight above the speaker. It may change its mind early in a line (the camera is often still settling);
+// later it only slides within the place it has, unless that place is no longer possible.
+function bubPlace(b,X,Y,FW,FH,c,o){const t=STG.t;let P=b.P;if(P&&t-P.t<.4){P.x+=(P.tx-P.x)*.2;P.y+=(P.ty-P.y)*.2;return P;}
+  const u=dpr,s=cam.z*u,H=bubHeads(b,c),m=4.2*s,C=[];
+  const cnt=(xa,ya,xb,yb)=>{let n=0;for(const h of H)if(h[0]>xa-m&&h[0]<xb+m&&h[1]>ya-m&&h[1]<yb+m*.6)n++;return n;};
+  const lim=Math.max(0,FW/2-12*u),xs=[0,-.3*FW,.3*FW,-lim,lim].map(v=>Math.max(-lim,Math.min(lim,v))),xc=ox=>Math.max(FW/2+9*u,Math.min(c.width-FW/2-9*u,X+ox));
+  for(const oy of[0,6*s,11*s]){const yb=Y-o.tail-oy;if(yb-FH<o.topLim)continue;for(const ox of xs){const x=xc(ox);C.push(['a',ox,oy,cnt(x-FW/2,yb-FH,x+FW/2,yb)*100+Math.abs(ox)/FW*14+oy/s*1.6]);}}
+  const sy=Math.max(o.topLim,Math.min(o.botLim-FH,o.Yh-FH*.4)),dir=(STG.A[b.id]&&STG.A[b.id].dir)||1;
+  if(X+o.gapX+FW<=c.width-9*u)C.push(['r',0,0,cnt(X+o.gapX,sy,X+o.gapX+FW,sy+FH)*100+(dir>0?24:30)]);
+  if(X-o.gapX-FW>=9*u)C.push(['l',0,0,cnt(X-o.gapX-FW,sy,X-o.gapX,sy+FH)*100+(dir>0?30:24)]);
+  if(b.fy!=null)for(const oy of[0,6*s]){const y0=b.fy+o.tail+oy;if(y0+FH>o.botLim)continue;for(const ox of xs){const x=xc(ox);C.push(['f',ox,oy,cnt(x-FW/2,y0,x+FW/2,y0+FH)*100+48+Math.abs(ox)/FW*14+oy/s*1.6]);}}
+  if(!C.length)C.push(['p',0,0,900]);
+  let best=C[0];for(const k of C)if(k[3]<best[3]-.01)best=k;
+  if(!P){P=b.P={pl:best[0],tx:best[1],ty:best[2],x:best[1],y:best[2],t};return P;}
+  let cur=null,cd=1e9;for(const k of C)if(k[0]===P.pl){const d=Math.abs(k[1]-P.tx)+Math.abs(k[2]-P.ty);if(d<cd){cd=d;cur=k;}}
+  const cc=cur?cur[3]:1e5,nb=Math.floor(best[3]/100),nc=Math.floor(cc/100),same=best[0]===P.pl,early=o.el<1.3;
+  if(!cur||(nb<nc&&(same||early))||(nb===nc&&same&&best[3]<cc-8)||(nb===nc&&!same&&early&&best[3]<cc-20)){if(best[0]!==P.pl){P.x=best[1];P.y=best[2];}P.pl=best[0];P.tx=best[1];P.ty=best[2];}
+  else{let b2=cur;for(const k of C)if(k[0]===P.pl&&k[3]<b2[3]-8)b2=k;P.tx=b2[1];P.ty=b2[2];}
+  P.t=t;P.x+=(P.tx-P.x)*.2;P.y+=(P.ty-P.y)*.2;return P;}
+// a shout: the same box with teeth along every edge
+function bubSpiky(g,x0,y0,x1,y1,sp,T){const P=[];const edge=(ax,ay,bx,by,nx,ny,side)=>{const L=Math.hypot(bx-ax,by-ay),n=Math.max(2,Math.round(L/(sp*3.4)));
+    for(let i=0;i<n;i++){const q=i/n,q2=(i+.5)/n,mx=ax+(bx-ax)*q2,my=ay+(by-ay)*q2;P.push([ax+(bx-ax)*q,ay+(by-ay)*q]);
+      if(T&&T.side===side&&Math.abs(side==='t'||side==='b'?mx-T.bx:my-T.by)<T.half*1.6){P.push([T.tx,T.ty]);}else P.push([mx+nx*sp,my+ny*sp]);}};
+  edge(x0,y0,x1,y0,0,-1,'t');edge(x1,y0,x1,y1,1,0,'r');edge(x1,y1,x0,y1,0,1,'b');edge(x0,y1,x0,y0,-1,0,'l');
+  g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();}
+advBubble=function(g,c,b,X,Y,al){if(b.shout==null)advClass(b);const u=dpr,M=bubM(c),K=M.k*u,gh=b.style==='ghost'||b.style==='angel';
+  const fs=Math.round(M.fs*(b.shout?1.15:b.whisper?.86:1)*u),lh=Math.round(fs*1.02),nfs=Math.round(M.fs*.74*u);
+  g.save();g.font=`${fs}px VT323,monospace`;const mw=Math.min(c.width-60*u,(b.text.length>120?20:16)*fs);
+  if(!b.L||b.Lfs!==fs||b.Lmw!==mw){advWrap(g,b,fs,mw);b.FW=0;}
+  const p0=b.n||0,n=advN(b);
+  if(n>p0){b.n=n;if(n-p0<5&&!b.full)advBlip(b);
+    // the speaker gives the end of a sentence a small beat of the head
+    try{if(n-p0<6&&!b.full&&n<b.text.length-2)for(let i=p0;i<n;i++){const ch=b.text[i];if((ch==='.'||ch==='!'||ch==='?')&&b.text[i+1]===' '){const a=STG.A[b.id];
+          if(a&&!a.act&&a.pose==='stand'&&!a.stepping&&!advOff()&&typeof stgIsGrub==='function'&&stgIsGrub(a))a.act={k:ch==='?'?'ask':'beat',t0:STG.t,d:ch==='?'?.3:.17};break;}}}catch(_){__sw(_)}}
+  const padX=Math.round(14*K),padY=Math.round(9*K),tail=Math.round(12*K),el=STG.t-b.t0;
+  let pw=0,ph=0;if(b.who){g.font=`${nfs}px VT323,monospace`;pw=Math.round(g.measureText(b.who).width+nfs*1.1+10*K);ph=Math.round(nfs+7*K);g.font=`${fs}px VT323,monospace`;}
+  const top=ph?Math.round(ph*.42):0;
+  if(!b.FW){let tw=0;for(const l of b.L)tw=Math.max(tw,l.w);b.FW=Math.max(tw,pw+10*K)+padX*2;b.FH=b.L.length*lh+padY*2+top;}
+  // how much of the line is showing decides how big the bubble is
+  let nl=0,twv=0;for(const l of b.L){if(nl&&n<=l.s)break;nl++;twv=Math.max(twv,n>=l.e?l.w:g.measureText(b.text.slice(l.s,Math.max(l.s,n))).width);}
+  const FW=b.FW,FH=b.FH,TW=b.full?FW:Math.min(FW,Math.max(twv+fs*.55,pw+10*K,fs*1.4)+padX*2),TH=b.full?FH:nl*lh+padY*2+top;
+  const inst=!!(b.full&&(window.__advFast||(typeof CFG!=='undefined'&&CFG.cineType===false)));
+  if(b.gw==null){b.gw=inst?FW:TW;b.gh=inst?FH:TH;b.gt=STG.t;}
+  else{const dt=Math.min(.06,Math.max(0,STG.t-b.gt));b.gt=STG.t;const q=inst?1:1-Math.exp(-dt*(b.full?24:16)),qw=inst?1:1-Math.exp(-dt*30);b.gw+=(TW-b.gw)*qw;b.gh+=(TH-b.gh)*q;}
+  // where it goes: above the head if that hides nobody, else slid over, lifted, beside the speaker, or under them
+  const topLim=Math.round((M.bar+8)*u+ph*.6),botLim=c.height-Math.round((M.bar+10)*u),sW=cam.z*u,gapX=Math.round(7*sW)+tail,Yh=Y+6*sW;ADV.bubTop=topLim;
+  const PL=bubPlace(b,X,Y,FW,FH,c,{tail,topLim,botLim,gapX,Yh,el}),pl=PL.pl,ox=PL.x,oy=PL.y,flip=pl==='f',side=pl==='r'||pl==='l',pinned=pl==='p';b.pl=pl;
+  const Xc=Math.max(FW/2+9*u,Math.min(c.width-FW/2-9*u,X+ox)),gw=Math.max(8*K,b.gw),gH=Math.max(8*K,b.gh);let x0=Math.max(Xc-FW/2,Math.min(Xc+FW/2-gw,X-gw/2)),x1=x0+gw,y0;
+  if(side){y0=Math.max(topLim,Math.min(botLim-FH,Yh-FH*.4));if(pl==='r'){x0=Math.min(X+gapX,c.width-9*u-FW);x1=x0+gw;}else{x1=Math.max(X-gapX,9*u+FW);x0=x1-gw;}}
+  else if(flip)y0=Math.min(b.fy+tail+oy,botLim-gH);
+  else if(pinned)y0=Math.max(topLim+FH,Math.min(botLim,Y-tail))-gH;
+  else y0=Y-tail-oy-gH;
+  const y1=y0+gH;
+  const jx=b.shout&&el<.42?Math.sin(el*95)*2.4*K:gh?Math.sin(STG.t*31)*.7*K:0,pop=.9+.1*Math.min(1,el/.1),ax=X,ay=flip?b.fy:Y;
+  g.globalAlpha=al;g.translate(ax+jx,ay);g.scale(pop,pop);g.translate(-ax,-ay);g.lineJoin='round';g.lineCap='round';
+  const P=b.style==='angel'?{f0:'#33101a',f1:'#14060b',o:'#ff8a98',o2:'#b03a4c',m:'#5a1622',t:'#ffe1e4',pl:'#ff6a7a',a:.95}
+    :gh?{f0:'#221a44',f1:'#0d0920',o:'#cfc2ff',o2:'#7a68c8',m:'#3a2c78',t:'#ece5ff',pl:'#8a78d8',a:.93}
+    :b.shout?{f0:'#4a2210',f1:'#1e0c05',o:'#ffc46a',o2:'#d8642a',m:'#8a2f12',t:'#fff5d8',a:.97}
+    :b.whisper?{f0:'#2c2118',f1:'#1a130d',o:'#b8a888',o2:'#8a7a5c',m:'#4a3c2c',t:'#c8bba0',a:.86}
+    :{f0:'#3d2815',f1:'#1b1008',o:'#f3d27a',o2:'#b08028',m:'#5a3416',t:'#f8ecd0',a:.96};
+  const r=Math.max(0,Math.min(11*K,gH/2,gw/2)),half=Math.max(2*K,Math.min(8*K,gw/2-r-1)),bx=Math.max(x0+r+half,Math.min(x1-r-half,X));
+  const tl=flip?(y0-b.fy):(Y-y1),hs=Math.max(1.5*K,Math.min(half,(gH-2*r)/2));
+  const T=side?{side:pl==='r'?'l':'r',by:Math.max(y0+r+hs,Math.min(y1-r-hs,Yh)),half:hs,tx:X+(pl==='r'?1:-1)*(gapX-tail),ty:Yh}
+    :(!pinned&&tl>tail*.4&&tl<tail+13*cam.z*u)?{side:flip?'t':'b',bx,half,tx:Math.max(x0-6*K,Math.min(x1+6*K,X)),ty:flip?b.fy:Y}:null;
+  const body=()=>{if(b.shout)bubSpiky(g,x0,y0,x1,y1,3.2*K,T);else bubPath(g,x0,y0,x1,y1,r,T);};
+  const F=g.createLinearGradient(0,y0,0,y1);F.addColorStop(0,P.f0);F.addColorStop(1,P.f1);
+  g.save();g.globalAlpha=al*P.a;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=13*K*BUB.k;g.shadowOffsetY=4*K*BUB.k;g.fillStyle=F;body();g.fill();g.restore();
+  const G=g.createLinearGradient(0,y0-4*K,0,y1+4*K);G.addColorStop(0,P.o);G.addColorStop(1,P.o2);
+  body();g.lineWidth=6.2*K;g.strokeStyle='rgba(18,9,4,.92)';g.stroke();
+  if(b.whisper){g.lineWidth=2*K;g.setLineDash([5*K,4*K]);g.strokeStyle=G;g.stroke();g.setLineDash([]);}
+  else{g.lineWidth=3.8*K;g.strokeStyle=G;g.stroke();g.lineWidth=1.3*K;g.strokeStyle=P.m;g.stroke();}
+  // a rivet in each corner, once the plate is big enough to carry them
+  if(!b.shout&&!b.whisper&&gw>70*K&&gH>34*K){const rv=1.7*K,d=7.5*K;for(const[cx,cy]of[[x0+d,y0+d],[x1-d,y0+d],[x0+d,y1-d],[x1-d,y1-d]]){g.beginPath();g.arc(cx,cy,rv+.9*K,0,7);g.fillStyle='rgba(18,9,4,.9)';g.fill();g.beginPath();g.arc(cx,cy,rv,0,7);g.fillStyle=P.o;g.fill();g.beginPath();g.arc(cx-rv*.3,cy-rv*.3,rv*.4,0,7);g.fillStyle='rgba(255,255,255,.75)';g.fill();}}
+  // the words
+  g.save();g.beginPath();g.rect(x0+2*K,y0+2*K,Math.max(0,gw-4*K),Math.max(0,gH-4*K));g.clip();g.font=`${fs}px VT323,monospace`;g.textBaseline='top';g.textAlign='left';
+  for(let k=0;k<nl&&k<b.L.length;k++){const l=b.L[k];if(n<=l.s)break;const tx=b.text.slice(l.s,Math.min(l.e,n)),lx=Math.round(x0+padX),ly=Math.round(y0+padY*.82+top+k*lh);
+    g.fillStyle='rgba(0,0,0,.6)';g.fillText(tx,lx+1.2*K,ly+1.5*K);g.fillStyle=P.t;g.fillText(tx,lx,ly);}
+  g.restore();
+  // the name plate, riveted over the top edge
+  if(b.who){const A=bubAccent(b,P),lum=(A[0]*.299+A[1]*.587+A[2]*.114)/255,px=Math.round((flip&&T&&T.bx<x0+13*K+pw+T.half+5*K)?Math.max(x0+13*K,x1-13*K-pw):x0+13*K),py=Math.round(y0-ph*.58),pr=Math.min(5*K,ph/2);
+    const PG=g.createLinearGradient(0,py,0,py+ph);PG.addColorStop(0,bubMix(A,[255,255,255],.2));PG.addColorStop(1,bubMix(A,[0,0,0],.3));
+    bubPath(g,px,py,px+pw,py+ph,pr,null);g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=5*K*BUB.k;g.shadowOffsetY=2*K*BUB.k;g.fillStyle=PG;g.fill();g.restore();
+    g.lineWidth=3.4*K;g.strokeStyle='rgba(18,9,4,.95)';g.stroke();g.lineWidth=1.3*K;g.strokeStyle=P.o;g.stroke();
+    g.font=`${nfs}px VT323,monospace`;g.textAlign='center';g.textBaseline='middle';try{g.letterSpacing=Math.max(1,Math.round(nfs*.05))+'px';}catch(_){__sw(_)}
+    const dark=lum>.52;g.fillStyle=dark?'rgba(255,255,255,.35)':'rgba(0,0,0,.6)';g.fillText(b.who,px+pw/2+(dark?0:1*K),py+ph/2+1.3*K);g.fillStyle=dark?'#1e1006':'#fff4d6';g.fillText(b.who,px+pw/2,py+ph/2+.4*K);
+    try{g.letterSpacing='0px';}catch(_){__sw(_)}}
+  // "go on": a small brass arrow once the line is all there
+  if(b.full&&STG.ln&&STG.ln.b===b&&gw>FW-2*K){const bob=Math.sin(STG.t*5.5)*1.6*K,axx=x1-11*K,ayy=y1-8.5*K+bob,w2=4.2*K;g.beginPath();g.moveTo(axx-w2,ayy-2.6*K);g.lineTo(axx+w2,ayy-2.6*K);g.lineTo(axx,ayy+2.8*K);g.closePath();g.fillStyle='rgba(18,9,4,.9)';g.fill();g.lineWidth=1.2*K;g.strokeStyle=P.o;g.stroke();g.fillStyle=P.o;g.fill();}
+  g.restore();};
+advBubbles=function(){const c=cv,g0=c.getContext('2d'),s=cam.z*dpr,F=STG.fx||{};
+  const T2=ADV.tone;if(T2&&T2.v>0.01&&!STG.view){g0.save();g0.setTransform(1,0,0,1,0,0);try{if(T2.sat!==0){g0.globalCompositeOperation='saturation';g0.globalAlpha=Math.min(1,T2.v*.82);g0.fillStyle='#808080';g0.fillRect(0,0,c.width,c.height);}
+      g0.globalCompositeOperation='soft-light';g0.globalAlpha=Math.min(1,T2.v*.55);g0.fillStyle=T2.c||'#b08a50';g0.fillRect(0,0,c.width,c.height);}catch(_){__sw(_)}g0.restore();}
+  const fade=1-Math.min(1,F.black||0);if(fade<=.02||!STG.bub.length){bubClear();return;}
+  const oc=bubCanvas(),now=performance.now();
+  if(!BUB.O||now-BUB.rt>350){BUB.O=oc.getBoundingClientRect();BUB.R=c.getBoundingClientRect();BUB.rt=now;}
+  const O=BUB.O,R=BUB.R;if(!O.width||!R.width||!c.width)return;
+  const DPR=Math.min(2,window.devicePixelRatio||1),W=Math.round(O.width*DPR),H=Math.round(O.height*DPR);if(oc.width!==W||oc.height!==H){oc.width=W;oc.height=H;}
+  const g=BUB.g,k=(R.width/c.width)*(W/O.width);BUB.k=k;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(k,0,0,k,(R.left-O.left)*(W/O.width),(R.top-O.top)*(H/O.height));BUB.dirty=1;
+  const mk=Math.max(1,Math.min(1.8,bubM(c).fs/20));
+  for(const b of STG.bub){const a=STG.A[b.id]||STG.P[b.id];if(!a)continue;const isP=!STG.A[b.id];const[i,j]=iso(a.x,a.y);
+    const X=(i-cam.x)*s,Y=(j-(isP?(a.sayH||21):(typeof advHeadTop==='function'?advHeadTop(a)+1.5:17)+(a.z||0))-cam.y)*s;const al=Math.max(0,Math.min(1,(STG.t-b.t0)*9,(b.t0+b.d-STG.t)*6))*fade;if(al<=0)continue;
+    b.fy=isP?null:(j+3-cam.y)*s;
+    try{if(b.mark){g.save();g.translate(X,Y);g.scale(mk,mk);g.translate(-X,-Y);advMark(g,b,X,Y,al);g.restore();}else advBubble(g,c,b,X,Y,al);}catch(e){__sw(e)}}};
+{const _ex=stgExit;stgExit=function(){const r=_ex.apply(this,arguments);try{bubClear();}catch(_){__sw(_)}return r;};}
+addEventListener('resize',()=>{BUB.rt=0;});
+
+// ================= a choice asked on the stage: a brass playbill, not a row of chips =================
+{const st=document.createElement('style');st.textContent=`
+body.u292>#u158ask:not(#app):not(#u292ui){top:auto!important;bottom:calc(min(6.5vh,46px) + 20px)!important;transform:translateX(-50%);width:max-content;min-width:min(88vw,300px);max-width:min(92vw,820px);box-sizing:border-box;
+  padding:10px 16px 11px;border:0;border-radius:13px;background:radial-gradient(130% 90% at 50% 0,rgba(255,214,120,.13),transparent 62%),linear-gradient(#32200f,#160c05);
+  box-shadow:0 0 0 2px #140a04,0 0 0 5px #d9ad45,0 0 0 6.5px #4a2a12,0 0 0 9px #f3d27a,0 0 0 11px #140a04,0 20px 44px rgba(0,0,0,.78);animation:bubask .3s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes bubask{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+body.u292>#u158ask::before{content:'';position:absolute;inset:5px;pointer-events:none;border-radius:9px;
+  background:radial-gradient(circle,#fbe9a8 0 1.8px,#3a2210 2px 3px,transparent 3.2px) left top/9px 9px no-repeat,radial-gradient(circle,#fbe9a8 0 1.8px,#3a2210 2px 3px,transparent 3.2px) right top/9px 9px no-repeat,
+    radial-gradient(circle,#fbe9a8 0 1.8px,#3a2210 2px 3px,transparent 3.2px) left bottom/9px 9px no-repeat,radial-gradient(circle,#fbe9a8 0 1.8px,#3a2210 2px 3px,transparent 3.2px) right bottom/9px 9px no-repeat}
+body.u292>#u158ask>b{display:block;width:max-content;max-width:calc(100% - 30px);box-sizing:border-box;margin:-24px auto 11px;padding:6px 16px 5px;border-radius:8px;position:relative;
+  background:linear-gradient(#f8dc8a,#c6952f);color:#2a1206;-webkit-text-fill-color:#2a1206;text-shadow:0 1px 0 rgba(255,255,255,.4);font:10px/1.35 'Press Start 2P',monospace;letter-spacing:1.5px;
+  box-shadow:0 0 0 2px #1e1006,0 0 0 3.5px #f6dc8c,0 0 0 5px #1e1006,0 4px 8px 4px rgba(0,0,0,.4)}
+body.u292>#u158ask>div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 11px}
+body.u292>#u158ask button{position:relative;display:flex;align-items:center;gap:10px;flex:1 1 calc(50% - 6px);min-width:min(100%,220px);max-width:372px;min-height:44px;box-sizing:border-box;text-align:left;margin:0;
+  padding:8px 13px 7px!important;border:0!important;border-radius:10px!important;background:linear-gradient(#fff5d0,#f0d080 52%,#d8a848)!important;color:#2a1206!important;-webkit-text-fill-color:#2a1206!important;
+  box-shadow:inset 0 0 0 1.5px #fffbe8,inset 0 0 0 3px #b07c2c,0 0 0 2px #1e1006,0 4px 0 2px #0e0703;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;animation:bubopt .32s ease-out both}
+body.u292>#u158ask button:nth-child(2){animation-delay:.05s}body.u292>#u158ask button:nth-child(3){animation-delay:.1s}body.u292>#u158ask button:nth-child(4){animation-delay:.15s}
+@keyframes bubopt{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.u292>#u158ask button span{display:block;flex:1 1 auto;min-width:0;font:700 20px/1.05 'VT323',monospace;letter-spacing:.2px}
+body.u292>#u158ask button small{display:block;flex:none;font:15px/1 'VT323',monospace;padding:3px 7px 2px;border-radius:6px;background:rgba(42,18,6,.13);box-shadow:inset 0 0 0 1px rgba(42,18,6,.4);opacity:.95}
+body.u292>#u158ask button small:empty{display:none}
+body.u292>#u158ask button i{position:static;flex:none;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:700 16px/1 'VT323',monospace;font-style:normal;opacity:1;color:#2a1206;
+  background:radial-gradient(circle at 34% 28%,#fff4c4,#d0a038 58%,#7a5416);box-shadow:0 0 0 1.5px #1e1006,0 1px 0 2px rgba(0,0,0,.25)}
+@media (hover:hover){body.u292>#u158ask button:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:inset 0 0 0 1.5px #fffbe8,inset 0 0 0 3px #b07c2c,0 0 0 2px #1e1006,0 6px 0 2px #0e0703,0 0 18px 2px rgba(255,214,120,.6)}}
+body.u292>#u158ask button:active{transform:translateY(3px)!important;filter:brightness(.96);box-shadow:inset 0 0 0 1.5px #fffbe8,inset 0 0 0 3px #b07c2c,0 0 0 2px #1e1006,0 1px 0 2px #0e0703}
+body.u292>#u158ask button:focus-visible{outline:3px solid #fff2c0;outline-offset:3px}
+body.u292>#u158ask>u{height:4px;margin-top:13px;border-radius:3px;background:linear-gradient(90deg,#c6952f,#fff2c0)}
+body.u292:not(.pc)>#u158ask button i{display:none}
+body.pc.u292>#u158ask{max-width:min(92vw,max(820px,62vw))}
+body.pc.u292>#u158ask button{font-size:clamp(22px,2.6vh,36px);max-width:18em;min-height:2.3em;padding:.42em .66em .36em!important;gap:.45em}
+body.pc.u292>#u158ask button span{font-size:1em}body.pc.u292>#u158ask button small{font-size:.74em}body.pc.u292>#u158ask button i{font-size:.72em;width:1.5em;height:1.5em}
+body.pc.u292>#u158ask>b{font-size:clamp(11px,1.3vh,16px);padding:.65em 1.6em .55em;margin-top:-2.4em}
+body.pc #stgcap{font-size:clamp(22px,3.1vh,34px);max-width:min(88vw,1000px);padding:.45em .95em .5em}
+@media (max-width:520px){body.u292>#u158ask button{flex-basis:100%;max-width:none}}`;document.head.appendChild(st);}
+
+
+// ---- v1.18ea · patch notes ----
+const PATCH_118EA=[
+ "💬 Speech bubbles are new. They are bigger, drawn sharp at any graphics setting, and framed in brass with a rivet in each corner. The speaker's name sits on a small plate in the colour of their coat. A bubble starts small and opens out as the line is typed. A shout has teeth, a whisper a thin dashed frame",
+ "👤 A bubble keeps off other people's faces. It slides to one side, lifts on a longer tail, or sits beside the speaker when there is no room above them",
+ "🎟 A choice asked on the stage is a brass playbill with ticket buttons. On PC the number keys pick, and a button lifts under the mouse",
+ "🖥 PC: on a big monitor a scene is framed as closely as it is on a laptop, where it used to sit further and further back. Bubbles, captions and buttons take their size from the window. Space or Enter moves a line on; a click does too",
+ "🎭 Twenty side quests are acted now, with no words changed. Pike brings his soup down as evidence and jumps when it clicks. The chef counts on a ladle and steps in close for the ingredient he won't name. The courier from the Engines looks up when she talks about the Eye, and so do you. Ines checks both ways for drones before she says a word. You take the one cup Abel offers. You go down on one knee to hear what the glass child is asking",
+ "⛵ Ciel Mode: Finn's arrival is played on your sand, bow and all, and so is finding one of the gifts he hides",
+ "🎬 A few more acted moments on Drain Street: Kael's bow, the auditor writing down every answer, Gus looking up ninety floors"];
+try{PATCH.unshift(["v1.18ea · BRASS AND BUBBLES",PATCH_118EA]);}catch(e){console.error(e);}
+try{if(typeof U243_THEMES!=='undefined'&&!U243_THEMES[0][1].includes('ea'))U243_THEMES[0][1].unshift('ea');}catch(e){console.error(e);}
 
 // ---- v1.15t end ----
 
